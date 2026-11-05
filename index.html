@@ -42,8 +42,9 @@ button{cursor:pointer}
 .muted{color:var(--muted)}
 .eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .wordmark{font-family:var(--display);font-style:italic;font-weight:850;font-stretch:125%;text-transform:uppercase;letter-spacing:-.01em;line-height:.92}
-.bar{height:4px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
-.bar i{display:block;height:100%;background:var(--accent);min-width:2px;transition:width .5s}
+.bar{height:8px;border-radius:8px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.bar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 55%,#fff),var(--c));box-shadow:0 0 14px color-mix(in srgb,var(--c) 70%,transparent);min-width:6px;transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.top .bar i{background:linear-gradient(90deg,#5ccf8f,#9db5ff);box-shadow:0 0 12px rgba(92,207,143,.55)}
 .chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:5px 12px;font-size:13px;white-space:nowrap;color:var(--muted)}
 .chip:hover{color:var(--ink);border-color:#3a3f4e}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -62,8 +63,10 @@ main{padding-block:0 64px}
 .logo b{font-size:18px}
 .logo small{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:3px}
 .prog{flex:1 1 200px;display:flex;flex-direction:column;gap:5px;min-width:0;max-width:340px}
+.seedone{border:0;background:rgba(92,207,143,.14);color:#5ccf8f;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin-left:6px}
+.seedone:hover{background:rgba(92,207,143,.26)}
 .prog .row{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
-.prog b{color:var(--ink);font-variant-numeric:tabular-nums}
+.prog b{color:#5ccf8f;font-variant-numeric:tabular-nums;font-size:13px}
 .find{flex:1 1 240px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:0 12px;min-width:0;margin-left:auto;max-width:420px}
 .find input{border:0;outline:0;background:transparent;padding:9px 0;width:100%;min-width:0}
 .find kbd{font-size:11px;color:var(--faint);border:1px solid var(--line);border-radius:5px;padding:0 5px}
@@ -89,15 +92,18 @@ main{padding-block:0 64px}
 .info{position:absolute;left:0;top:0;bottom:56px;width:min(560px,42%);z-index:2;display:flex;flex-direction:column;justify-content:center;gap:14px;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:16px;pointer-events:none}
 .info>*{pointer-events:auto}
 .info .meta{display:flex;gap:10px;align-items:center;font-size:12px;color:var(--muted);letter-spacing:.06em}
-.info .meta b{color:var(--ink)}
+.info .meta b{color:color-mix(in srgb,var(--c) 40%,#fff);font-size:14px}
 .info .maker{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:color-mix(in srgb,var(--c) 55%,var(--ink));font-weight:700}
-.info h2{font-size:clamp(38px,5.2vw,76px);text-shadow:0 4px 30px rgba(0,0,0,.5);animation:rise .45s ease}
+.info h2{font-size:clamp(38px,5.2vw,76px);text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.info.sw>*{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}.info.sw>:nth-child(2){animation-delay:.03s}.info.sw>:nth-child(3){animation-delay:.06s}.info.sw>:nth-child(4){animation-delay:.1s}.info.sw>:nth-child(5){animation-delay:.14s}.info.sw>:nth-child(6){animation-delay:.17s}
+.m3d.sw canvas{animation:swap .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes swap{from{opacity:0;transform:translateY(14px) scale(.96)}}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .info p{margin:0;color:#c9cdd8;max-width:40ch;font-size:16px}
 .info .nums{display:flex;gap:22px;font-size:13px;color:var(--muted)}
-.info .nums b{display:block;font-family:var(--display);font-size:24px;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1}
+.info .nums b{display:block;font-family:var(--display);font-size:26px;color:#fff;font-variant-numeric:tabular-nums;line-height:1.1;text-shadow:0 0 22px color-mix(in srgb,var(--c) 75%,transparent)}
+.info .nums span:last-child b{color:color-mix(in srgb,var(--c) 45%,#fff)}
 .info .bar{max-width:340px}
-.info .bar i{background:var(--c)}
 .info .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
 .new{display:inline-block;align-self:flex-start;border:1px solid color-mix(in srgb,var(--accent) 60%,transparent);color:var(--accent);border-radius:999px;font-size:11px;font-weight:700;padding:1px 9px;letter-spacing:.08em;text-transform:uppercase}
 .rail{position:absolute;right:0;top:0;bottom:56px;width:min(460px,34%);z-index:2;perspective:900px;outline:none;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
@@ -109,7 +115,10 @@ main{padding-block:0 64px}
 .item.cur .wordmark{color:#fff;text-shadow:0 0 24px color-mix(in srgb,var(--c) 80%,transparent)}
 .item.cur::after{content:"";position:absolute;right:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:var(--c);box-shadow:0 0 12px var(--c)}
 .hints{position:absolute;left:0;right:0;bottom:0;height:56px;z-index:3;display:flex;align-items:center;gap:22px;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px));border-top:1px solid rgba(255,255,255,.07);background:rgba(8,9,12,.7);backdrop-filter:blur(10px);font-size:12px;color:var(--muted);overflow-x:auto;scrollbar-width:none}
-.hints span{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.hints .hk{display:flex;align-items:center;gap:7px;white-space:nowrap;border:0;background:none;color:inherit;font-size:12px;padding:4px 6px;border-radius:6px}
+.hints button.hk:hover,.hints .hk button:hover kbd{color:var(--ink);background:rgba(255,255,255,.08)}
+.hints .hk button{border:0;background:none;padding:0;color:inherit}
+.hints kbd{transition:background .2s}
 .hints kbd{font-family:var(--body);font-size:11px;font-weight:700;color:var(--ink);border:1px solid #3a3f4e;border-radius:5px;min-width:22px;height:20px;display:inline-grid;place-items:center;padding:0 5px}
 .hints .eras{margin-left:auto;display:flex;gap:4px}
 .hints .eras button{border:0;background:none;color:var(--muted);font-size:12px;padding:4px 8px;border-radius:6px;white-space:nowrap}
@@ -138,7 +147,7 @@ main{padding-block:0 64px}
   .item.cur{background:rgba(255,255,255,.16)}
   .item.cur::after{display:none}
   .hints{position:relative;height:auto;padding-block:10px;gap:10px}
-  .hints>span{display:none}
+  .hints>.hk{display:none}
   .hints .eras{margin-left:0}
   .hints .auto{order:-1}
 }
@@ -153,7 +162,7 @@ main{padding-block:0 64px}
 .wel p strong{color:var(--ink)}
 .kpis{display:flex;gap:28px;flex-wrap:wrap}
 .kpis div{display:flex;flex-direction:column}
-.kpis b{font-family:var(--display);font-size:32px;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpis b{font-family:var(--display);font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 24px rgba(157,181,255,.6)}
 .kpis span{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
 .btn.big{padding:14px 28px;font-size:17px}
 .wall{position:relative;height:clamp(460px,68vh,660px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;overflow:hidden;
@@ -214,7 +223,7 @@ main{padding-block:0 64px}
 .facts dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
 .facts dl div{border-top:1px solid var(--line);padding-top:8px}
 .facts dt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.facts dd{margin:2px 0 0;font-family:var(--display);font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.facts dd{margin:2px 0 0;font-family:var(--display);font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 18px color-mix(in srgb,var(--c) 70%,transparent)}
 .games{display:flex;flex-direction:column;gap:16px;padding-top:24px}
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto}
 .tab{background:none;border:0;border-bottom:2px solid transparent;padding:9px 12px;font-weight:600;color:var(--muted);margin-bottom:-1px;white-space:nowrap}
@@ -339,7 +348,7 @@ footer{color:var(--faint);font-size:12px;padding-top:40px}
   <div class="wrap">
     <button class="logo" type="button" id="home" aria-label="La grande liste : page de bienvenue"><b class="wordmark">La grande liste</b><small>Les jeux vidéo à faire, console par console</small></button>
     <div class="prog">
-      <div class="row"><span>Progression</span><span><b id="gscore"></b></span></div>
+      <div class="row"><span>Progression</span><span><b id="gscore"></b> <button class="seedone" type="button" id="seeDone">Voir mes jeux faits</button></span></div>
       <div class="bar"><i id="gbar"></i></div>
     </div>
     <label class="find" for="q"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Chercher un jeu ou une console" autocomplete="off"><kbd>/</kbd></label>
@@ -383,7 +392,7 @@ footer{color:var(--faint);font-size:12px;padding-top:40px}
       </div>
       <div class="rail" id="rail" tabindex="0" aria-label="Consoles, de la plus ancienne à la plus récente"><div class="tilt" id="tilt"></div></div>
       <div class="hints">
-        <span><kbd>↑</kbd><kbd>↓</kbd> Naviguer</span><span><kbd>Entrée</kbd> Ouvrir</span><span class="opt"><kbd>R</kbd> Au hasard</span><span class="opt"><kbd>/</kbd> Rechercher</span>
+        <span class="hk"><button type="button" id="hk-up" aria-label="Console précédente"><kbd>↑</kbd></button><button type="button" id="hk-dn" aria-label="Console suivante"><kbd>↓</kbd></button> Naviguer</span><button class="hk" type="button" id="hk-open"><kbd>Entrée</kbd> Ouvrir</button><button class="hk opt" type="button" id="hk-rnd"><kbd>R</kbd> Au hasard</button>
         <div class="eras" id="eras"></div>
         <button class="auto" type="button" id="auto" aria-pressed="true"><span id="autoT">Défilement auto</span><span class="track"><i id="autoBar"></i></span><span id="autoI" aria-hidden="true">⏸</span></button>
       </div>
@@ -454,7 +463,7 @@ footer{color:var(--faint);font-size:12px;padding-top:40px}
           <div class="gtags" id="g-tags"></div>
           <h2 class="wordmark" id="g-title"></h2>
           <div class="scores" id="g-scores"></div>
-          <div class="gacts"><button class="btn gd" type="button" id="g-done"></button><button class="btn ghost gf" type="button" id="g-fav"></button><a id="g-mc" target="_blank" rel="noopener">Voir sur Metacritic ↗</a></div>
+          <div class="gacts"><button class="btn gd" type="button" id="g-done"></button><button class="btn ghost gf" type="button" id="g-fav"></button><a id="g-yt" target="_blank" rel="noopener">▶ Bande-annonce ↗</a><a id="g-mc" target="_blank" rel="noopener">Voir sur Metacritic ↗</a></div>
         </div>
       </div></div>
     </div>
@@ -717,7 +726,7 @@ function go(i,user){
   $("stage").style.setProperty("--c",acc(c));
   if(CV&&$("v-console").hidden){CV.set(c);CV.setColor(acc(c))}
   $("h-new").hidden=!c.nw;$("h-maker").textContent=c.f;
-  const hn=$("h-name");hn.textContent=c.n;hn.style.animation="none";void hn.offsetWidth;hn.style.animation="";
+  const hn=$("h-name");hn.textContent=c.n;const inf=document.querySelector("#stage .info"),m3=$("m3d");[inf,m3].forEach(e=>{e.classList.remove("sw");void e.offsetWidth;e.classList.add("sw")});
   $("h-desc").textContent=c.d;$("h-done").textContent=d;$("h-n").textContent=n;$("h-year").textContent=c.a;$("h-total").textContent="≈ "+fmt(c.t);$("h-pct").textContent=Math.round(d/n*100)+" %";$("h-bar").style.width=(d/n*100)+"%";
   document.querySelectorAll("#eras button").forEach((b,k)=>b.classList.toggle("on",c.a>=ERAS[k][1]&&(k===ERAS.length-1||c.a<ERAS[k+1][1])));
   restartBar();
@@ -737,7 +746,8 @@ document.addEventListener("keydown",e=>{
   else if(e.key==="Enter"&&!e.target.closest("button")){openCons(idx,null,true)}else if(e.key==="r"||e.key==="R"){go(Math.floor(Math.random()*C.length),true)}
 });
 $("rndg").onclick=()=>{const pool=PER[idx].filter(g=>!state.done.has(g.id));const l=pool.length?pool:PER[idx];const g=l[Math.floor(Math.random()*l.length)];openCons(g.c,g.id)};
-$("open").onclick=()=>openCons(idx,null,true);
+$("open").onclick=$("hk-open").onclick=()=>openCons(idx,null,true);
+$("hk-up").onclick=()=>go(idx-1,true);$("hk-dn").onclick=()=>go(idx+1,true);$("hk-rnd").onclick=()=>go(Math.floor(Math.random()*C.length),true);
 function renderEraList(){
   $("allcount").textContent=`${C.length} consoles · ${fmt(TOTAL)} jeux`;
   $("eraList").innerHTML=ERAS.map(([n,y],k)=>{const l=C.map((c,i)=>i).filter(i=>C[i].a>=y&&(k===ERAS.length-1||C[i].a<ERAS[k+1][1]));if(!l.length)return"";
@@ -798,6 +808,7 @@ $("back").onclick=()=>{const v=$("viewer").getBoundingClientRect();show("home");
 /* ---------- recherche globale ---------- */
 let lastView="home";
 function renderSearch(){
+  if($("q").value.trim()){$("s-clear").textContent="Effacer la recherche";delete $("s-clear").dataset.done}
   const q=norm($("q").value.trim());
   if(!q){if(!$("v-search").hidden)show(lastView);return}
   if($("v-search").hidden){lastView=!$("v-console").hidden?"console":!$("v-game").hidden?"game":"home";show("search")}
@@ -807,7 +818,15 @@ function renderSearch(){
   $("sres").innerHTML=(cs.length?`<div class="chips" style="grid-column:1/-1">${cs.map(i=>`<button class="chip" type="button" data-go="${i}">Console : ${esc(C[i].n)} →</button>`).join("")}</div>`:"")+(l.length?l.slice(0,120).map(g=>card(g,true)).join(""):`<div class="empty" style="grid-column:1/-1">Aucun jeu trouvé. Vérifie l'orthographe ou essaie un autre mot.</div>`);
 }
 $("q").oninput=renderSearch;$("q").addEventListener("keydown",e=>{if(e.key==="Escape"){$("q").value="";renderSearch();$("q").blur()}});
-$("s-clear").onclick=()=>{$("q").value="";renderSearch()};
+$("s-clear").onclick=()=>{$("q").value="";if($("s-clear").dataset.done){delete $("s-clear").dataset.done;show(lastView);return}renderSearch()};
+$("seeDone").onclick=()=>{
+  if($("v-search").hidden)lastView=!$("v-console").hidden?"console":!$("v-game").hidden?"game":!$("v-welcome").hidden?"welcome":"home";
+  $("q").value="";delete $("q").dataset.last;show("search");
+  const l=GAMES.filter(g=>state.done.has(g.id)).sort((a,b)=>C[a.c].a-C[b.c].a||a.t.localeCompare(b.t,"fr"));
+  $("s-title").textContent=l.length?`Tes jeux faits : ${l.length}`:"Aucun jeu fait pour l'instant";
+  $("s-clear").textContent="← Retour";$("s-clear").dataset.done="1";
+  $("sres").innerHTML=l.length?l.map(g=>card(g,true)).join(""):`<div class="empty" style="grid-column:1/-1">Coche ✓ un jeu quand tu l'as fini : il apparaîtra ici.</div>`;
+  scrollTo({top:0})};
 $("sres").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){$("q").value="";openCons(+b.dataset.go)}});
 function show(v){
   ["welcome","home","console","search","game"].forEach(x=>$("v-"+x).hidden=x!==v);
@@ -850,6 +869,7 @@ function renderGame(){
   const d=state.done.has(g.id),f=state.fav.has(g.id);
   $("g-done").setAttribute("aria-pressed",d);$("g-done").textContent=d?"✓ Fait":"Marquer comme fait";
   $("g-fav").setAttribute("aria-pressed",f);$("g-fav").innerHTML=f?"<b>♥</b> Coup de cœur":"♡ Coup de cœur";
+  $("g-yt").href="https://www.youtube.com/results?search_query="+encodeURIComponent(g.t+" "+c.n+" trailer");
   const mc=$("g-mc");if(g.sl){mc.href="https://www.metacritic.com/game/"+g.sl+"/";mc.hidden=false}else mc.hidden=true;
   $("g-desc").textContent=g.w||"";
   $("g-note").textContent=g.mx&&(g.ms!=null||g.us!=null)?`Les notes viennent d'une réédition${g.mx>1?" de "+g.mx:""} notée sur Metacritic, pas de la version d'origine.`:"";
