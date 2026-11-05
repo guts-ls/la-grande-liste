@@ -6,4 +6,4 @@ Site : https://guts-ls.github.io/la-grande-liste/
 
 Tout le site tient dans `index.html`. La progression est enregistrée dans le navigateur de chaque visiteur, avec un code de sauvegarde pour la retrouver ailleurs.
 
-Les jaquettes ne sont que des grilles de couleurs floutées, tirées des jaquettes d'origine. Notes : Metacritic. Les noms de jeux et de consoles appartiennent à leurs éditeurs.
+Jaquettes et notes : Metacritic ; les jaquettes restent la propriété de leurs éditeurs. Les noms de jeux et de consoles appartiennent à leurs éditeurs.
