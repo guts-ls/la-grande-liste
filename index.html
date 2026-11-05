@@ -346,6 +346,53 @@ footer{color:var(--faint);font-size:12px;padding-top:40px}
   .gbody{grid-template-columns:minmax(0,1fr);gap:24px}
 }
 .toast.on{transform:translate(-50%,0)}
+
+[hidden]{display:none!important}
+.top .find{flex-basis:140px}
+@media (max-width:1200px){.top .wrap{column-gap:14px}}
+@media (max-width:760px){.top .prog{flex-basis:100%}}
+.top:has(#acct:not([hidden])) .logo small{display:none}
+/* Compte */
+.acct{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:10px;height:38px;padding:0 14px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px;color:var(--ink)}
+.acct.in{padding:0 12px 0 5px}
+.acct:hover{border-color:#3a3f4e}
+.av{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;background:linear-gradient(135deg,#9db5ff,#5ccf8f);color:#0b0c10;font-weight:800;font-size:13px;flex:none}
+.acct .ps{max-width:12ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px}
+.mbox{position:relative;width:min(400px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.mbox h3{font-size:22px}
+.mx{position:absolute;right:10px;top:8px;border:0;background:none;font-size:26px;color:var(--muted);line-height:1;padding:4px 8px}
+#a-tabs{align-self:flex-start}
+#a-form{display:flex;flex-direction:column;gap:12px}
+.fl{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted)}
+.fl input{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;color:var(--ink);font-size:15px}
+#a-go{justify-content:center}
+.lnk{border:0;background:none;color:var(--muted);font-size:13px;text-decoration:underline;padding:0;align-self:flex-start}
+.lnk:hover{color:var(--ink)}
+.amsg{margin:0;font-size:13px;color:var(--danger)}
+.amsg.ok{color:var(--done)}
+.anote{margin:0;font-size:12px;color:var(--faint)}
+/* Avis des joueurs */
+.comm{margin-top:36px;padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;gap:16px}
+.cm-h{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.cm-h h3{font-size:18px}
+.cm-avg{display:flex;align-items:center;gap:8px}
+.cm-avg b{font-family:var(--display);font-size:34px;line-height:1;color:var(--star)}
+.cm-avg span{font-size:12px;color:var(--muted);line-height:1.2}
+.cm-rate{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}
+.stars{display:flex;gap:4px;flex-wrap:wrap}
+.stars button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:13px;font-weight:700;color:var(--muted);padding:0}
+.stars button:hover,.stars button.on{background:var(--star);border-color:var(--star);color:#1d1400}
+.cm-form{display:flex;flex-direction:column;gap:8px}
+.cm-form textarea{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px;color:var(--ink);font:inherit;resize:vertical;min-height:84px}
+.cm-form .row{display:flex;justify-content:space-between;align-items:center;font-size:12px}
+.cm-login{align-self:flex-start}
+.cm-list{display:flex;flex-direction:column;gap:10px}
+.cm{border-top:1px solid var(--line);padding-top:12px}
+.cm-top{display:flex;align-items:center;gap:8px;font-size:13px}
+.cm-top time{color:var(--faint);font-size:12px}
+.cm-top .lnk{margin-left:auto}
+.cm p{margin:6px 0 0 36px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
 /* Thème clair : les scènes (accueil, bienvenue, haut des pages console et jeu) restent sombres */
 html[data-lgl=light]{color-scheme:light;--bg:#f3f4f7;--surface:#fff;--surface2:#e9ebf0;--ink:#151821;--muted:#5a6174;--faint:#8b91a1;--line:#dcdfe7;--accent:#3552d4;--accent-ink:#fff;--done:#16955a;--heart:#e0354f;--star:#b7860f;--danger:#d6402f;--w:0,0,0}
 html[data-lgl=light] :is(.stage,.wel,.chero,.ghero,.box){color-scheme:dark;--bg:#0b0c10;--surface:#14161d;--surface2:#1b1e27;--ink:#eef0f6;--muted:#949bad;--faint:#5d6375;--line:#252935;--accent:#9db5ff;--accent-ink:#0b0c10;--done:#5ccf8f;--heart:#ff6b81;--star:#f2c14e;--danger:#ff7a6b;--w:255,255,255}
@@ -435,6 +482,7 @@ html[data-lgl=light] .setp{box-shadow:0 18px 50px rgba(20,24,40,.16)}
       <div class="bar"><i id="gbar"></i></div>
     </div>
     <label class="find" for="q"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Chercher un jeu ou une console" autocomplete="off"><kbd>/</kbd></label>
+    <button class="acct" type="button" id="acct" hidden>Se connecter</button>
     <div class="setw"><button class="gear" type="button" id="gear" aria-label="Paramètres" aria-expanded="false" aria-controls="setp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><div class="setp" id="setp" role="dialog" aria-label="Paramètres" hidden><h3>Paramètres</h3><div class="srow"><span>Thème</span><div class="seg" id="s-theme"><button type="button" data-v="dark">Sombre</button><button type="button" data-v="light">Clair</button></div></div><div class="srow"><span>Défilement auto<small>Console suivante toutes les 10 s</small></span><button class="tg" type="button" role="switch" id="s-auto" aria-label="Défilement auto"></button></div><div class="srow"><span>Animations<small>À couper si l'appareil rame</small></span><button class="tg" type="button" role="switch" id="s-anim" aria-label="Animations"></button></div><div class="slinks"><button type="button" id="s-wel">Revoir la page de bienvenue</button><button type="button" id="s-save">Sauvegarde et code</button></div></div></div>
   </div>
 </header>
@@ -561,9 +609,27 @@ html[data-lgl=light] .setp{box-shadow:0 18px 50px rgba(20,24,40,.16)}
         <div><h3>Le jeu</h3><p id="g-desc"></p><p class="gnote" id="g-note"></p></div>
         <div><h3>Fiche</h3><dl id="g-dl"></dl></div>
       </div>
+      <div class="comm" id="g-comm" hidden></div>
       <div class="gmore" id="g-more"></div>
     </div></div>
   </section>
+
+  <!-- CONNEXION -->
+  <div class="modal" id="auth" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="a-title">
+    <button class="mx" type="button" id="a-x" aria-label="Fermer">×</button>
+    <h3 id="a-title">Se connecter</h3>
+    <div class="seg" id="a-tabs"><button type="button" data-m="in">Se connecter</button><button type="button" data-m="up">S'inscrire</button></div>
+    <form id="a-form" novalidate>
+      <label class="fl" id="a-pl">Pseudo (visible par tous)<input id="a-ps" maxlength="24" autocomplete="nickname"></label>
+      <label class="fl" id="a-el">E-mail<input id="a-em" type="email" autocomplete="email"></label>
+      <label class="fl" id="a-pwl">Mot de passe<input id="a-pw" type="password" autocomplete="current-password"></label>
+      <button class="btn" type="submit" id="a-go">Se connecter</button>
+      <button class="lnk" type="button" id="a-forgot">Mot de passe oublié ?</button>
+      <button class="btn ghost sm" type="button" id="a-out">Se déconnecter</button>
+      <p class="amsg" id="a-msg" aria-live="polite"></p>
+    </form>
+    <p class="anote">Ton pseudo s'affiche à côté de tes notes et commentaires. Ton e-mail reste privé.</p>
+  </div></div>
 
   <!-- QUÊTES -->
   <section id="v-quests" class="gut" hidden>
@@ -977,6 +1043,7 @@ function openGame(id,noPush){
   try{history.replaceState(null,"","#j-"+g.id)}catch(e){}
 }
 function renderGame(){
+  if(gcur)commLoad(gcur.id);
   const g=gcur,c=C[g.c],[bc,bt]=BAND[c.id]||["rgba(255,255,255,.14)","#fff"];
   $("g-back").textContent=gfrom==="search"?"← Résultats de recherche":gfrom==="console"?"← "+c.n:"← Accueil";
   $("g-cover").innerHTML=cover(g);
@@ -1104,6 +1171,80 @@ $("s-anim").onclick=()=>{reduce=!reduce;RT.classList.toggle("noanim",reduce);try
 $("s-wel").onclick=()=>{closeSet();$("q").value="";show("welcome");scrollTo({top:0})};
 $("s-save").onclick=()=>{closeSet();$("q").value="";show("all");$("sauvegarde").scrollIntoView()};
 {let v="dark";try{v=localStorage.getItem("lgl-theme")||"dark"}catch(e){}setTheme(v==="light"?"light":"dark")}
+
+/* ---------- comptes, notes et commentaires (Supabase, sur le site GitHub seulement) ---------- */
+const SBC={url:"https://hvbwkaywmesbwnntauju.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imh2YndrYXl3bWVzYndubnRhdWp1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM5MDkzMjksImV4cCI6MjEwOTQ4NTMyOX0.zgHj4ifoG1CuhBD79Tg5oDFlFbOy8LT4Z9OKl41jE-I"};
+const SBON=/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(SBC.url)&&SBC.key.length>20&&/github\.io$|^localhost$|^127\./.test(location.hostname);
+let sb=null,me=null,myP={id:null,p:""},commFor=null,amode="in";
+function loadSb(){return new Promise((ok,ko)=>{if(window.supabase)return ok();const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";s.onload=ok;s.onerror=ko;document.head.appendChild(s)})}
+async function sbInit(){
+  if(!SBON)return;
+  try{await loadSb();sb=window.supabase.createClient(SBC.url,SBC.key)}catch(e){sb=null;return}
+  $("acct").hidden=false;setTop();
+  sb.auth.onAuthStateChange((ev,s)=>{setTimeout(()=>{const was=me&&me.id;me=s&&s.user||null;if(ev==="PASSWORD_RECOVERY")openAuth("reset");acctUI();if((me&&me.id)!==was&&gcur&&!$("v-game").hidden)commLoad(gcur.id,true)},0)});
+  if(gcur&&!$("v-game").hidden)commLoad(gcur.id,true);
+}
+async function acctUI(){const b=$("acct");
+  if(!me){b.textContent="Se connecter";b.classList.remove("in");b.setAttribute("aria-label","Se connecter ou s'inscrire");return}
+  if(myP.id!==me.id){const r=await sb.from("profiles").select("pseudo").eq("id",me.id).maybeSingle();myP={id:me.id,p:(r.data&&r.data.pseudo)||"Joueur"}}
+  b.innerHTML=`<span class="av">${esc(myP.p[0].toUpperCase())}</span><span class="ps">${esc(myP.p)}</span>`;b.classList.add("in");b.setAttribute("aria-label","Mon compte : "+myP.p)}
+const AM={in:["Se connecter","Se connecter"],up:["Créer un compte","Créer mon compte"],forgot:["Mot de passe oublié","Envoyer le lien"],reset:["Nouveau mot de passe","Changer le mot de passe"],me:["Mon compte","Enregistrer le pseudo"]};
+function amsg(h,ok){const m=$("a-msg");m.textContent=h||"";m.classList.toggle("ok",!!ok)}
+function setMode(m){amode=m;const v={pl:m==="up"||m==="me",el:m==="in"||m==="up"||m==="forgot",pwl:m==="in"||m==="up"||m==="reset"};
+  $("a-title").textContent=AM[m][0];$("a-go").textContent=AM[m][1];$("a-tabs").hidden=!(m==="in"||m==="up");
+  document.querySelectorAll("#a-tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));
+  for(const k in v){$("a-"+k).hidden=!v[k];$("a-"+k).querySelector("input").disabled=!v[k]}
+  $("a-pw").autocomplete=m==="in"?"current-password":"new-password";$("a-forgot").hidden=m!=="in";$("a-out").hidden=m!=="me";amsg("");
+  if(m==="me")$("a-ps").value=myP.p}
+function openAuth(m){if(!sb)return;setMode(m);$("auth").hidden=false;setTimeout(()=>{const f=[...document.querySelectorAll("#a-form input")].find(i=>!i.disabled);if(f)f.focus()},30)}
+function closeAuth(){$("auth").hidden=true;$("a-pw").value=""}
+const frErr=e=>{const s=(e&&e.message)||"";return/invalid login/i.test(s)?"E-mail ou mot de passe incorrect.":/not confirmed/i.test(s)?"Confirme d'abord ton e-mail : clique sur le lien reçu.":/already registered|already exists/i.test(s)?"Un compte existe déjà avec cet e-mail.":/password.*(at least|6)/i.test(s)?"Mot de passe : 6 caractères minimum.":/valid email|invalid.*email|email.*invalid/i.test(s)?"Cette adresse e-mail n'est pas valide.":/rate limit|too many/i.test(s)?"Trop d'essais : réessaie dans un moment.":/fetch|network/i.test(s)?"Connexion impossible : vérifie ta connexion internet.":"Erreur : "+(s||"réessaie plus tard.")};
+$("acct").onclick=()=>openAuth(me?"me":"in");
+$("a-x").onclick=closeAuth;
+$("auth").addEventListener("click",e=>{if(e.target===$("auth"))closeAuth()});
+$("a-tabs").onclick=e=>{const b=e.target.closest("button");if(b)setMode(b.dataset.m)};
+$("a-forgot").onclick=()=>setMode("forgot");
+$("a-out").onclick=async()=>{await sb.auth.signOut();closeAuth();toast("Tu es déconnecté.")};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("auth").hidden){e.stopPropagation();closeAuth()}},true);
+const back=()=>location.origin+location.pathname;
+$("a-form").onsubmit=async e=>{e.preventDefault();const m=amode,em=$("a-em").value.trim(),pw=$("a-pw").value,ps=$("a-ps").value.trim().replace(/\s+/g," ");
+  if((m==="up"||m==="me")&&(ps.length<2||ps.length>24))return amsg("Le pseudo doit faire de 2 à 24 caractères.");
+  if((m==="in"||m==="up"||m==="forgot")&&!/^\S+@\S+\.\S+$/.test(em))return amsg("Écris ton adresse e-mail.");
+  if((m==="in"||m==="up"||m==="reset")&&pw.length<6)return amsg("Mot de passe : 6 caractères minimum.");
+  const go=$("a-go");go.disabled=true;amsg("Un instant…",1);let r={};
+  try{
+    if(m==="in"){r=await sb.auth.signInWithPassword({email:em,password:pw});if(!r.error){closeAuth();toast("Connecté !")}}
+    else if(m==="up"){r=await sb.auth.signUp({email:em,password:pw,options:{data:{pseudo:ps},emailRedirectTo:back()}});if(!r.error){if(r.data&&r.data.session){closeAuth();toast("Compte créé, bienvenue !")}else amsg("Compte créé ! Ouvre l'e-mail de confirmation pour l'activer, puis connecte-toi.",1)}}
+    else if(m==="forgot"){r=await sb.auth.resetPasswordForEmail(em,{redirectTo:back()});if(!r.error)amsg("Si ce compte existe, un e-mail vient de partir.",1)}
+    else if(m==="reset"){r=await sb.auth.updateUser({password:pw});if(!r.error){closeAuth();toast("Mot de passe changé.")}}
+    else if(m==="me"){r=await sb.from("profiles").update({pseudo:ps}).eq("id",me.id);if(!r.error){myP={id:me.id,p:ps};acctUI();closeAuth();toast("Pseudo enregistré.");if(gcur&&!$("v-game").hidden)commLoad(gcur.id,true)}}
+  }catch(x){r={error:x}}
+  go.disabled=false;if(r&&r.error)amsg(frErr(r.error))};
+async function commLoad(id,force){
+  const box=$("g-comm");if(!sb){box.hidden=true;return}
+  box.hidden=false;if(commFor===id&&!force)return;commFor=id;
+  if(!force)box.innerHTML=`<div class="cm-h"><h3>Avis des joueurs du site</h3></div><p class="muted" style="margin:0">Chargement…</p>`;
+  let a={},c={},m={};
+  try{[a,c,m]=await Promise.all([
+    sb.from("game_ratings").select("avg,n").eq("game_id",id).maybeSingle(),
+    sb.from("comments").select("id,body,created_at,user_id,profiles(pseudo)").eq("game_id",id).order("created_at",{ascending:false}).limit(60),
+    me?sb.from("ratings").select("score").eq("game_id",id).eq("user_id",me.id).maybeSingle():Promise.resolve({data:null})])}catch(e){a={error:e}}
+  if(commFor!==id)return;
+  renderComm(id,a.data,c.data||[],m.data&&m.data.score,a.error||c.error)}
+function renderComm(id,avg,list,mine,err){
+  const pn=x=>(x.profiles&&x.profiles.pseudo)||"Joueur";
+  $("g-comm").innerHTML=`<div class="cm-h"><h3>Avis des joueurs du site</h3>${avg&&avg.n?`<div class="cm-avg"><b>${String(avg.avg).replace(".",",")}</b><span>/ 10<br>${avg.n} note${avg.n>1?"s":""}</span></div>`:`<span class="muted" style="font-size:13px">Pas encore de note</span>`}</div>
+<div class="cm-rate"><span>${me?"Ta note :":"Note ce jeu :"}</span><div class="stars" role="group" aria-label="Note sur 10">${Array.from({length:10},(_,i)=>`<button type="button" data-r="${i+1}" aria-pressed="${mine===i+1}" class="${mine>=i+1?"on":""}">${i+1}</button>`).join("")}</div>${mine?`<button type="button" class="lnk" id="cm-unrate">Retirer ma note</button>`:""}</div>
+${me?`<form class="cm-form" id="cm-form"><textarea id="cm-t" maxlength="800" rows="3" placeholder="Ton avis sur ${esc(BYID[id].t)}… Reste sympa et évite de dévoiler la fin."></textarea><div class="row"><span class="muted" id="cm-n">0 / 800</span><button class="btn sm" type="submit">Publier</button></div></form>`:`<button class="btn ghost sm cm-login" type="button" id="cm-login">Se connecter pour noter et commenter</button>`}
+<div class="cm-list">${err?`<p class="muted" style="margin:0">Impossible de charger les avis pour le moment.</p>`:list.length?list.map(x=>`<div class="cm"><div class="cm-top"><span class="av">${esc(pn(x)[0].toUpperCase())}</span><b>${esc(pn(x))}</b><time>${dateFr(x.created_at)}</time>${me&&x.user_id===me.id?`<button type="button" class="lnk" data-del="${x.id}">Supprimer</button>`:""}</div><p>${esc(x.body)}</p></div>`).join(""):`<p class="muted" style="margin:0">Aucun commentaire pour l'instant. Sois le premier !</p>`}</div>`}
+$("g-comm").addEventListener("click",async e=>{const id=commFor;if(!id||!sb)return;
+  if(e.target.closest("#cm-login")){openAuth("in");return}
+  const r=e.target.closest("[data-r]");if(r){if(!me){openAuth("in");return}const q=await sb.from("ratings").upsert({user_id:me.id,game_id:id,score:+r.dataset.r,updated_at:new Date().toISOString()});q.error?toast("Note non enregistrée : réessaie."):commLoad(id,true);return}
+  if(e.target.closest("#cm-unrate")&&me){await sb.from("ratings").delete().eq("game_id",id).eq("user_id",me.id);commLoad(id,true);return}
+  const d=e.target.closest("[data-del]");if(d&&confirm("Supprimer ce commentaire ?")){await sb.from("comments").delete().eq("id",+d.dataset.del);commLoad(id,true)}});
+$("g-comm").addEventListener("submit",async e=>{e.preventDefault();const t=$("cm-t").value.trim();if(!t||!me)return;const b=e.target.querySelector("button");b.disabled=true;const q=await sb.from("comments").insert({game_id:commFor,body:t.slice(0,800)});b.disabled=false;if(q.error){toast("Commentaire non publié : réessaie.");return}commLoad(commFor,true)});
+$("g-comm").addEventListener("input",e=>{if(e.target.id==="cm-t")$("cm-n").textContent=e.target.value.length+" / 800"});
+sbInit();
 
 /* ---------- démarrage ---------- */
 setStatus("local");
