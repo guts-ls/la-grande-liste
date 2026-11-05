@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b0c10"/><rect x="14" y="17" width="9" height="9" rx="2" fill="#5ccf8f"/><rect x="28" y="18.5" width="24" height="6" rx="3" fill="#eef0f6"/><rect x="14" y="30" width="9" height="9" rx="2" fill="#9db5ff"/><rect x="28" y="31.5" width="20" height="6" rx="3" fill="#eef0f6"/><rect x="14" y="43" width="9" height="9" rx="2" fill="#ff6b81"/><rect x="28" y="44.5" width="16" height="6" rx="3" fill="#eef0f6"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="qg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ccf8f"/><stop offset="1" stop-color="#9db5ff"/></linearGradient>
+<radialGradient id="qb" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="#1a2240"/><stop offset="1" stop-color="#0b0c10"/></radialGradient>
+<filter id="qf" filterUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="512" height="512" rx="116" fill="url(#qb)"/>
+<g transform="translate(256 256) scale(1.12) translate(-249 -237)">
+ <rect x="62" y="158" width="42" height="158" rx="21" fill="#fff" transform="skewX(-10) translate(42 0)"/>
+ <circle cx="214" cy="237" r="60" fill="none" stroke="#1c2131" stroke-width="36"/>
+ <circle cx="214" cy="237" r="60" fill="none" stroke="url(#qg)" stroke-width="36" stroke-linecap="round" stroke-dasharray="210 400" transform="rotate(-90 214 237)"/>
+ <circle cx="372" cy="237" r="60" fill="none" stroke="url(#qg)" stroke-width="36" filter="url(#qf)"/>
+</g></svg>

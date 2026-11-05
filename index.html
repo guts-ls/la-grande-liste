@@ -8,6 +8,7 @@
 <link rel="canonical" href="https://guts-ls.github.io/la-grande-liste/">
 <meta name="theme-color" content="#0b0c10">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="100 Quests">
@@ -60,7 +61,8 @@ main{padding-block:0 64px}
 /* Barre du haut */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(11,12,16,.78);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid rgba(var(--w),.06)}
 .top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding-block:11px}
-.logo{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:flex-start;line-height:1}
+.logo{border:0;background:none;padding:0;display:flex;align-items:center;gap:10px;line-height:1;text-align:left}
+.logo .ltx{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
 .logo b{font-size:18px}
 .logo small{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:3px}
 .prog{flex:1 1 200px;display:flex;flex-direction:column;gap:5px;min-width:0;max-width:340px}
@@ -347,10 +349,16 @@ footer{color:var(--faint);font-size:12px;padding-top:40px}
 }
 .toast.on{transform:translate(-50%,0)}
 
+/* logo */
+.lmark{width:38px;height:38px;flex:none;filter:drop-shadow(0 2px 10px rgba(0,0,0,.35))}
+.wmark{display:block;width:76px;height:76px;margin-bottom:18px;filter:drop-shadow(0 8px 28px rgba(92,207,143,.25))}
+.fmark{width:34px;height:34px;flex:none}
+@media (max-width:760px){.lmark{width:32px;height:32px}.wmark{width:60px;height:60px;margin-bottom:12px}}
+
 /* Bande du bas */
 .site-foot{border-top:1px solid var(--line);padding:24px 0 calc(24px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--muted)}
 .site-foot .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
-.site-foot .fbrand{display:flex;flex-direction:column;gap:2px}
+.site-foot .fbrand{display:flex;align-items:center;gap:12px}.fbrand>div{display:flex;flex-direction:column;gap:2px}
 .site-foot .fbrand b{font-size:15px;color:var(--ink)}
 .flinks{display:flex;flex-wrap:wrap;gap:8px 20px}
 .flinks a,.flinks button{border:0;background:none;color:var(--muted);padding:0;font-size:13px;text-decoration:none}
@@ -499,7 +507,7 @@ html[data-lgl=light] .setp{box-shadow:0 18px 50px rgba(20,24,40,.16)}
 
 <header class="top gut">
   <div class="wrap">
-    <button class="logo" type="button" id="home" aria-label="100 Quests : page de bienvenue"><b class="wordmark">100 Quests</b><small>Les jeux vidéo à faire, console par console</small></button>
+    <button class="logo" type="button" id="home" aria-label="100 Quests : page de bienvenue"><svg class="lmark" aria-hidden="true" focusable="false"><use href="#qlogo"/></svg><span class="ltx"><b class="wordmark">100 Quests</b><small>Les jeux vidéo à faire, console par console</small></span></button>
     <nav class="nav" aria-label="Sections"><button type="button" id="nav-home" class="on">Accueil</button><button type="button" id="nav-all">Toutes les consoles</button><button type="button" id="nav-q">Quêtes<span class="nq" id="nq"></span></button></nav>
     <div class="prog">
       <div class="row"><span>Progression</span><span><b id="gscore"></b> <button class="seedone" type="button" id="seeDone">Voir mes jeux faits</button></span></div>
@@ -511,11 +519,21 @@ html[data-lgl=light] .setp{box-shadow:0 18px 50px rgba(20,24,40,.16)}
   </div>
 </header>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="qg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5ccf8f"/><stop offset="1" stop-color="#9db5ff"/></linearGradient>
+<radialGradient id="qb" cx=".5" cy=".38" r=".7"><stop offset="0" stop-color="#1a2240"/><stop offset="1" stop-color="#0b0c10"/></radialGradient>
+<filter id="qf" filterUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><symbol id="qlogo" viewBox="0 0 512 512"><rect width="512" height="512" rx="116" fill="url(#qb)"/>
+<g transform="translate(256 256) scale(1.12) translate(-249 -237)">
+ <rect x="62" y="158" width="42" height="158" rx="21" fill="#fff" transform="skewX(-10) translate(42 0)"/>
+ <circle cx="214" cy="237" r="60" fill="none" stroke="#1c2131" stroke-width="36"/>
+ <circle cx="214" cy="237" r="60" fill="none" stroke="url(#qg)" stroke-width="36" stroke-linecap="round" stroke-dasharray="210 400" transform="rotate(-90 214 237)"/>
+ <circle cx="372" cy="237" r="60" fill="none" stroke="url(#qg)" stroke-width="36" filter="url(#qf)"/>
+</g></symbol></svg>
 <main>
   <!-- BIENVENUE -->
   <section id="v-welcome" hidden>
     <div class="wel gut"><div class="wrap welin">
       <div class="lead">
+        <svg class="wmark" aria-hidden="true" focusable="false"><use href="#qlogo"/></svg>
         <div class="eyebrow">Bienvenue</div>
         <h1 class="wordmark">100<br>Quests</h1>
         <p>Chaque jeu est une quête. Parcours l'histoire du jeu vidéo console par console, des premières bornes d'arcade jusqu'à la Switch 2, découvre les jeux qui ont marqué leur époque et coche ceux que tu as terminés.</p>
@@ -677,7 +695,7 @@ html[data-lgl=light] .setp{box-shadow:0 18px 50px rgba(20,24,40,.16)}
 
 <footer class="site-foot gut" id="foot" hidden>
   <div class="wrap">
-    <div class="fbrand"><b class="wordmark">100 Quests</b><span>Un projet de passionnés, sans publicité.</span></div>
+    <div class="fbrand"><svg class="fmark" aria-hidden="true" focusable="false"><use href="#qlogo"/></svg><div><b class="wordmark">100 Quests</b><span>Un projet de passionnés, sans publicité.</span></div></div>
     <nav class="flinks" aria-label="Liens utiles">
       <button type="button" data-info="aide">Besoin d'aide ?</button>
       <a id="f-contact" hidden>Nous contacter</a>
