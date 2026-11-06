@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-toacR8iP+t6BGVtv2YKYD2XN6t/DM71OTbXZvqd6fLQ=' 'sha256-QBduQMlDYRSj68KByAvdVNVgtnpHORykK//txyHGl3g='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.web3forms.com https://hvbwkaywmesbwnntauju.supabase.co wss://hvbwkaywmesbwnntauju.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-toacR8iP+t6BGVtv2YKYD2XN6t/DM71OTbXZvqd6fLQ=' 'sha256-P06mMLgY9wWl/sB0OqemAtAWm/3BwSFRKuoabHpKYRE='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.web3forms.com https://hvbwkaywmesbwnntauju.supabase.co wss://hvbwkaywmesbwnntauju.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>if(window.top!==window.self){try{window.top.location.replace(window.self.location.href)}catch(e){document.documentElement.style.display="none"}}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -568,6 +568,27 @@ html[data-lgl=light] .setp{box-shadow:0 18px 50px rgba(20,24,40,.16)}
 .qbar i{display:block;height:100%;border-radius:inherit;background:var(--t);transition:width .6s}
 .qn{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
 .qc.ok .qn{color:color-mix(in srgb,var(--t) 72%,var(--ink));font-weight:700}
+/* patch_favoris */
+.fhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 28px;flex-wrap:wrap;padding-top:34px}
+.fhead h2{font-size:clamp(34px,5vw,58px)}
+.fhead p{margin:8px 0 0;max-width:54ch}
+.fsum{display:flex;gap:22px}
+.fsum span{display:flex;flex-direction:column;font-size:12px;color:var(--muted)}
+.fsum b{font-size:28px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.1}
+.fsum .hrt b{color:#ff6b8b}
+.ftools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:22px 0 6px}
+.fgrp{margin-top:26px}
+.fgrp h3{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;font-size:18px}
+.fgrp h3 button{border:0;background:none;padding:0;font:inherit;font-weight:800;color:var(--ink);cursor:pointer}
+.fgrp h3 button:hover{color:var(--accent)}
+.fgrp h3 small{font-size:12px;font-weight:600;color:var(--muted)}
+.fgrp h3 i{width:10px;height:10px;border-radius:50%;flex:none;align-self:center}
+#v-favs .jeu{transition:opacity .25s}
+#v-favs .jeu:has(.h[aria-pressed="false"]){opacity:.45}
+#v-favs .empty .btn{margin-top:14px}
+@media (max-width:760px){.fsum{gap:16px}.fsum b{font-size:22px}.top .nav{max-width:100%;min-width:0;overflow-x:auto;scrollbar-width:none;gap:0}.top .nav::-webkit-scrollbar{display:none}.top .nav button{padding:7px 9px}}
+.nav .ts{display:none}
+@media (max-width:460px){.nav .tl{display:none}.nav .ts{display:inline}}
 .toast.tro{background:linear-gradient(90deg,#f2c14e,#ffdf8a);color:#2a1d00;box-shadow:0 0 34px rgba(242,193,78,.55)}
 </style>
 </head>
@@ -578,7 +599,7 @@ html[data-lgl=light] .setp{box-shadow:0 18px 50px rgba(20,24,40,.16)}
 <header class="top gut">
   <div class="wrap">
     <button class="logo" type="button" id="home" aria-label="100 Quests : page de bienvenue"><svg class="lmark" aria-hidden="true" focusable="false"><use href="#qlogo"/></svg><span class="ltx"><b class="wordmark">100 Quests</b><small>Les jeux vidéo à faire, console par console</small></span></button>
-    <nav class="nav" aria-label="Sections"><button type="button" id="nav-home" class="on">Accueil</button><button type="button" id="nav-all">Toutes les consoles</button><button type="button" id="nav-q">Quêtes<span class="nq" id="nq"></span></button></nav>
+    <nav class="nav" aria-label="Sections"><button type="button" id="nav-home" class="on">Accueil</button><button type="button" id="nav-all"><span class="tl">Toutes les consoles</span><span class="ts">Consoles</span></button><button type="button" id="nav-q">Quêtes<span class="nq" id="nq"></span></button><button type="button" id="nav-fav" title="Tous tes coups de cœur, toutes consoles">♥ Favoris<span class="nq" id="nfav"></span></button></nav>
     <div class="prog">
       <div class="row"><span>Progression</span><span><b id="gscore"></b> <button class="seedone" type="button" id="seeDone">Voir mes jeux faits</button></span></div>
       <div class="bar"><i id="gbar"></i></div>
@@ -753,6 +774,21 @@ html[data-lgl=light] .setp{box-shadow:0 18px 50px rgba(20,24,40,.16)}
         <div class="qsum" id="q-sum"></div>
       </div>
       <div class="qlist" id="q-list"></div>
+    </div>
+  </section>
+
+  <!-- FAVORIS -->
+  <section id="v-favs" class="gut" hidden>
+    <div class="wrap games">
+      <div class="fhead">
+        <div><div class="eyebrow">Tes coups de cœur ♥</div><h2 class="wordmark">Mes favoris</h2><p class="muted">Tous les jeux que tu as mis en coup de cœur, toutes consoles confondues. Touche ♡ sur un jeu pour l'ajouter ici.</p></div>
+        <div class="fsum" id="f-sum"></div>
+      </div>
+      <div class="ftools" id="f-tools">
+        <div class="seg" id="f-st" role="group" aria-label="Afficher"><button type="button" data-v="all" aria-pressed="true">Tous</button><button type="button" data-v="todo" aria-pressed="false">À faire</button><button type="button" data-v="done" aria-pressed="false">Faits</button></div>
+        <select class="field" id="f-sort" aria-label="Trier les favoris"><option value="cons">Par console</option><option value="new">Ajoutés en dernier</option><option value="az">A → Z</option><option value="note">Meilleures notes</option><option value="y">Par année</option></select>
+      </div>
+      <div id="f-list"></div>
     </div>
   </section>
 
@@ -2394,7 +2430,7 @@ $("seeDone").onclick=()=>{
   scrollTo({top:0})};
 $("sres").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){$("q").value="";openCons(+b.dataset.go)}});
 function show(v){
-  ["welcome","home","all","console","search","game","quests"].forEach(x=>$("v-"+x).hidden=x!==v);
+  ["welcome","home","all","console","search","game","quests","favs"].forEach(x=>$("v-"+x).hidden=x!==v);$("nav-fav").classList.toggle("on",v==="favs");if(v!=="favs"&&location.hash==="#favoris"){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
   $("nav-home").classList.toggle("on",v==="home");$("nav-all").classList.toggle("on",v==="all");$("nav-q").classList.toggle("on",v==="quests");if(v==="quests")renderQuests();$("foot").hidden=v==="home";
   const m=$("m3d"),want=v==="console"?$("viewer"):$("stage");if(m.parentNode!==want)want.insertBefore(m,want.firstChild);
   if(v==="welcome"){renderWelcome();try{localStorage.setItem("lgl-welcome","1")}catch(e){}}
@@ -2405,6 +2441,36 @@ $("home").onclick=()=>{$("q").value="";show("welcome");scrollTo({top:0})};
 $("nav-home").onclick=()=>{$("q").value="";show("home");go(idx);scrollTo({top:0})};
 $("nav-all").onclick=()=>{$("q").value="";show("all");scrollTo({top:0})};
 $("nav-q").onclick=()=>{$("q").value="";show("quests");scrollTo({top:0})};
+/* ---------- patch_favoris : page des favoris ---------- */
+let fSt="all";
+function showFavs(){$("q").value="";show("favs");renderFavs();scrollTo({top:0});try{history.replaceState(null,"","#favoris")}catch(e){}}
+function favSum(){
+  const l=[...state.fav].map(i=>BYID[i]).filter(Boolean),d=l.filter(g=>state.done.has(g.id)).length,nc=new Set(l.map(g=>g.c)).size;
+  $("f-sum").innerHTML=l.length?`<span class="hrt"><b>${l.length}</b>favori${l.length>1?"s":""}</span><span><b>${d}</b>fait${d>1?"s":""}</span><span><b>${nc}</b>console${nc>1?"s":""}</span>`:"";
+  $("nfav").textContent=state.fav.size?" "+state.fav.size:"";
+}
+function renderFavs(){
+  favSum();
+  const all=[...state.fav].map(i=>BYID[i]).filter(Boolean),so=$("f-sort").value;
+  $("f-tools").hidden=!all.length;
+  $("f-st").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===fSt));
+  if(!all.length){$("f-list").innerHTML=`<div class="empty" style="margin-top:26px">Tu n'as encore aucun favori.<br>Touche ♡ sur un jeu (dans une console, une recherche ou sur la page du jeu) pour le retrouver ici.<br><button class="btn sm" type="button" id="f-go">Parcourir les consoles →</button></div>`;return}
+  let l=all.filter(g=>fSt==="all"||(fSt==="done")===state.done.has(g.id));
+  if(!l.length){$("f-list").innerHTML=`<div class="empty" style="margin-top:26px">${fSt==="done"?"Aucun de tes favoris n'est encore fait. Coche ✓ un jeu quand tu l'as fini.":"Bravo, tous tes favoris sont faits !"}</div>`;return}
+  const az=(a,b)=>a.t.localeCompare(b.t,"fr");
+  if(so==="cons"){
+    const by={};l.forEach(g=>(by[g.c]=by[g.c]||[]).push(g));
+    $("f-list").innerHTML=Object.keys(by).map(Number).sort((a,b)=>C[a].a-C[b].a||a-b).map(ci=>{const gs=by[ci].sort(az),dn=gs.filter(g=>state.done.has(g.id)).length;
+      return`<div class="fgrp"><h3><i style="background:${C[ci].c}"></i><button type="button" data-fc="${ci}" title="Ouvrir la console">${esc(C[ci].n)}</button><small>${gs.length} jeu${gs.length>1?"x":""} · ${dn} fait${dn>1?"s":""}</small></h3><div class="jeux">${gs.map(g=>card(g)).join("")}</div></div>`}).join("");
+    return}
+  if(so==="new")l.reverse();else if(so==="az")l.sort(az);else if(so==="y")l.sort((a,b)=>a.y-b.y||az(a,b));
+  else if(so==="note"){const n=g=>g.ms!=null?g.ms:g.us!=null?g.us*10:-1;l.sort((a,b)=>n(b)-n(a)||az(a,b))}
+  $("f-list").innerHTML=`<div class="jeux" style="margin-top:22px">${l.map(g=>card(g,true)).join("")}</div>`;
+}
+$("nav-fav").onclick=showFavs;
+$("f-sort").onchange=renderFavs;
+$("f-st").onclick=e=>{const b=e.target.closest("button");if(!b)return;fSt=b.dataset.v;renderFavs()};
+$("f-list").addEventListener("click",e=>{const c=e.target.closest("[data-fc]");if(c){openCons(+c.dataset.fc);return}if(e.target.closest("#f-go")){show("all");scrollTo({top:0})}});
 const setTop=()=>document.documentElement.style.setProperty("--toph",document.querySelector(".top").offsetHeight+"px");setTop();addEventListener("resize",setTop);try{new ResizeObserver(setTop).observe(document.querySelector(".top"))}catch(e){}
 
 /* ---------- page jeu ---------- */
@@ -2420,14 +2486,14 @@ GAMES.forEach(g=>g.se=series(g));
 let gcur=null,gfrom="home";
 function openGame(id,noPush){
   const g=BYID[id];if(!g)return;
-  if($("v-game").hidden)gfrom=!$("v-console").hidden?"console":!$("v-search").hidden?"search":"home";
+  if($("v-game").hidden)gfrom=!$("v-console").hidden?"console":!$("v-search").hidden?"search":!$("v-favs").hidden?"favs":"home";
   gcur=g;$("q").value="";show("game");renderGame();scrollTo({top:0});
   try{history.replaceState(null,"","#j-"+g.id)}catch(e){}
 }
 function renderGame(){
   if(gcur)commLoad(gcur.id);
   const g=gcur,c=C[g.c],[bc,bt]=BAND[c.id]||["rgba(255,255,255,.14)","#fff"];
-  $("g-back").textContent=gfrom==="search"?"← Résultats de recherche":gfrom==="console"?"← "+c.n:"← Accueil";
+  $("g-back").textContent=gfrom==="favs"?"← Mes favoris":gfrom==="search"?"← Résultats de recherche":gfrom==="console"?"← "+c.n:"← Accueil";
   $("g-cover").innerHTML=cover(g);
   $("gback").innerHTML=g.pp?`<i class="art sp" style="${sprite(g)}"></i>`:`<i class="art" style="background:linear-gradient(160deg,${c.c},#0b0c10)"></i>`;
   $("g-tags").innerHTML=`<span class="cs" style="background:${bc};color:${bt}">${esc(c.n)}</span><span>${g.y}</span><span>${esc(G[g.g])}</span>${g.er&&ESRB[g.er]?`<span>${ESRB[g.er]}</span>`:""}${g.s?'<span class="st">★ Incontournable</span>':""}${g.a?'<span class="r18">18+ · à voir avec les parents</span>':""}`;
@@ -2454,7 +2520,7 @@ function renderGame(){
   const same=PER[g.c].filter(x=>x!==g&&!seen.has(x.id)&&x.g===g.g).sort((a,b)=>(b.s-a.s)||(b.ms||0)-(a.ms||0)).slice(0,ser.length?6:12);
   $("g-more").innerHTML=(ser.length?`<div class="eyebrow">Dans la même série</div><div class="jeux">${ser.map(x=>card(x,x.c!==g.c)).join("")}</div>`:"")+(same.length?`<div class="eyebrow" style="${ser.length?"margin-top:18px":""}">Sur ${esc(c.n)}, même genre</div><div class="jeux">${same.map(x=>card(x)).join("")}</div>`:"");
 }
-$("g-back").onclick=()=>{const g=gcur;if(gfrom==="search"&&$("q").dataset.last){$("q").value=$("q").dataset.last;renderSearch();return}if(gfrom==="home"){show("home");go(idx);scrollTo({top:0});return}openCons(g.c,g.id)};
+$("g-back").onclick=()=>{const g=gcur;if(gfrom==="favs"){showFavs();return}if(gfrom==="search"&&$("q").dataset.last){$("q").value=$("q").dataset.last;renderSearch();return}if(gfrom==="home"){show("home");go(idx);scrollTo({top:0});return}openCons(g.c,g.id)};
 $("g-done").onclick=()=>{const id=gcur.id,on=!state.done.has(id);setFlag("done",id,on);sessionOps.push(["done",id,on]);commit();if(on)toast("Bravo ! "+gcur.t+" est fait.")};
 $("g-fav").onclick=()=>{const id=gcur.id,on=!state.fav.has(id);setFlag("fav",id,on);sessionOps.push(["fav",id,on]);commit()};
 
@@ -2472,7 +2538,7 @@ function refreshAll(){
   $("code").value=makeCode();renderEraList();
   if(!$("v-console").hidden){const y=scrollY;renderCons();scrollTo({top:y})}else if(!$("v-game").hidden&&gcur){const y=scrollY;renderGame();scrollTo({top:y})}else refreshCards();
   if(!$("v-home").hidden){const c=C[idx],t=PER[idx].length,d=consDone(idx);$("h-done").textContent=d;$("h-pct").textContent=Math.round(d/t*100)+" %";$("h-bar").style.width=(d/t*100)+"%"}
-  qSync();
+  favSum();qSync();
 }
 function commit(){const nu=qNew();saveLocal();refreshAll();if(cloudReady){dirty=true;flush()}sbChanged();if(nu.length)toast(nu.length>1?`🏆 ${nu.length} trophées débloqués !`:`🏆 Trophée débloqué : ${nu[0].t}`,true)}
 
@@ -2788,7 +2854,8 @@ const h=location.hash.match(/^#c-([a-z0-9]+)$/);const hi=h?C.findIndex(c=>c.id==
 refreshAll();go(hi>=0?hi:idx);if(hi>=0)openCons(hi);
 const hj=location.hash.match(/^#j-(.+)$/);if(hj&&BYID[decodeURIComponent(hj[1])]){const g=BYID[decodeURIComponent(hj[1])];idx=g.c;go(g.c);openGame(g.id)}
 else if(hi<0){let seen=true;try{seen=!!localStorage.getItem("lgl-welcome")}catch(e){}if(!seen)show("welcome")}
-addEventListener("hashchange",()=>{const m=location.hash.match(/^#c-([a-z0-9]+)$/);const i=m?C.findIndex(c=>c.id===m[1]):-1;if(i>=0&&(i!==cur||$("v-console").hidden))openCons(i)});
+if(location.hash==="#favoris")showFavs();
+addEventListener("hashchange",()=>{if(location.hash==="#favoris"&&$("v-favs").hidden){showFavs();return}const m=location.hash.match(/^#c-([a-z0-9]+)$/);const i=m?C.findIndex(c=>c.id===m[1]):-1;if(i>=0&&(i!==cur||$("v-console").hidden))openCons(i)});
 initSync();
 })();
 </script>
