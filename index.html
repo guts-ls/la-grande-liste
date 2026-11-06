@@ -2193,7 +2193,8 @@ function viewer(el){
   const holder=new THREE.Group(),mirror=new THREE.Group();s.add(holder);ms.add(mirror);
   const sh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:shadowTex(),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;s.add(sh);
   const v={cid:null,ry:.6,rx:0,drag:null,dist:7,osc:false,base:0,t:0,pop:1,vis:true};
-  const place=()=>{const w=el.clientWidth||1,h=el.clientHeight||1;r.setSize(w,h,false);ca.aspect=w/h;const k=w/h<1.1?1.3:1;ca.position.set(0,v.dist*.36*k,v.dist*k);ca.lookAt(0,v.dist*.02,0);ca.updateProjectionMatrix()};
+  const camAt=()=>{const R=v.dist*(v.k||1)*1.0628,e=Math.max(.1,Math.min(.75,.3466+v.rx));ca.position.set(0,R*Math.sin(e),R*Math.cos(e));ca.lookAt(0,v.dist*.02,0)};
+  const place=()=>{const w=el.clientWidth||1,h=el.clientHeight||1;r.setSize(w,h,false);ca.aspect=w/h;v.k=w/h<1.1?1.3:1;camAt();ca.updateProjectionMatrix()};
   new ResizeObserver(place).observe(el);
   try{new IntersectionObserver(es=>{v.vis=es[es.length-1].isIntersecting}).observe(el)}catch(e){}
   el.addEventListener("pointerdown",e=>{v.drag=[e.clientX,e.clientY,v.ry,v.rx];holdAuto()});
@@ -2201,7 +2202,7 @@ function viewer(el){
   addEventListener("pointerup",()=>{if(v.drag){v.base=v.ry;v.t=0}v.drag=null});
   (function loop(){requestAnimationFrame(loop);if(!v.vis||!el.offsetParent)return;
     if(!v.drag&&!reduce){if(v.osc){v.t+=.012;v.ry=v.base+Math.sin(v.t)*.6}else v.ry+=.004}
-    holder.rotation.y=v.ry;holder.rotation.x=v.rx;mirror.rotation.y=v.ry;mirror.rotation.x=-v.rx;
+    holder.rotation.y=v.ry;mirror.rotation.y=v.ry;camAt();
     if(v.pop<1){v.pop=Math.min(1,(performance.now()-v.p0)/1200);const q=v.pop,a=Math.min(1,q/.7),e=q<.7?.02+1.1*(1-Math.pow(1-a,2)):1.12-.12*(1-Math.cos(Math.PI*(q-.7)/.3))/2,sp=Math.pow(1-q,3)*2.6;holder.scale.setScalar(e);mirror.scale.set(e,-e,e);holder.rotation.y=mirror.rotation.y=v.ry-sp}
     r.autoClear=false;r.clear();r.render(ms,ca);r.clearDepth();r.render(s,ca)})();
   v.setColor=col=>{const c=new THREE.Color(col);rimA.color=c;rimB.color=c.clone().lerp(new THREE.Color(0xffffff),.5);rimAM.color=rimA.color;rimBM.color=rimB.color};
