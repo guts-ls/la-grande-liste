@@ -947,7 +947,7 @@ NEW.n64=c=>{const g=new THREE.Group(),K=kit(g),{box,cyl,slab,rrect,grp}=K,B="#31
   [["#e4002b",-.06,.06],["#00a650",.06,.06],["#0046ad",-.06,-.06],["#ffc20e",.06,-.06]].forEach(([k,x,y])=>box(.11,.11,.06,k,[x,.33+y,.3]));
   box(1.05,.04,.42,"#34363b",[0,.23,.62]);for(let i=0;i<5;i++)box(.9,.02,.02,D,[0,.255,.47+i*.07]);
   box(.3,.06,.16,"#9a9ca2",[-.98,.24,-.2]);box(.3,.06,.16,"#9a9ca2",[.98,.24,-.2]);
-  const k=grp([0,-.2,1.95],[0,.18,0]);pad64(K,k);
+  const k=grp([0,-.1,1.95],[0,.18,0]);pad64(K,k);
   return g};
 /* ---------- PlayStation 5 ---------- */
 NEW.ps5=c=>{const g=new THREE.Group(),K=kit(g),{T,M,add,box,cyl,xgeo,deform,glow,grp}=K;
@@ -975,7 +975,7 @@ NEW.neogeo=c=>{const g=new THREE.Group(),{box,cyl,sph,slab,rrect,grp,tex,decal}=
   decal(1.1,.78,tex(256,182,(x,w,h)=>{const gr=x.createLinearGradient(0,0,w,h);gr.addColorStop(0,"#ff4d2e");gr.addColorStop(.5,"#ffb800");gr.addColorStop(1,"#d81b60");x.fillStyle=gr;x.fillRect(0,0,w,h);
     x.fillStyle="#fff";x.font="bold 40px sans-serif";x.textAlign="center";x.fillText("NEO•GEO",w/2,58);x.fillStyle="rgba(0,0,0,.35)";x.fillRect(20,80,w-40,80)}),[0,.02,.075],[0,0,0],cart);
   box(.5,.05,.14,"#d4a017",[-1.1,.22,.85]);box(.22,.05,.14,"#c33",[1.25,.22,.85]);
-  const s=grp([0,-.06,2.05],[0,.12,0]);stickNeo(kit(g),s);
+  const s=grp([0,-.08,2.05],[0,.12,0]);stickNeo(kit(g),s);
   return g};
 /* ---------- Amiga 500 ---------- */
 NEW.amiga=c=>{const g=new THREE.Group(),{T,box,cyl,ext,grp,tex,decal}=kit(g),C="#e7e1cc",KC="#f3efe3",FK="#b9b4a6";
@@ -1953,7 +1953,8 @@ NEW.switch2=c=>{const g=new THREE.Group(),K=kit(g),{T,M,box,cyl,rrect}=K,F=.09,K
   box(.08,.025,.03,"#1d1e23",[-1.1,.5,F+.01]);box(.08,.025,.03,"#1d1e23",[1.1,.5,F+.01]);box(.025,.08,.03,"#1d1e23",[1.1,.5,F+.01]);
   return g};
 /* ====================== CONSOLES DE SALON RÉALISTES (v3) ====================== */
-const cable=(K,pts,r=.025,col="#1b1b1e",par)=>K.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p))),64,r,8,false),col,[0,0,0],[0,0,0],par);
+/* câble : la courbe ne descend jamais sous son point le plus bas (sinon il passe sous le sol) */
+const cable=(K,pts,r=.025,col="#1b1b1e",par)=>{const lo=Math.min(...pts.map(p=>p[1])),sp=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p))).getPoints(90).map(v=>{if(v.y<lo)v.y=lo;return v});return K.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(sp),110,r,8,false),col,[0,0,0],[0,0,0],par)};
 const at=(o,x,y,z)=>{o.updateMatrix();const v=new THREE.Vector3(x,y,z).applyMatrix4(o.matrix);return [v.x,v.y,v.z]};
 /* manette Xbox (s = échelle, duke = première Xbox) */
 /* ---------- borne d'arcade ---------- */
@@ -2105,10 +2106,10 @@ enh("sms",(g,K)=>{cartIn(K,.8,.52,.13,"#1a1a1c",[-.25,.8,-.35],"SPEED","#e8f0ff"
 enh("md",(g,K)=>{cartIn(K,.85,.5,.14,"#18181a",[-.05,.68,-.12],"TURBO","#2a8aff","#ffd23a");
   [[[-.55,0,1.75],[0,.25,0],[-.55,.12,1.0]],[[.85,0,1.65],[0,-.35,0],[-.15,.12,1.0]]].forEach(([p,r,b])=>wire(K,atP(p,r,0,.12,-.29),b))});
 enh("snes",(g,K)=>{cartIn(K,.9,.58,.16,"#8b8d97",[0,.92,-.25],"DRAGON","#3a2a8a","#ff5a3a",.82,.58);wire(K,atP([.95,0,1.85],[0,-.3,0],0,.08,-.17),[-.35,.12,1.03],.03,"#8b8d97")});
-enh("n64",(g,K)=>{cartIn(K,.95,.62,.16,"#8e9097",[0,.8,-.36],"RALLY 64","#e8402a","#ffd23a",.86,.56);wire(K,atP([0,-.2,1.95],[0,.18,0],0,.3,-.27),[-.78,-.05,1.0],-.19,"#4a4c52");
+enh("n64",(g,K)=>{cartIn(K,.95,.62,.16,"#8e9097",[0,.8,-.36],"RALLY 64","#e8402a","#ffd23a",.86,.56);wire(K,atP([0,-.1,1.95],[0,.18,0],0,.3,-.27),[-.78,-.05,1.0],-.105,"#4a4c52");
   txt(K,.8,.11,"NINTENDO 64",{col:"#c9ccd3",italic:true},[.92,.217,.72],undefined,[-Math.PI/2,0,0])});
 enh("jaguar",(g,K)=>{cartIn(K,.85,.5,.12,"#18181a",[0,.9,-.55],"NOVA","#3a8a3a","#0a1a0a");wire(K,atP([1.55,0,1.7],[0,-.35,0],0,.2,-.47),[.5,.12,1.0])});
-enh("neogeo",(g,K)=>{wire(K,atP([0,-.06,2.05],[0,.12,0],0,.15,-.47),[-.9,-.05,1.0],-.19)});
+enh("neogeo",(g,K)=>{wire(K,atP([0,-.08,2.05],[0,.12,0],0,.15,-.47),[-.9,-.05,1.0],-.058)});
 enh("pce",(g,K)=>{wire(K,atP([1.45,0,.95],[0,-.3,0],0,.11,-.28),[.6,.1,-.6])});
 enh("odyssey",(g,K)=>{[-1,1].forEach(sd=>wire(K,atP([sd*.85,0,1.45],[0,-sd*.18,0],0,.13,-.26),[sd*.95,.15,.86]))});
 enh("megacd",(g,K)=>{const a=atP([1.45,0,1.7],[0,-.35,0],0,.12,-.29);cable(K,[a,[a[0],.03,a[2]-.1],[1.1,.03,1.3],[.9,.4,1.25],[.3,.74,.92]])});
@@ -2146,7 +2147,13 @@ function viewer(el){
   const rimA=new THREE.DirectionalLight(0xffffff,1.3);rimA.position.set(-6,3,-5);s.add(rimA);
   const rimB=new THREE.DirectionalLight(0xffffff,.9);rimB.position.set(6,2,-4);s.add(rimB);
   const fill=new THREE.DirectionalLight(0xffe2c8,.35);fill.position.set(-4,1,6);s.add(fill);
-  const holder=new THREE.Group(),mirror=new THREE.Group();s.add(holder);s.add(mirror);
+  const ms=new THREE.Scene(),hm=new THREE.HemisphereLight(0xdfe6ff,0x101218,.5);hm.position.set(0,-1,0);ms.add(hm);
+  const keyM=new THREE.SpotLight(0xffffff,1.3,0,.55,.6);keyM.position.set(2,-9,5);ms.add(keyM);ms.add(keyM.target);
+  const rimAM=new THREE.DirectionalLight(0xffffff,1.1);rimAM.position.set(-6,-3,-5);ms.add(rimAM);
+  const rimBM=new THREE.DirectionalLight(0xffffff,.75);rimBM.position.set(6,-2,-4);ms.add(rimBM);
+  const fillM=new THREE.DirectionalLight(0xffe2c8,.3);fillM.position.set(-4,-1,6);ms.add(fillM);
+  const RU={uFl:{value:0},uLn:{value:1},uOp:{value:.34}};
+  const holder=new THREE.Group(),mirror=new THREE.Group();s.add(holder);ms.add(mirror);
   const sh=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial({map:shadowTex(),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;s.add(sh);
   const v={cid:null,ry:.6,rx:0,drag:null,dist:7,osc:false,base:0,t:0,pop:1,vis:true};
   const place=()=>{const w=el.clientWidth||1,h=el.clientHeight||1;r.setSize(w,h,false);ca.aspect=w/h;const k=w/h<1.1?1.3:1;ca.position.set(0,v.dist*.36*k,v.dist*k);ca.lookAt(0,v.dist*.02,0);ca.updateProjectionMatrix()};
@@ -2159,13 +2166,19 @@ function viewer(el){
     if(!v.drag&&!reduce){if(v.osc){v.t+=.012;v.ry=v.base+Math.sin(v.t)*.6}else v.ry+=.004}
     holder.rotation.y=v.ry;holder.rotation.x=v.rx;mirror.rotation.y=v.ry;mirror.rotation.x=-v.rx;
     if(v.pop<1){v.pop=Math.min(1,(performance.now()-v.p0)/1200);const q=v.pop,a=Math.min(1,q/.7),e=q<.7?.02+1.1*(1-Math.pow(1-a,2)):1.12-.12*(1-Math.cos(Math.PI*(q-.7)/.3))/2,sp=Math.pow(1-q,3)*2.6;holder.scale.setScalar(e);mirror.scale.set(e,-e,e);holder.rotation.y=mirror.rotation.y=v.ry-sp}
-    r.render(s,ca)})();
-  v.setColor=col=>{const c=new THREE.Color(col);rimA.color=c;rimB.color=c.clone().lerp(new THREE.Color(0xffffff),.5)};
+    r.autoClear=false;r.clear();r.render(ms,ca);r.clearDepth();r.render(s,ca)})();
+  v.setColor=col=>{const c=new THREE.Color(col);rimA.color=c;rimB.color=c.clone().lerp(new THREE.Color(0xffffff),.5);rimAM.color=rimA.color;rimBM.color=rimB.color};
   v.set=c=>{if(v.cid===c.id)return;v.cid=c.id;[holder,mirror].forEach(h=>{while(h.children.length)h.remove(h.children[0])});
     const g=makeModel(c),b=new THREE.Box3().setFromObject(g),sz=new THREE.Vector3(),ct=new THREE.Vector3();b.getSize(sz);b.getCenter(ct);
     g.position.set(-ct.x,-b.min.y,-ct.z);holder.add(g);
-    const m=g.clone(true);m.traverse(o=>{if(o.material){const f=x=>{x=x.clone();x.side=THREE.DoubleSide;x.transparent=true;x.opacity=.2;x.depthWrite=false;return x};o.material=Array.isArray(o.material)?o.material.map(f):f(o.material)}});mirror.add(m);
-    const fy=-sz.y*.45;holder.position.y=fy;mirror.position.y=fy;
+    const m=g.clone(true),dm=new THREE.MeshBasicMaterial({colorWrite:false,side:THREE.DoubleSide}),pre=[];
+    const fade=sh=>{Object.assign(sh.uniforms,RU);sh.vertexShader="varying float vRY;\n"+sh.vertexShader.replace("#include <begin_vertex>","#include <begin_vertex>\nvRY=(modelMatrix*vec4(transformed,1.0)).y;");
+      sh.fragmentShader="uniform float uFl;uniform float uLn;uniform float uOp;varying float vRY;\n"+sh.fragmentShader.replace("#include <dithering_fragment>","#include <dithering_fragment>\nfloat q=clamp(1.0-(uFl-vRY)/uLn,0.0,1.0);gl_FragColor.a*=uOp*q*q;")};
+    m.traverse(o=>{if(!o.material)return;const op=!(Array.isArray(o.material)?o.material[0]:o.material).transparent;
+      const f=x=>{const base=x.opacity;x=x.clone();x.side=THREE.DoubleSide;x.transparent=true;x.depthWrite=false;x.opacity=base;x.onBeforeCompile=fade;x.customProgramCacheKey=()=>"refl";return x};
+      o.material=Array.isArray(o.material)?o.material.map(f):f(o.material);if(op&&o.isMesh)pre.push(o)});
+    pre.forEach(o=>{const d=new THREE.Mesh(o.geometry,dm);d.position.copy(o.position);d.rotation.copy(o.rotation);d.scale.copy(o.scale);o.parent.add(d)});mirror.add(m);
+    const fy=-sz.y*.45;holder.position.y=fy;mirror.position.y=fy;RU.uFl.value=fy;RU.uLn.value=Math.min(1.6,sz.y*.55+.35);
     const R=Math.max(sz.x,sz.z);sh.scale.set(R*1.7,R*1.4,1);sh.position.y=fy+.004;
     v.dist=Math.max(sz.x,sz.y*1.1,sz.z)*2.35+1;v.osc=FRONT.has(c.m);v.ry=v.osc?0:.6;v.base=v.ry;v.t=0;v.rx=0;
     if(!reduce){v.pop=0;v.p0=performance.now();holder.scale.setScalar(.02);mirror.scale.set(.02,-.02,.02)}else{holder.scale.setScalar(1);mirror.scale.set(1,-1,1)}
