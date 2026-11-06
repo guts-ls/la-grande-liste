@@ -932,24 +932,17 @@ function kit(g){
 }
 const NEW={};
 /* ---------- Nintendo 64 ---------- */
-NEW.n64=c=>{const g=new THREE.Group(),{box,cyl,slab,rrect,grp}=kit(g),B="#313237",D="#202125";
+NEW.n64=c=>{const g=new THREE.Group(),K=kit(g),{box,cyl,slab,rrect,grp}=K,B="#313237",D="#202125";
   slab(rrect(2.8,1.95,.35),.42,B,[0,0,0]);
   box(2.5,.16,.08,D,[0,-.05,.97]);for(let i=0;i<4;i++)box(.34,.12,.04,"#141518",[-.78+i*.52,-.05,1.0]);
   slab(rrect(1.45,1.15,.28),.3,B,[0,.33,-.28]);box(1.0,.08,.2,"#111",[0,.5,-.36]);box(1.05,.03,.24,D,[0,.47,-.36]);
   [["#e4002b",-.06,.06],["#00a650",.06,.06],["#0046ad",-.06,-.06],["#ffc20e",.06,-.06]].forEach(([k,x,y])=>box(.11,.11,.06,k,[x,.33+y,.3]));
   box(1.05,.04,.42,"#34363b",[0,.23,.62]);for(let i=0;i<5;i++)box(.9,.02,.02,D,[0,.255,.47+i*.07]);
   box(.3,.06,.16,"#9a9ca2",[-.98,.24,-.2]);box(.3,.06,.16,"#9a9ca2",[.98,.24,-.2]);
-  const k=grp([0,-.1,1.95],[0,.18,0]),G="#6f7279";
-  box(1.5,.18,.42,G,[0,0,0],[0,0,0],k);
-  [[-.58,.2],[0,.0],[.58,-.2]].forEach(([x,rz])=>box(.3,.17,.62,G,[x,-.06,.38],[-.35,rz*.0,0],k));
-  cyl(.07,.1,"#7d7f85",[0,.12,-.02],[0,0,0],20,undefined,k);cyl(.1,.04,"#8d8f95",[0,.18,-.02],[0,0,0],20,undefined,k);
-  box(.26,.05,.08,"#2a2b2f",[-.55,.1,-.02],[0,0,0],k);box(.08,.05,.26,"#2a2b2f",[-.55,.1,-.02],[0,0,0],k);
-  cyl(.075,.05,"#2a5bd7",[.47,.1,.08],[0,0,0],20,undefined,k);cyl(.075,.05,"#2e9e5b",[.33,.1,-.04],[0,0,0],20,undefined,k);
-  [[.62,-.14],[.74,-.06],[.62,.02],[.5,-.06]].forEach(([x,z])=>cyl(.042,.05,"#f2c200",[x+.02,.1,z-.06],[0,0,0],16,undefined,k));
-  cyl(.045,.04,"#d23b3b",[0,.1,-.15],[0,0,0],16,undefined,k);
+  const k=grp([0,-.2,1.95],[0,.18,0]);pad64(K,k);
   return g};
 /* ---------- PlayStation 5 ---------- */
-NEW.ps5=c=>{const g=new THREE.Group(),{T,M,add,box,cyl,xgeo,deform,glow,grp}=kit(g);
+NEW.ps5=c=>{const g=new THREE.Group(),K=kit(g),{T,M,add,box,cyl,xgeo,deform,glow,grp}=K;
   const Wt=M("#f3f4f7",{roughness:.3}),Kc=M("#101116",{roughness:.16,metalness:.3}),H=2.6,y0=.1;
   /* cœur noir brillant */
   add(rgeo(.5,2.42,1.52),Kc,[0,y0+1.25,0]);
@@ -964,20 +957,7 @@ NEW.ps5=c=>{const g=new THREE.Group(),{T,M,add,box,cyl,xgeo,deform,glow,grp}=kit
   /* socle rond */
   cyl(.46,.07,M("#16171c",{roughness:.3,metalness:.2}),[0,.035,0],[0,0,0],48);cyl(.3,.03,"#23252b",[0,.085,0],[0,0,0],48);
   /* manette DualSense posée devant */
-  const k=grp([.8,.3,1.3],[.6,-.5,0],g);k.scale.setScalar(1.35);
-  const ds=new T.Shape();ds.moveTo(-.3,.3);ds.lineTo(.3,.3);ds.quadraticCurveTo(.5,.3,.53,.12);ds.bezierCurveTo(.57,-.1,.58,-.4,.46,-.5);ds.quadraticCurveTo(.36,-.58,.28,-.46);
-  ds.bezierCurveTo(.2,-.3,.14,-.18,0,-.18);ds.bezierCurveTo(-.14,-.18,-.2,-.3,-.28,-.46);ds.quadraticCurveTo(-.36,-.58,-.46,-.5);ds.bezierCurveTo(-.58,-.4,-.57,-.1,-.53,.12);ds.quadraticCurveTo(-.5,.3,-.3,.3);
-  const flat=(sh,d,mat,y,bev)=>{const geo=xgeo(sh,d,bev,32);geo.rotateX(-Math.PI/2);return add(geo,mat,[0,y,0],[0,0,0],k)};
-  flat(ds,.17,Wt,.085,.06);
-  const pl=new T.Shape();pl.moveTo(-.3,.04);pl.lineTo(.3,.04);pl.bezierCurveTo(.3,-.12,.2,-.24,0,-.24);pl.bezierCurveTo(-.2,-.24,-.3,-.12,-.3,.04);
-  flat(pl,.03,Kc,.172,.012);
-  const tp=new T.Shape(),tw=.44,th=.25;tp.moveTo(-tw/2,.04);tp.lineTo(tw/2,.04);tp.lineTo(tw/2-.02,.04+th);tp.lineTo(-tw/2+.02,.04+th);tp.lineTo(-tw/2,.04);
-  flat(tp,.03,M("#dfe2e8",{roughness:.6}),.18,.012);box(.4,.004,.004,glow("#3d8bff",1.4),[0,.197,-.045],[0,0,0],k);
-  [-1,1].forEach(sd=>box(.012,.012,.22,glow("#3d8bff",1.4),[sd*.235,.18,-.17],[0,-sd*.04,0],k));
-  [-.16,.16].forEach(x=>{cyl(.065,.05,"#16171c",[x,.2,.09],[0,0,0],24,undefined,k);cyl(.05,.02,"#2a2c33",[x,.23,.09],[0,0,0],24,undefined,k)});
-  cyl(.025,.02,"#2a2c33",[0,.19,.15],[0,0,0],16,undefined,k);
-  box(.17,.03,.055,"#8d919b",[-.38,.18,-.08],[0,0,0],k);box(.055,.03,.17,"#8d919b",[-.38,.18,-.08],[0,0,0],k);
-  [[0,-.07],[.07,0],[0,.07],[-.07,0]].forEach(([x,z])=>cyl(.032,.03,"#8d919b",[.38+x,.18,-.08+z],[0,0,0],20,undefined,k));
+  const k=grp([.95,0,1.45],[0,-.45,0],g);k.scale.setScalar(1.35);padDS5(K,k);
   return g};
 /* ---------- Neo Geo AES ---------- */
 NEW.neogeo=c=>{const g=new THREE.Group(),{box,cyl,sph,slab,rrect,grp,tex,decal}=kit(g),K="#141416";
@@ -987,11 +967,7 @@ NEW.neogeo=c=>{const g=new THREE.Group(),{box,cyl,sph,slab,rrect,grp,tex,decal}=
   decal(1.1,.78,tex(256,182,(x,w,h)=>{const gr=x.createLinearGradient(0,0,w,h);gr.addColorStop(0,"#ff4d2e");gr.addColorStop(.5,"#ffb800");gr.addColorStop(1,"#d81b60");x.fillStyle=gr;x.fillRect(0,0,w,h);
     x.fillStyle="#fff";x.font="bold 40px sans-serif";x.textAlign="center";x.fillText("NEO•GEO",w/2,58);x.fillStyle="rgba(0,0,0,.35)";x.fillRect(20,80,w-40,80)}),[0,.02,.075],[0,0,0],cart);
   box(.5,.05,.14,"#d4a017",[-1.1,.22,.85]);box(.22,.05,.14,"#c33",[1.25,.22,.85]);
-  const s=grp([0,-.06,2.05],[0,.12,0]);
-  slab(rrect(1.9,.95,.16),.3,K,[0,0,0],0,.05,s);box(1.7,.04,.7,"#202024",[0,.16,0],[0,0,0],s);
-  cyl(.035,.32,"#111",[-.55,.33,.02],[0,0,0],12,undefined,s);sph(.13,"#d6202a",[-.55,.52,.02],[1,1,1],s);cyl(.16,.05,"#0b0b0c",[-.55,.18,.02],[0,0,0],24,undefined,s);
-  [["#e02a2a",.05,.12],["#f2c200",.3,0],["#2e9e5b",.55,-.05],["#2b6cd7",.8,-.02]].forEach(([k,x,z])=>cyl(.1,.07,k,[x,.2,z+.05],[0,0,0],24,undefined,s));
-  [[-.1,-.3],[.15,-.3]].forEach(([x,z])=>box(.14,.04,.07,"#cfcfcf",[x,.18,z],[0,0,0],s));
+  const s=grp([0,-.06,2.05],[0,.12,0]);stickNeo(kit(g),s);
   return g};
 /* ---------- Amiga 500 ---------- */
 NEW.amiga=c=>{const g=new THREE.Group(),{T,box,cyl,ext,grp,tex,decal}=kit(g),C="#e7e1cc",KC="#f3efe3",FK="#b9b4a6";
@@ -1011,17 +987,462 @@ NEW.amiga=c=>{const g=new THREE.Group(),{T,box,cyl,ext,grp,tex,decal}=kit(g),C="
   box(1.4,.18,1.2,"#d8d2bd",[0,-.86,0],[0,0,0],m);
   const mo=grp([2.0,-.12,.2]);box(.42,.16,.6,C,[0,0,0],[0,0,0],mo);box(.19,.03,.22,"#d9d3bf",[-.1,.09,-.17],[0,0,0],mo);box(.19,.03,.22,"#d9d3bf",[.1,.09,-.17],[0,0,0],mo);
   return g};
+/* ====================== MANETTES v4 : réalistes, corps d'une seule pièce (surface implicite) ====================== */
+/* Primitives à distance signée, fondues entre elles (smin), maillées par « surface nets ». */
+const SDP={
+  cap:(a,b,r,r2=r)=>{const bx=b[0]-a[0],by=b[1]-a[1],bz=b[2]-a[2],bb=bx*bx+by*by+bz*bz,R=Math.max(r,r2);
+    return {f:(x,y,z)=>{const px=x-a[0],py=y-a[1],pz=z-a[2];let h=(px*bx+py*by+pz*bz)/bb;h=h<0?0:h>1?1:h;const dx=px-bx*h,dy=py-by*h,dz=pz-bz*h;return Math.sqrt(dx*dx+dy*dy+dz*dz)-(r+(r2-r)*h)},
+      lo:[0,1,2].map(i=>Math.min(a[i],b[i])-R),hi:[0,1,2].map(i=>Math.max(a[i],b[i])+R)}},
+  cy:(c,R,h,r,sx=1,sz=1)=>({f:(x,y,z)=>{const px=(x-c[0])/sx,pz=(z-c[2])/sz,dx=Math.sqrt(px*px+pz*pz)-R+r,dy=Math.abs(y-c[1])-h+r,mx=dx>0?dx:0,my=dy>0?dy:0;return Math.min(Math.max(dx,dy),0)+Math.sqrt(mx*mx+my*my)-r},
+    lo:[c[0]-R*sx,c[1]-h,c[2]-R*sz],hi:[c[0]+R*sx,c[1]+h,c[2]+R*sz]}),
+  box:(c,hs,r,ry=0)=>{const co=Math.cos(ry),si=Math.sin(ry),e=Math.max(hs[0],hs[2])*1.42;
+    return {f:(x,y,z)=>{const X=x-c[0],Z=z-c[2],px=Math.abs(co*X-si*Z)-hs[0]+r,py=Math.abs(y-c[1])-hs[1]+r,pz=Math.abs(si*X+co*Z)-hs[2]+r,mx=px>0?px:0,my=py>0?py:0,mz=pz>0?pz:0;
+      return Math.sqrt(mx*mx+my*my+mz*mz)+Math.min(Math.max(px,py,pz),0)-r},lo:[c[0]-e,c[1]-hs[1],c[2]-e],hi:[c[0]+e,c[1]+hs[1],c[2]+e]}},
+  ell:(c,s)=>({f:(x,y,z)=>{const a=(x-c[0])/s[0],b=(y-c[1])/s[1],d=(z-c[2])/s[2],k0=Math.sqrt(a*a+b*b+d*d),k1=Math.sqrt(a*a/(s[0]*s[0])+b*b/(s[1]*s[1])+d*d/(s[2]*s[2]));return k1>1e-9?k0*(k0-1)/k1:-Math.min(...s)},
+    lo:[c[0]-s[0],c[1]-s[1],c[2]-s[2]],hi:[c[0]+s[0],c[1]+s[1],c[2]+s[2]]})
+};
+const smin=(a,b,k)=>{if(k<=0)return Math.min(a,b);const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25};
+/* P : liste de primitives ({...,k,sub}) ; renvoie {geo,F,top} — top(x,z) donne la hauteur de la surface */
+const blobGeo=(P,k=.06,cs=.016)=>{
+  const F=(x,y,z)=>{let d=1e9;for(const q of P){const v=q.f(x,y,z),kk=q.k!=null?q.k:k;d=q.sub?-smin(-d,v,kk):smin(d,v,kk)}return d};
+  let lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];P.forEach(q=>{if(q.sub)return;for(let i=0;i<3;i++){lo[i]=Math.min(lo[i],q.lo[i]);hi[i]=Math.max(hi[i],q.hi[i])}});
+  const mg=k+cs*2;lo=lo.map(v=>v-mg);hi=hi.map(v=>v+mg);
+  const nx=Math.ceil((hi[0]-lo[0])/cs)+1,ny=Math.ceil((hi[1]-lo[1])/cs)+1,nz=Math.ceil((hi[2]-lo[2])/cs)+1;
+  const V=new Float32Array(nx*ny*nz),id=(i,j,l)=>(l*ny+j)*nx+i;
+  for(let l=0;l<nz;l++)for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)V[id(i,j,l)]=F(lo[0]+i*cs,lo[1]+j*cs,lo[2]+l*cs);
+  const cx=nx-1,cyn=ny-1,C=new Int32Array(cx*cyn*(nz-1)).fill(-1),cid=(i,j,l)=>(l*cyn+j)*cx+i,pos=[];
+  const CO=[[0,0,0],[1,0,0],[0,1,0],[1,1,0],[0,0,1],[1,0,1],[0,1,1],[1,1,1]],ED=[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]],g=new Float32Array(8);
+  for(let l=0;l<nz-1;l++)for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){let m=0;
+    for(let c=0;c<8;c++){g[c]=V[id(i+CO[c][0],j+CO[c][1],l+CO[c][2])];if(g[c]<0)m|=1<<c}
+    if(m===0||m===255)continue;let sx=0,sy=0,sz=0,n=0;
+    for(const [a,b] of ED){if((g[a]<0)===(g[b]<0))continue;const t=g[a]/(g[a]-g[b]);sx+=CO[a][0]+(CO[b][0]-CO[a][0])*t;sy+=CO[a][1]+(CO[b][1]-CO[a][1])*t;sz+=CO[a][2]+(CO[b][2]-CO[a][2])*t;n++}
+    C[cid(i,j,l)]=pos.length/3;pos.push(lo[0]+(i+sx/n)*cs,lo[1]+(j+sy/n)*cs,lo[2]+(l+sz/n)*cs)}
+  const idx=[],quad=(a,b,c,d,fl)=>{if(a<0||b<0||c<0||d<0)return;fl?idx.push(a,c,b,a,d,c):idx.push(a,b,c,a,c,d)};
+  for(let l=0;l<nz;l++)for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const v0=V[id(i,j,l)]<0;
+    if(i<nx-1&&j>0&&l>0&&j<ny-1&&l<nz-1&&v0!==(V[id(i+1,j,l)]<0))quad(C[cid(i,j-1,l-1)],C[cid(i,j,l-1)],C[cid(i,j,l)],C[cid(i,j-1,l)],!v0);
+    if(j<ny-1&&i>0&&l>0&&i<nx-1&&l<nz-1&&v0!==(V[id(i,j+1,l)]<0))quad(C[cid(i-1,j,l-1)],C[cid(i-1,j,l)],C[cid(i,j,l)],C[cid(i,j,l-1)],!v0);
+    if(l<nz-1&&i>0&&j>0&&i<nx-1&&j<ny-1&&v0!==(V[id(i,j,l+1)]<0))quad(C[cid(i-1,j-1,l)],C[cid(i,j-1,l)],C[cid(i,j,l)],C[cid(i-1,j,l)],!v0)}
+  /* recolle les sommets sur la surface et normales lisses par le gradient */
+  const e=cs*.4,nor=new Float32Array(pos.length);
+  for(let v=0;v<pos.length;v+=3){let x=pos[v],y=pos[v+1],z=pos[v+2];
+    for(let it=0;it<3;it++){const d=F(x,y,z),gx=F(x+e,y,z)-F(x-e,y,z),gy=F(x,y+e,z)-F(x,y-e,z),gz=F(x,y,z+e)-F(x,y,z-e),gl=Math.sqrt(gx*gx+gy*gy+gz*gz)||1;
+      if(it<2){const s=d*2*e/gl;x-=gx/gl*s;y-=gy/gl*s;z-=gz/gl*s}else{nor[v]=gx/gl;nor[v+1]=gy/gl;nor[v+2]=gz/gl}}
+    pos[v]=x;pos[v+1]=y;pos[v+2]=z}
+  const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));geo.setAttribute("normal",new THREE.BufferAttribute(nor,3));geo.setIndex(idx);
+  const top=(x,z)=>{let y=hi[1],s=cs*.5;while(y>lo[1]&&F(x,y,z)>0)y-=s;let a=y,b=y+s;for(let it=0;it<14;it++){const m=(a+b)/2;F(x,m,z)>0?b=m:a=m}return (a+b)/2};
+  return {geo,F,top}};
+/* ---------- contours de manette vus de dessus ---------- */
+/* Catmull-Rom fermé */
+const splC=(pts,n=8)=>{const o=[],N=pts.length;for(let i=0;i<N;i++){const a=pts[(i-1+N)%N],b=pts[i],c=pts[(i+1)%N],d=pts[(i+2)%N];
+  for(let t=0;t<n;t++){const s=t/n,s2=s*s,s3=s2*s;o.push([0,1].map(k=>.5*(2*b[k]+(-a[k]+c[k])*s+(2*a[k]-5*b[k]+4*c[k]-d[k])*s2+(-a[k]+3*b[k]-3*c[k]+d[k])*s3)))}}return o};
+/* demi-contour (x ≥ 0, du haut vers le bas, les deux bouts sur l'axe) -> contour symétrique */
+const mirC=h=>[...h,...h.slice(1,-1).reverse().map(([x,z])=>[-x,z])];
+const sdPoly=(v,x,z)=>{let d=(x-v[0][0])**2+(z-v[0][1])**2,s=1;for(let i=0,j=v.length-1;i<v.length;j=i,i++){const ex=v[j][0]-v[i][0],ez=v[j][1]-v[i][1],wx=x-v[i][0],wz=z-v[i][1];
+  let h=(wx*ex+wz*ez)/(ex*ex+ez*ez);h=h<0?0:h>1?1:h;const bx=wx-ex*h,bz=wz-ez*h;d=Math.min(d,bx*bx+bz*bz);const c1=z>=v[i][1],c2=z<v[j][1],c3=ex*wz>ez*wx;if((c1&&c2&&c3)||(!c1&&!c2&&!c3))s=-s}return s*Math.sqrt(d)};
+/* distance au contour, précalculée sur une grille 2D */
+const field2=(poly,st=.01,mg=.2)=>{let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;poly.forEach(([x,z])=>{x0=Math.min(x0,x);x1=Math.max(x1,x);z0=Math.min(z0,z);z1=Math.max(z1,z)});
+  const bx=[x0,x1,z0,z1];x0-=mg;x1+=mg;z0-=mg;z1+=mg;const nx=Math.ceil((x1-x0)/st)+1,nz=Math.ceil((z1-z0)/st)+1,G=new Float32Array(nx*nz);
+  for(let j=0;j<nz;j++)for(let i=0;i<nx;i++)G[j*nx+i]=sdPoly(poly,x0+i*st,z0+j*st);
+  const f=(x,z)=>{let u=(x-x0)/st,w=(z-z0)/st,ex=0;if(u<0){ex-=u*st;u=0}if(u>nx-1.001){ex+=(u-nx+1.001)*st;u=nx-1.001}if(w<0){ex-=w*st;w=0}if(w>nz-1.001){ex+=(w-nz+1.001)*st;w=nz-1.001}
+    const i=u|0,j=w|0,a=u-i,b=w-j,k=j*nx+i;return G[k]*(1-a)*(1-b)+G[k+1]*a*(1-b)+G[k+nx]*(1-a)*b+G[k+nx+1]*a*b+ex};f.box=bx;return f};
+const sstep=(a,b,v)=>{const t=Math.min(1,Math.max(0,(v-a)/(b-a)));return t*t*(3-2*t)};
+/* corps extrudé depuis le contour, arrondi (r), épaisseur hh(x,z) et poignées qui plongent (droop) */
+SDP.pad=(half,o)=>{const F2=field2(splC(mirC(half))),{yc,hh,droop,r}=o,b=F2.box;
+  return {f:(x,y,z)=>{const wx=F2(x,z)+r,wy=Math.abs(y+droop(x,z)-yc)-hh(x,z)+r,mx=wx>0?wx:0,my=wy>0?wy:0;return Math.min(Math.max(wx,wy),0)+Math.sqrt(mx*mx+my*my)-r},
+    lo:[b[0],o.y0,b[2]],hi:[b[1],o.y1,b[3]]}};
+/* corps de manette mis en cache (même manette dans plusieurs scènes) */
+const PADC={};
+const padBody=(K,par,key,mk,mat,k=.05,cs=.013)=>{const b=PADC[key]||(PADC[key]=blobGeo(mk(),k,cs));K.add(b.geo,mat,[0,0,0],[0,0,0],par);return b.top};
+const rb=(K,par,w,h,d,col,p,r=[0,0,0])=>K.add(rgeo(w,h,d),col,p,r,par);
+const lathe=(K,par,prof,col,p,seg=32)=>K.add(new THREE.LatheGeometry(prof.slice().reverse().map(([r,y])=>new THREE.Vector2(r,y)),seg),col,p,[0,0,0],par);
+/* bouton rond bombé dans son puits */
+const pbtn=(K,par,x,y,z,r,col,well="#0e0f12",h=.026)=>{K.cyl(r*1.16,.012,well,[x,y-.002,z],[0,0,0],32,undefined,par);
+  return lathe(K,par,[[0,h],[r*.55,h*.97],[r*.85,h*.86],[r*.98,h*.62],[r,h*.3],[r,-.004]],col,[x,y-.002,z])};
+/* stick analogique : puits, rotule, tige et chapeau creusé avec bord strié */
+const pstick=(K,par,x,y,z,col="#1a1b1f",r=.062,o={})=>{const {M}=K;K.cyl(r*1.42,.012,o.well||"#0b0c0e",[x,y-.002,z],[0,0,0],36,undefined,par);
+  K.add(new THREE.SphereGeometry(r*.85,28,10,0,Math.PI*2,0,Math.PI/2),o.dome||col,[x,y-.008,z],[0,0,0],par).scale.y=.45;
+  K.cyl(.024,.05,col,[x,y+.03,z],[0,0,0],14,undefined,par);
+  lathe(K,par,[[0,.016],[r*.45,.018],[r*.78,.026],[r*.95,.034],[r,.03],[r*1.01,.016],[r*.93,0],[r*.5,-.004],[0,-.004]],col,[x,y+.05,z],40);
+  K.add(new THREE.TorusGeometry(r*.97,.008,8,40),M(o.ring||"#2c2e34",{roughness:.85}),[x,y+.074,z],[Math.PI/2,0,0],par)};
+/* flèche de croix PlayStation (pointe vers le centre) */
+const psArrow=(K,par,x,y,z,ang,col)=>{const s=new THREE.Shape();s.moveTo(.018,0);s.lineTo(.044,-.031);s.lineTo(.1,-.031);s.quadraticCurveTo(.112,-.031,.112,-.02);s.lineTo(.112,.02);s.quadraticCurveTo(.112,.031,.1,.031);s.lineTo(.044,.031);s.closePath();
+  const g=new THREE.ExtrudeGeometry(s,{depth:.012,bevelEnabled:true,bevelThickness:.008,bevelSize:.006,bevelSegments:3});g.rotateX(-Math.PI/2);const m=K.add(g,col,[x,y,z],[0,ang,0],par);
+  const t=new THREE.Shape();t.moveTo(.09,0);t.lineTo(.072,-.012);t.lineTo(.072,.012);t.closePath();const tg=new THREE.ShapeGeometry(t);tg.rotateX(-Math.PI/2);K.add(tg,"#0c0d10",[x,y+.0285,z],[0,ang,0],par);return m};
+/* croix d'une pièce (Nintendo, Sega, Xbox) */
+const dcross=(K,par,x,y,z,col,s=1,o={})=>{if(o.well!==false)K.cyl(.115*s,.012,o.well||"#0b0c0e",[x,y-.002,z],[0,0,0],32,undefined,par);
+  const L=.105*s,W=.036*s,sh=new THREE.Shape();sh.moveTo(-W,-L);sh.lineTo(W,-L);sh.lineTo(W,-W);sh.lineTo(L,-W);sh.lineTo(L,W);sh.lineTo(W,W);sh.lineTo(W,L);sh.lineTo(-W,L);sh.lineTo(-W,W);sh.lineTo(-L,W);sh.lineTo(-L,-W);sh.lineTo(-W,-W);sh.closePath();
+  const g=new THREE.ExtrudeGeometry(sh,{depth:.014,bevelEnabled:true,bevelThickness:.008,bevelSize:.007,bevelSegments:3});g.rotateX(-Math.PI/2);K.add(g,col,[x,y+.002,z],[0,0,0],par);
+  K.cyl(.014*s,.004,"#0b0c0e",[x,y+.031,z],[0,0,0],16,undefined,par)};
+/* petite gravure (texte ou symbole) posée à plat */
+const flatT=(K,par,w,h,t,x,y,z,ry=0)=>tdecal(K,w,h,t,[x,y+.002,z],[-Math.PI/2,0,ry],par);
+
+/* ---------- DualShock 4 (contour extrudé) ---------- */
+const DS_HALF=[[0,-.235],[.14,-.24],[.3,-.25],[.42,-.245],[.5,-.2],[.535,-.11],[.54,-.01],[.525,.1],[.5,.21],[.47,.31],[.43,.385],[.37,.42],[.31,.4],[.275,.33],[.255,.24],[.23,.19],[.17,.178],[.1,.155],[.04,.13],[0,.125]];
+const DS4_HALF=[[0,-.25],[.16,-.255],[.32,-.26],[.44,-.245],[.51,-.19],[.54,-.1],[.545,0],[.53,.12],[.505,.23],[.47,.33],[.42,.405],[.36,.43],[.3,.4],[.27,.32],[.25,.23],[.215,.185],[.15,.17],[.08,.155],[0,.15]];
+/* ---------- DualShock 4 : relevée sur photo — pavé tactile, barre lumineuse, poignées plus courtes ---------- */
+const padDS4=(K,par)=>{const {M,glow}=K,B=M("#1b1c20",{roughness:.6}),D="#202126",S="#131417",
+  top=padBody(K,par,"ds4b",()=>{const P=[SDP.box([0,.29,-.085],[.31,.045,.13],.04),SDP.box([0,.28,.06],[.1,.045,.07],.03)];
+    [-1,1].forEach(sd=>P.push(SDP.cy([sd*.33,.28,-.06],.165,.06,.04),SDP.cy([sd*.15,.27,.1],.105,.07,.035),SDP.cap([sd*.35,.21,-.0],[sd*.4,.115,.27],.13,.11)));return P},B,.045);
+  [-1,1].forEach(sd=>{rb(K,par,.17,.034,.07,D,[sd*.33,.315,-.222]);rb(K,par,.15,.06,.08,D,[sd*.33,.245,-.225])});
+  /* croix en 4 flèches et △ ○ ✕ □ */
+  let y=top(-.33,-.06);[0,Math.PI/2,Math.PI,-Math.PI/2].forEach(a=>psArrow(K,par,-.33,y+.002,-.06,a,D));
+  y=top(.33,-.06);[["tri","#3ec28f",0,-.09],["cir","#ff5a5f",.09,0],["x","#7aa7ff",0,.09],["sq","#ff86c8",-.09,0]].forEach(([t,k,dx,dz])=>{
+    pbtn(K,par,.33+dx,y+.002,-.06+dz,.04,M(D,{roughness:.3}));flatT(K,par,.05,.05,symT(K,t,k),.33+dx,y+.03,-.06+dz)});
+  /* pavé tactile, barre lumineuse, SHARE / OPTIONS */
+  y=top(0,-.1);rrS(K,par,.32,.18,.03,.02,M("#24262c",{roughness:.28}),0,y+.004,-.1);rb(K,par,.28,.012,.016,glow("#3d8bff",2),[0,y-.004,-.212]);
+  [-1,1].forEach(sd=>rrS(K,par,.026,.05,.013,.018,D,sd*.205,top(sd*.205,-.17)+.004,-.17,0));
+  /* sticks, bouton PS, grille du haut-parleur */
+  [-1,1].forEach(sd=>pstick(K,par,sd*.15,top(sd*.15,.1),.1,S,.064,{dome:S}));
+  y=top(0,.07);pbtn(K,par,0,y,.07,.028,M("#202126",{roughness:.3}));flatT(K,par,.034,.034,psLogo(K),0,y+.024,.07);
+  for(let i=-2;i<=2;i++)for(let j=0;j<2;j++)K.cyl(.006,.003,"#0c0d0f",[i*.018+(j?.009:0),top(0,.015)+.001,.005+j*.018],[0,0,0],8,undefined,par)};
+
+/* ---------- DualSense : relevée sur photo — coque blanche, centre noir, pavé tactile blanc, boutons translucides ---------- */
+const padDS5=(K,par)=>{const {M,glow}=K,W=M("#f1f2f5",{roughness:.45}),Bk=M("#16171b",{roughness:.55}),C=M("#c6c9d0",{roughness:.15,metalness:.05}),
+  topW=padBody(K,par,"ds5w",()=>{const P=[];[-1,1].forEach(sd=>P.push(SDP.cy([sd*.33,.28,-.07],.17,.06,.045),SDP.cap([sd*.36,.215,-.0],[sd*.45,.12,.28],.13,.108)));return P},W,.06),
+  topB=padBody(K,par,"ds5b",()=>[SDP.box([0,.27,-.04],[.27,.05,.17],.05),SDP.box([0,.27,.08],[.1,.045,.07],.03),...[-1,1].map(sd=>SDP.cy([sd*.15,.265,.1],.11,.065,.035))],Bk,.05),
+  top=(x,z)=>Math.max(topW(x,z),topB(x,z));
+  [-1,1].forEach(sd=>{rb(K,par,.17,.034,.07,W,[sd*.33,.315,-.232],[0,sd*.1,0]);rb(K,par,.15,.065,.085,W,[sd*.33,.245,-.235],[0,sd*.1,0])});
+  /* pavé tactile blanc bordé de lumière */
+  rrS(K,par,.36,.21,.035,.05,W,0,.33,-.11,0,.015);[-1,1].forEach(sd=>rb(K,par,.012,.012,.17,glow("#3d8bff",1.6),[sd*.186,.348,-.11]));
+  /* croix et boutons translucides */
+  let y=top(-.33,-.07);[0,Math.PI/2,Math.PI,-Math.PI/2].forEach(a=>psArrow(K,par,-.33,y+.002,-.07,a,C));
+  y=top(.33,-.07);[["tri",0,-.088],["cir",.088,0],["x",0,.088],["sq",-.088,0]].forEach(([t,dx,dz])=>{pbtn(K,par,.33+dx,y+.002,-.07+dz,.04,C,"#d9dbe0");flatT(K,par,.046,.046,symT(K,t,"#8a8f99"),.33+dx,y+.03,-.07+dz)});
+  [-1,1].forEach(sd=>rrS(K,par,.024,.05,.012,.018,"#e6e8ec",sd*.215,top(sd*.215,-.2)+.004,-.2));
+  [-1,1].forEach(sd=>pstick(K,par,sd*.15,topB(sd*.15,.1),.1,"#121316",.064,{dome:"#121316"}));
+  y=topB(0,.06);flatT(K,par,.05,.05,psLogo(K),0,y+.003,.06);rrS(K,par,.05,.014,.007,.012,"#7d828c",0,topB(0,.115)+.004,.115);
+  for(let i=-2;i<=2;i++)for(let j=0;j<2;j++)K.cyl(.006,.003,"#0a0a0c",[i*.02+(j?.01:0),topB(0,.0)+.001,-.005+j*.02],[0,0,0],8,undefined,par)};
+
+/* ---------- DualShock (v = 1, 2, 3) : relevée sur photo — deux disques, pont, tourelles de sticks, longues poignées ---------- */
+const padPS=(K,par,v,col)=>{if(v===4)return padDS4(K,par);
+  const {M,glow}=K,dark=!col||col==="#16171b",B=M(col||"#1a1b1f",{roughness:.55}),D=dark?"#1d1e22":"#34353a",S=dark?"#131417":"#26272b",lc=dark?"#7d808a":"#3e3f45",
+  top=padBody(K,par,"ds",()=>{const P=[SDP.box([0,.29,-.095],[.3,.045,.125],.035),SDP.box([0,.29,.035],[.12,.045,.065],.03)];
+    [-1,1].forEach(sd=>P.push(SDP.cy([sd*.31,.28,-.06],.165,.06,.035),SDP.cy([sd*.165,.27,.085],.1,.07,.03),SDP.cap([sd*.335,.215,-.02],[sd*.385,.115,.245],.125,.1)));return P},B,.035);
+  /* rebord des deux disques */
+  [-1,1].forEach(sd=>K.add(new THREE.TorusGeometry(.15,.007,8,48),B,[sd*.31,top(sd*.31,-.06)+.001,-.06],[Math.PI/2,0,0],par));
+  /* L1/L2 et R1/R2 empilées au dos */
+  [-1,1].forEach(sd=>{rb(K,par,.16,.034,.07,D,[sd*.31,.315,-.225]);rb(K,par,.15,.05,.07,D,[sd*.31,.25,-.222])});
+  /* croix : 4 touches dans un creux en croix */
+  let y=top(-.31,-.06);rb(K,par,.27,.006,.085,"#0d0e10",[-.31,y-.001,-.06]);rb(K,par,.085,.006,.27,"#0d0e10",[-.31,y-.001,-.06]);
+  [0,Math.PI/2,Math.PI,-Math.PI/2].forEach(a=>psArrow(K,par,-.31,y+.002,-.06,a,D));
+  /* △ ○ ✕ □ */
+  y=top(.31,-.06);[["tri","#3ec28f",0,-.095],["cir","#ff5a5f",.095,0],["x","#7aa7ff",0,.095],["sq","#ff86c8",-.095,0]].forEach(([t,k,dx,dz])=>{
+    pbtn(K,par,.31+dx,y+.002,-.06+dz,.042,M(D,{roughness:.3}));flatT(K,par,.05,.05,symT(K,t,k),.31+dx,y+.03,-.06+dz)});
+  /* sticks sur leurs tourelles */
+  [-1,1].forEach(sd=>pstick(K,par,sd*.165,top(sd*.165,.085),.085,S,.064,{dome:S}));
+  const g=(c,w,h,s,x,z)=>flatT(K,par,w,h,label(K,Math.round(64*w/h),64,s,{col:c,weight:"normal"}),x,top(x,z),z);
+  /* SELECT (rectangle), START (triangle), ANALOG et sa diode */
+  y=top(-.08,-.065);rb(K,par,.06,.018,.028,S,[-.08,y+.004,-.065]);g(lc,.08,.02,"SELECT",-.08,-.028);
+  const tr=new THREE.Shape();tr.moveTo(-.026,-.02);tr.lineTo(.03,0);tr.lineTo(-.026,.02);tr.closePath();const tg=new THREE.ExtrudeGeometry(tr,{depth:.008,bevelEnabled:true,bevelThickness:.005,bevelSize:.004,bevelSegments:2});tg.rotateX(-Math.PI/2);
+  K.add(tg,S,[.08,top(.08,-.065)+.002,-.065],[0,0,0],par);g(lc,.07,.02,"START",.08,-.028);
+  if(v===3){pbtn(K,par,0,top(0,.05),.05,.03,M("#202126",{roughness:.3}));flatT(K,par,.036,.036,psLogo(K),0,top(0,.05)+.024,.05);
+    for(let i=0;i<4;i++)K.cyl(.006,.004,i?"#3a1010":glow("#ff3030",1.4),[-.06+i*.04,top(-.06+i*.04,-.2)+.001,-.2],[0,0,0],8,undefined,par)}
+  else{rb(K,par,.036,.016,.024,S,[0,top(0,.035)+.004,.035]);g(lc,.08,.02,"ANALOG",0,.006);K.cyl(.008,.005,v===2?glow("#ff3030",1.5):"#4a1414",[0,top(0,.068)+.002,.068],[0,0,0],10,undefined,par)}
+  flatT(K,par,.05,.05,psLogo(K),0,top(0,-.125),-.125);g(dark?"#8a8d96":"#2e2f34",.2,.032,v===3?"DUALSHOCK 3":v===2?"DUALSHOCK 2":"DUALSHOCK",0,-.18)};
+
+/* ---------- manette Xbox Series / One : contour relevé sur photo (duke = première Xbox, plus massive) ---------- */
+const XB_HALF=[[0,-.266],[.215,-.266],[.313,-.256],[.37,-.207],[.42,-.124],[.476,.043],[.497,.182],[.51,.33],[.476,.425],[.424,.453],[.37,.44],[.306,.35],[.236,.293],[.153,.272],[0,.268]];
+const padX=(K,par,col="#1d1e22",duke=false)=>{const {M}=K,s=duke?1.16:1,B=M(col,{roughness:.62}),D="#141519",yc=.27,
+  top0=padBody(K,par,"xb"+(duke?"d":""),()=>[SDP.pad(XB_HALF.map(([x,z])=>[x*s,z*s]),{yc,r:.085,y0:-.05,y1:.42,hh:(x,z)=>.085+.035*sstep(.1*s,.4*s,z),droop:(x,z)=>z>.15*s?1.6*(z-.15*s)**2/s:0}),
+    SDP.cy([0,.28,-.07*s],.25*s,.085,.06)],B),top=(x,z)=>top0(x*s,z*s),P=(x,z)=>[x*s,top(x,z),z*s];
+  /* bumpers sur les coins, gâchettes derrière */
+  [-1,1].forEach(sd=>{rb(K,par,.2*s,.028,.045,M(col,{roughness:.35}),[sd*.27*s,.315,-.243*s],[0,sd*.28,0]);rb(K,par,.11*s,.07,.06,M(col,{roughness:.7}),[sd*.29*s,.245,-.25*s],[0,sd*.28,0])});
+  let [x,y,z]=P(-.297,-.08);pstick(K,par,x,y,z,"#17181c",.062);[x,y,z]=P(.16,.09);pstick(K,par,x,y,z,"#17181c",.062);
+  /* croix « hybride » dans une coupelle */
+  [x,y,z]=P(-.16,.1);lathe(K,par,[[0,.004],[.065,.012],[.09,.02],[.094,.01],[.09,-.004]],M("#1e1f24",{roughness:.25,metalness:.35}),[x,y-.002,z],40);dcross(K,par,x,y+.006,z,M("#2a2c32",{roughness:.3,metalness:.3}),.78,{well:false});
+  /* A B X Y : boutons sombres, lettres de couleur */
+  [["A","#4cd06a",0,.072],["B","#ff4a3d",.072,0],["X","#3f8cff",-.072,0],["Y","#ffcf1a",0,-.072]].forEach(([l,k,dx,dz])=>{const [x,y,z]=P(.297+dx,-.078+dz);pbtn(K,par,x,y,z,.035*s,M(duke?["#2fb35a","#e0352b","#2f6fd6","#f2b600"]["ABXY".indexOf(l)]:"#16171b",{roughness:.18}),"#0b0c0e",.028);
+    if(!duke)flatT(K,par,.052,.052,label(K,64,64,l,{col:k,size:44}),x,y+.027,z)});
+  if(duke){[x,y,z]=P(0,-.06);K.cyl(.1,.016,"#101112",[x,y,z],[0,0,0],40,undefined,par);K.add(new THREE.SphereGeometry(.088,36,12,0,Math.PI*2,0,Math.PI/2),M("#1f8a2a",{emissive:"#0f5a18",emissiveIntensity:.9,roughness:.1}),[x,y+.006,z],[0,0,0],par).scale.y=.42;
+    flatT(K,par,.12,.12,xLogo(K,"#c8f5c0"),x,y+.04,z);[[.38,.04,"#111"],[.31,.1,"#eee"]].forEach(([a,b,k])=>{const [x,y,z]=P(a,b);pbtn(K,par,x,y,z,.03,k)})}
+  else{[x,y,z]=P(0,-.19);K.cyl(.05,.012,"#9ea2aa",[x,y,z],[0,0,0],40,undefined,par);pbtn(K,par,x,y+.004,z,.045,M("#141519",{roughness:.12}),"#9ea2aa",.02);flatT(K,par,.07,.07,xLogo(K,"#f4f6ff"),x,y+.024,z);
+    [[-.083,-.08],[.083,-.08]].forEach(([a,b])=>{const [x,y,z]=P(a,b);pbtn(K,par,x,y,z,.024,D,"#0b0c0e",.016)});[x,y,z]=P(0,-.02);rb(K,par,.05,.014,.03,D,[x,y+.004,z])}};
+
+/* ---------- manette Mega Drive 3 boutons : croissant bombé relevé sur photo ---------- */
+const MD_HALF=[[0,-.3],[.15,-.29],[.28,-.255],[.39,-.2],[.47,-.12],[.525,-.03],[.545,.06],[.53,.16],[.49,.245],[.42,.31],[.33,.34],[.25,.325],[.19,.28],[.14,.21],[.08,.165],[0,.15]];
+const mdPad=(K,par)=>{const {M}=K,B=M("#1d1d20",{roughness:.45}),G=M("#151517",{roughness:.18}),
+  top=padBody(K,par,"md",()=>[SDP.pad(MD_HALF,{yc:.12,r:.1,y0:-.02,y1:.26,hh:(x,z)=>.08+.028*Math.max(0,1-((x/.5)**2+((z+.02)/.34)**2)),droop:()=>0})],B);
+  /* croix : anneau argenté, creux noir, disque et croix */
+  let y=top(-.27,.02);K.cyl(.16,.008,M("#a9adb6",{roughness:.3,metalness:.5}),[-.27,y-.003,.02],[0,0,0],48,undefined,par);K.cyl(.137,.01,"#0d0d0f",[-.27,y-.001,.02],[0,0,0],48,undefined,par);
+  lathe(K,par,[[0,.008],[.07,.011],[.1,.016],[.108,.012],[.11,0]],"#202024",[-.27,y,.02],44);dcross(K,par,-.27,y+.008,.02,"#29292e",.82,{well:false});
+  const tri=K.tex(32,32,(c)=>{c.clearRect(0,0,32,32);c.fillStyle="#e8e9ee";c.beginPath();c.moveTo(16,6);c.lineTo(26,24);c.lineTo(6,24);c.closePath();c.fill()});
+  [0,-Math.PI/2,Math.PI,Math.PI/2].forEach(a=>{const d=.124;flatT(K,par,.022,.022,tri,-.27-Math.sin(a)*d,y+.01,.02-Math.cos(a)*d,a)});
+  /* plateau incliné des boutons A B C */
+  const ry=.6,cx=.28,cz=-.01;K.slab(K.rrect(.38,.15,.075),.036,G,[cx,top(cx,cz)-.008,cz],ry,.013,par);
+  [["A",.185,.055],["B",.28,-.01],["C",.375,-.075]].forEach(([l,x,z])=>{const yy=top(cx,cz)+.01;pbtn(K,par,x,yy,z,.047,M("#1c1c1f",{roughness:.22}),"#0a0a0b",.028);
+    flatT(K,par,.032,.032,label(K,64,64,l,{col:"#e8e9ee"}),x-.06,top(x-.06,z-.045),z-.045)});
+  flatT(K,par,.1,.022,label(K,192,42,"TRIGGER",{col:"#e8e9ee"}),.33,top(.33,.08),.08,ry);
+  /* START ovale gris clair */
+  K.slab(K.rrect(.085,.036,.018),.02,M("#7d818a",{roughness:.4}),[.13,top(.13,-.19)-.002,-.19],.45,.007,par);
+  flatT(K,par,.07,.02,label(K,140,40,"START",{col:"#d8dae0"}),.11,top(.11,-.235),-.235,.45);
+  /* badge SEGA / MEGA DRIVE */
+  flatT(K,par,.3,.1,K.tex(300,100,(c,w,h)=>{c.clearRect(0,0,w,h);c.textAlign="center";c.lineJoin="round";c.font="bold 26px Arial";c.lineWidth=5;c.strokeStyle="#3a3c42";c.fillStyle="#d6d9e0";c.strokeText("SEGA",w/2,30);c.fillText("SEGA",w/2,30);
+    c.font="bold italic 40px Arial";c.lineWidth=7;c.strokeText("MEGA DRIVE",w/2,78);c.fillText("MEGA DRIVE",w/2,78)}),-.01,top(-.01,-.13),-.13)};
+
+/* ---------- manette Nintendo 64 (trident) ---------- */
+const N64_HALF=[[0,-.275],[.15,-.285],[.3,-.29],[.44,-.275],[.555,-.225],[.615,-.14],[.635,-.04],[.63,.08],[.61,.2],[.58,.31],[.54,.4],[.48,.445],[.42,.43],[.39,.36],[.37,.25],[.34,.165],[.29,.115],[.22,.122],[.165,.17],[.14,.28],[.125,.38],[.095,.44],[.045,.462],[0,.465]];
+const pad64=(K,par)=>{const {M}=K,G=M("#6f7178",{roughness:.6}),D="#3a3b41",top=padBody(K,par,"n64",()=>[SDP.pad(N64_HALF,{yc:.3,r:.07,y0:-.06,y1:.42,hh:(x,z)=>.068+.03*sstep(0,.3,z),droop:(x,z)=>z>0?1.05*z*z:0})],G);
+  [-1,1].forEach(sd=>rb(K,par,.2,.036,.07,"#74767d",[sd*.47,.33,-.262],[0,-sd*.32,0]));
+  dcross(K,par,-.43,top(-.43,-.1),-.1,D,.85);
+  /* stick dans sa grille octogonale */
+  let y=top(0,0);K.cyl(.095,.022,"#7b7d84",[0,y+.004,0],[0,0,0],8,.105,par);pstick(K,par,0,y+.014,0,"#a7a9af",.058,{ring:"#8f9198",dome:"#7b7d84",well:"#55575d"});
+  pbtn(K,par,0,top(0,-.17),-.17,.034,M("#d23b3b",{roughness:.25}));flatT(K,par,.09,.022,label(K,128,30,"START",{col:"#4a4c52",weight:"normal"}),0,top(0,-.12),-.12);
+  pbtn(K,par,.36,top(.36,.02),.02,.054,M("#2a5bd7",{roughness:.22}));pbtn(K,par,.265,top(.265,-.075),-.075,.048,M("#2e9e5b",{roughness:.22}));
+  [[0,-.066,0],[.066,0,-Math.PI/2],[0,.066,Math.PI],[-.066,0,Math.PI/2]].forEach(([dx,dz,a])=>{const x=.5+dx,z=-.13+dz,y=top(x,z);pbtn(K,par,x,y,z,.032,M("#f2c200",{roughness:.25}),"#5a5c62",.024);
+    flatT(K,par,.03,.03,K.tex(32,32,(c)=>{c.clearRect(0,0,32,32);c.fillStyle="#6b5200";c.beginPath();c.moveTo(16,7);c.lineTo(25,22);c.lineTo(7,22);c.closePath();c.fill()}),x,y+.022,z,a)});
+  flatT(K,par,.2,.04,label(K,200,40,"NINTENDO 64",{col:"#3e4046"}),0,top(0,-.225),-.225)};
+
 /* ---------- aides communes ---------- */
 const grid=(K,par,nx,nz,w,d,sx,sz,col,x0,y,z0,h=.04)=>{for(let i=0;i<nx;i++)for(let j=0;j<nz;j++)K.box(w,h,d,col,[x0+i*sx,y,z0+j*sz],[0,0,0],par)};
 const label=(K,w,h,txt,o={})=>K.tex(w,h,(x,W,H)=>{if(o.bg){x.fillStyle=o.bg;x.fillRect(0,0,W,H)}x.fillStyle=o.col||"#fff";x.font=(o.weight||"bold")+" "+(o.size||Math.round(H*.6))+"px "+(o.font||"Arial, sans-serif");x.textAlign="center";x.textBaseline="middle";if(o.italic)x.setTransform(1,0,-.2,1,H*.1,0);x.fillText(txt,W/2,H/2+1)});
 const tdecal=(K,w,h,t,p,r,par)=>K.add(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:true,toneMapped:false,depthWrite:false}),p,r,par);
+/* ---------- petites aides pour les manettes rétro ---------- */
+const rrS=(K,par,w,d,r,h,col,x,y,z,ry=0,bev=.006)=>K.slab(K.rrect(w,d,r),h,col,[x,y,z],ry,bev,par);
+const txtF=(K,par,w,h,s,col,x,y,z,o={},ry=0)=>flatT(K,par,w,h,label(K,Math.max(32,Math.round(64*w/h)),64,s,Object.assign({col},o)),x,y,z,ry);
+
+/* ---------- manette NES ---------- */
+const padNES=(K,par)=>{const {M}=K,G=M("#b4b4b1",{roughness:.55}),Bk=M("#1a1a1a",{roughness:.45}),S="#8e8f91",R=M("#c92a2a",{roughness:.3});
+  rb(K,par,.8,.12,.355,G,[0,.06,0]);rb(K,par,.77,.01,.318,Bk,[0,.12,.004]);const y=.125;
+  dcross(K,par,-.265,y,.025,"#121212",.74,{well:"#0b0b0b"});
+  [-.105,-.07,-.035].forEach(z=>rb(K,par,.25,.006,.018,S,[0,y,z]));
+  rrS(K,par,.25,.09,.03,.008,S,0,y,.055);[-1,1].forEach(sd=>{rrS(K,par,.06,.024,.012,.014,"#141414",sd*.058,y+.008,.07);txtF(K,par,.07,.016,sd<0?"SELECT":"START","#c92a2a",sd*.058,y+.008,.032,{weight:"normal"})});
+  [[.178,"B"],[.312,"A"]].forEach(([x,l])=>{rrS(K,par,.11,.11,.012,.008,S,x,y,.035);pbtn(K,par,x,y+.004,.035,.04,R,"#101010",.026);txtF(K,par,.03,.03,l,"#c92a2a",x+.04,y+.004,.115)});
+  txtF(K,par,.2,.05,"Nintendo","#c92a2a",.245,y+.002,-.1,{size:40})};
+
+/* ---------- manette Super Nintendo / Super Famicom ---------- */
+const padSNES=(K,par)=>{const {M}=K,G=M("#b9bac1",{roughness:.55}),top=padBody(K,par,"snes",()=>[SDP.cy([-.3,.08,0],.18,.075,.05),SDP.cy([.3,.08,0],.18,.075,.05),SDP.box([0,.08,0],[.3,.075,.158],.05)],G,.03);
+  let y=top(-.3,0);K.cyl(.125,.006,"#b3b3b9",[-.3,y,0],[0,0,0],40,undefined,par);dcross(K,par,-.3,y+.002,0,"#2a2a2e",.72,{well:false});
+  y=top(.3,0);K.cyl(.158,.006,"#a8a9b2",[.3,y,0],[0,0,0],40,undefined,par);
+  [["#3a6fd8",0,-.078],["#d42a2a",.078,0],["#f2c200",0,.078],["#2e9e5b",-.078,0]].forEach(([k,dx,dz])=>pbtn(K,par,.3+dx,y+.004,dz,.04,M(k,{roughness:.25}),"#8e8f99",.026));
+  [-1,1].forEach(sd=>{const x=sd*.065,z=.03;rrS(K,par,.075,.026,.013,.014,"#8e8f99",x,top(x,z)+.002,z,-.6);txtF(K,par,.07,.016,sd<0?"SELECT":"START","#6a6b74",x-.012,top(x,z+.045),z+.045,{weight:"normal"})});
+  txtF(K,par,.26,.05,"SUPER NINTENDO","#7a7b86",0,top(0,-.09),-.09,{italic:true});
+  [-1,1].forEach(sd=>K.add(new THREE.TorusGeometry(.172,.026,10,24,.95),M("#9a9ba4",{roughness:.45}),[sd*.3,.118,0],[-Math.PI/2,0,sd>0?.5:Math.PI-1.45],par).scale.set(1,1,.8))};
+
+/* ---------- Wiimote et Nunchuk (échelle de la Wii : 1 = 10 cm) ---------- */
+const wiiRemote=(K,par)=>{const {M,glow}=K,W=M("#f2f3f6",{roughness:.35}),top=padBody(K,par,"wiir",()=>[SDP.box([0,.155,0],[.18,.155,.74],.11)],W,.04,.02);
+  rb(K,par,.3,.2,.06,M("#101114",{roughness:.08}),[0,.155,-.73]);
+  let y=top(0,-.5);K.cyl(.11,.006,"#e3e5ea",[0,y,-.5],[0,0,0],32,undefined,par);dcross(K,par,0,y+.002,-.5,"#d0d3da",.85,{well:"#c0c3ca"});
+  y=top(-.09,-.66);pbtn(K,par,-.09,y,-.66,.028,"#d9dce2","#c7cad1",.016);K.cyl(.012,.004,glow("#3a7bd5",.6),[-.09,y+.018,-.66],[0,0,0],12,undefined,par);
+  y=top(0,-.22);pbtn(K,par,0,y,-.22,.085,M("#eef0f4",{roughness:.3}),"#c9ccd3",.04);txtF(K,par,.08,.08,"A","#a3a8b2",0,y+.04,-.22);
+  [[-.1,"−"],[0,""],[.1,"+"]].forEach(([x,l])=>{const yy=top(x,.1);pbtn(K,par,x,yy,.1,x?.026:.03,x?"#e3e5ea":"#cfe3ff","#c7cad1",.016);if(l)txtF(K,par,.036,.036,l,"#8d93a0",x,yy+.018,.1)});
+  for(let i=0;i<5;i++)for(let j=0;j<4;j++)K.cyl(.007,.003,"#9aa0aa",[-.045+j*.03,top(0,.25)+.001,.22+i*.025],[0,0,0],8,undefined,par);
+  [[.42,"1"],[.56,"2"]].forEach(([z,l])=>{const yy=top(0,z);pbtn(K,par,0,yy,z,.04,"#e3e5ea","#c7cad1",.018);txtF(K,par,.04,.04,l,"#8d93a0",0,yy+.02,z)});
+  for(let i=0;i<4;i++)rb(K,par,.025,.006,.025,i?"#9fb9e0":glow("#3d8bff",1.6),[-.08+i*.053,top(0,.68)+.002,.68]);
+  txtF(K,par,.12,.05,"Wii","#b5bac4",0,top(0,.62),.62,{size:40})};
+const wiiNunchuk=(K,par)=>{const {M}=K,W=M("#f2f3f6",{roughness:.35}),top=padBody(K,par,"wiin",()=>[SDP.ell([0,.17,.06],[.19,.16,.33]),SDP.cy([0,.21,-.2],.16,.1,.07)],W,.08,.016);
+  const y=top(0,-.2);pstick(K,par,0,y,-.2,"#e9ebef",.07,{ring:"#cfd2d8",well:"#b9bcc4",dome:"#dfe1e6"});
+  rrS(K,par,.12,.05,.025,.03,"#e3e5ea",0,.27,-.33,0,.008);K.add(rgeo(.16,.12,.05),M("#e3e5ea",{roughness:.3}),[0,.15,-.33],[0,0,0],par)};
+
+/* ---------- manette GameCube : relevée sur photo (vue de dessus) ---------- */
+const padGC=(K,par)=>{const {M}=K,B=M("#3e3299",{roughness:.38}),Gy="#c9cad0",
+  top=padBody(K,par,"gc",()=>{const P=[SDP.box([0,.25,-.17],[.3,.05,.15],.05)];
+    [-1,1].forEach(sd=>P.push(SDP.cy([sd*.303,.25,-.1],.173,.058,.045),SDP.cy([sd*.162,.24,.124],.136,.055,.04),SDP.cap([sd*.36,.2,.0],[sd*.426,.09,.37],.105,.082)));return P},B,.045);
+  /* gâchettes L / R et bouton Z */
+  [-1,1].forEach(sd=>K.add(new THREE.TorusGeometry(.168,.04,12,24,1.0),M(Gy,{roughness:.35}),[sd*.303,.262,-.1],[-Math.PI/2,0,sd>0?.5:Math.PI-1.5],par).scale.set(1,1,.75));rb(K,par,.12,.026,.045,M("#3c3cc8",{roughness:.2}),[.35,.3,-.262],[0,-.27,0]);
+  /* stick principal dans sa grille octogonale */
+  let y=top(-.303,-.1);K.cyl(.095,.02,"#3b3296",[-.303,y-.004,-.1],[0,0,0],8,.105,par);pstick(K,par,-.303,y+.004,-.1,"#d4d5da",.064,{ring:"#babbc2",dome:"#babbc2",well:"#2c2575"});
+  /* A, B, X, Y */
+  y=top(.295,-.089);pbtn(K,par,.295,y,-.089,.058,M("#38c4b0",{roughness:.25}),"#2c2575",.03);flatT(K,par,.05,.05,label(K,64,64,"A",{col:"#1f8a7c"}),.295,y+.03,-.089);
+  pbtn(K,par,.183,top(.183,-.035),-.035,.034,M("#d8202c",{roughness:.25}),"#2c2575",.026);
+  rrS(K,par,.045,.095,.022,.03,M(Gy,{roughness:.3}),.405,top(.405,-.11)+.008,-.11,.15,.01);rrS(K,par,.095,.045,.022,.03,M(Gy,{roughness:.3}),.267,top(.267,-.2)+.008,-.2,-.2,.01);
+  /* START/PAUSE, croix, stick C jaune */
+  y=top(0,-.077);pbtn(K,par,0,y,-.077,.022,"#e6e7ec","#2c2575",.016);txtF(K,par,.12,.022,"START/PAUSE","#3a3190",0,top(0,-.125),-.125,{weight:"normal"});
+  y=top(-.166,.124);dcross(K,par,-.166,y,.124,M(Gy,{roughness:.3}),.6,{well:"#2c2575"});
+  y=top(.156,.124);K.cyl(.08,.02,"#c98a00",[.156,y-.004,.124],[0,0,0],8,.09,par);pstick(K,par,.156,y+.004,.124,"#f2b400",.05,{ring:"#e0a000",dome:"#d99a00",well:"#2c2575"});
+  flatT(K,par,.22,.08,K.tex(220,80,(c,w,h)=>{c.clearRect(0,0,w,h);c.textAlign="center";c.fillStyle="#d8dbe6";c.font="bold 20px Arial";c.fillText("N I N T E N D O",w/2,26);c.font="bold 34px Arial";c.fillText("GAMECUBE",w/2,66)}),0,top(0,-.25),-.25)};
+
+/* ---------- manette Xbox 360 : blanche sur coque grise, bouton guide et anneau vert ---------- */
+const X360_HALF=[[0,-.262],[.2,-.265],[.31,-.25],[.38,-.2],[.43,-.12],[.48,.04],[.5,.18],[.505,.31],[.475,.41],[.42,.445],[.36,.43],[.3,.35],[.23,.3],[.13,.29],[0,.29]];
+const pad360=(K,par)=>{const {M,glow}=K,W=M("#f0f1f4",{roughness:.35}),Gr=M("#a7aab2",{roughness:.5}),dr=(x,z)=>z>.15?1.5*(z-.15)**2:0;
+  padBody(K,par,"x360g",()=>[SDP.pad(X360_HALF.map(([x,z])=>[x*1.02,z*1.02]),{yc:.21,r:.07,y0:-.05,y1:.35,hh:(x,z)=>.08+.03*sstep(.1,.4,z),droop:dr})],Gr);
+  const top=padBody(K,par,"x360w",()=>[SDP.pad(X360_HALF,{yc:.27,r:.08,y0:.0,y1:.42,hh:(x,z)=>.08+.03*sstep(.1,.4,z),droop:dr}),SDP.cy([0,.28,-.08],.24,.085,.06)],W),
+    P=(x,z)=>[x,top(x,z),z];
+  [-1,1].forEach(sd=>{rb(K,par,.2,.03,.05,W,[sd*.27,.315,-.243],[0,sd*.28,0]);rb(K,par,.11,.07,.06,Gr,[sd*.29,.245,-.25],[0,sd*.28,0])});
+  let [x,y,z]=P(-.27,-.1);pstick(K,par,x,y,z,"#6a6d75",.062,{ring:"#555860",dome:"#5d6068",well:"#cfd2d8"});[x,y,z]=P(.15,.08);pstick(K,par,x,y,z,"#6a6d75",.062,{ring:"#555860",dome:"#5d6068",well:"#cfd2d8"});
+  [x,y,z]=P(-.15,.08);K.cyl(.1,.012,"#8d9098",[x,y,z],[0,0,0],40,undefined,par);dcross(K,par,x,y+.004,z,M("#a3a6ae",{roughness:.35}),.78,{well:false});
+  [["A","#3cc85a",0,.072],["B","#e3262a",.072,0],["X","#2f7be0",-.072,0],["Y","#f4b400",0,-.072]].forEach(([l,k,dx,dz])=>{const [x,y,z]=P(.27+dx,-.1+dz);pbtn(K,par,x,y,z,.036,M(k,{roughness:.15}),"#c9ccd3",.028);flatT(K,par,.04,.04,label(K,64,64,l,{col:"#ffffff",size:42}),x,y+.027,z)});
+  [x,y,z]=P(0,-.12);K.add(new THREE.TorusGeometry(.062,.008,8,40),glow("#5aff5a",1.2),[x,y+.004,z],[Math.PI/2,0,0],par);pbtn(K,par,x,y,z,.05,M("#c9ccd3",{roughness:.2,metalness:.4}),"#9da1a9",.02);
+  flatT(K,par,.07,.07,xLogo(K,"#3aa83a"),x,y+.022,z);[-1,1].forEach(sd=>{const [x,y,z]=P(sd*.11,-.12);pbtn(K,par,x,y,z,.02,M("#c9ccd3",{metalness:.4,roughness:.25}),"#9da1a9",.014)})};
+
+/* ---------- manette Xbox d'origine, la « Duke » : relevée sur photo ---------- */
+const DUKE_HALF=[[0,-.36],[.22,-.345],[.47,-.3],[.62,-.2],[.67,-.02],[.66,.14],[.64,.33],[.57,.495],[.46,.53],[.37,.51],[.31,.38],[.26,.28],[.15,.26],[0,.26]];
+const padDuke=(K,par)=>{const {M}=K,B=M("#17181a",{roughness:.55}),
+  top=padBody(K,par,"duke",()=>[SDP.pad(DUKE_HALF,{yc:.3,r:.09,y0:-.06,y1:.46,hh:(x,z)=>.1+.03*sstep(.1,.4,z),droop:(x,z)=>z>.2?1.3*(z-.2)**2:0}),SDP.cy([0,.31,-.13],.26,.1,.07)],B),P=(x,z)=>[x,top(x,z),z];
+  [-1,1].forEach(sd=>{rb(K,par,.24,.04,.06,"#202124",[sd*.4,.345,-.32],[0,sd*.25,0]);rb(K,par,.14,.08,.07,"#202124",[sd*.42,.27,-.33],[0,sd*.25,0])});
+  let [x,y,z]=P(0,-.155);K.cyl(.165,.016,"#0c0c0d",[x,y,z],[0,0,0],48,undefined,par);
+  K.add(new THREE.SphereGeometry(.15,40,14,0,Math.PI*2,0,Math.PI/2),M("#1d7a26",{emissive:"#0d4d14",emissiveIntensity:.8,roughness:.08}),[x,y+.006,z],[0,0,0],par).scale.y=.35;
+  flatT(K,par,.2,.2,xLogo(K,"#bff5b4"),x,y+.06,z);txtF(K,par,.16,.04,"XBOX","#bff5b4",x,y+.062,z+.075,{size:36});
+  [x,y,z]=P(-.27,-.22);pstick(K,par,x,y,z,"#121314",.072);[x,y,z]=P(.27,.09);pstick(K,par,x,y,z,"#121314",.072);
+  [x,y,z]=P(-.31,-.03);K.cyl(.115,.012,"#0c0c0d",[x,y,z],[0,0,0],40,undefined,par);dcross(K,par,x,y+.002,z,"#232427",.9,{well:false});
+  [["#2fb35a",.46,0],["#e0352b",.52,-.09],["#2f6fd6",.37,-.07],["#f2b600",.43,-.16],["#eeeeee",.52,-.2],["#0e0e0f",.585,-.11]].forEach(([k,a,b])=>{const [x,y,z]=P(a,b);pbtn(K,par,x,y,z,a>.5&&b<-.1?.03:.042,M(k,{roughness:.15}),"#0a0a0b",.03)});
+  [-1,1].forEach(sd=>{const [x,y,z]=P(sd*.08,.1);pbtn(K,par,x,y,z,.024,"#0f0f10","#050505",.018)});txtF(K,par,.2,.045,"Microsoft","#55585f",0,top(0,.19),.19,{italic:true,size:36})};
+
+/* ---------- manette Saturn (modèle 2 occidental) : haricot, croix dans sa cuvette, 6 boutons ---------- */
+const SAT_HALF=[[0,-.25],[.15,-.255],[.28,-.25],[.38,-.22],[.46,-.16],[.52,-.07],[.545,.03],[.535,.13],[.5,.22],[.43,.29],[.34,.31],[.26,.29],[.18,.24],[.1,.205],[0,.195]];
+const padSaturn=(K,par)=>{const {M}=K,B=M("#26272c",{roughness:.28}),Bt=M("#1b1c20",{roughness:.2}),
+  top=padBody(K,par,"sat",()=>[SDP.pad(SAT_HALF,{yc:.12,r:.09,y0:-.02,y1:.26,hh:(x,z)=>.075+.03*Math.max(0,1-((x/.5)**2+((z+.03)/.3)**2)),droop:()=>0})],B);
+  /* gâchettes L / R grises sur les coins arrière */
+  [-1,1].forEach(sd=>rb(K,par,.2,.06,.07,M("#5d6068",{roughness:.5}),[sd*.37,.125,-.205],[0,-sd*.46,0]));
+  /* croix dans sa cuvette ronde */
+  let y=top(-.29,-.03);K.add(new THREE.TorusGeometry(.14,.014,10,48),"#303137",[-.29,y,-.03],[Math.PI/2,0,0],par);K.cyl(.135,.01,"#121316",[-.29,y-.004,-.03],[0,0,0],48,undefined,par);
+  lathe(K,par,[[0,.01],[.08,.012],[.105,.01],[.112,0]],"#232428",[-.29,y-.004,-.03],44);dcross(K,par,-.29,y+.004,-.03,"#2c2d32",.8,{well:false});
+  const tri=K.tex(32,32,(c)=>{c.clearRect(0,0,32,32);c.fillStyle="#5c5e66";c.beginPath();c.moveTo(16,8);c.lineTo(24,22);c.lineTo(8,22);c.closePath();c.fill()});
+  [0,-Math.PI/2,Math.PI,Math.PI/2].forEach(a=>flatT(K,par,.022,.022,tri,-.29-Math.sin(a)*.06,y+.032,-.03-Math.cos(a)*.06,a));
+  /* fenêtre du logo */
+  y=top(0,-.17);rrS(K,par,.26,.095,.02,.012,"#141518",0,y-.006,-.17,0,.004);
+  flatT(K,par,.24,.085,K.tex(240,85,(c,w,h)=>{c.clearRect(0,0,w,h);c.strokeStyle="#cfd2da";c.lineWidth=3;c.beginPath();c.ellipse(w/2,24,22,9,-.2,0,7);c.stroke();c.fillStyle="#cfd2da";c.beginPath();c.arc(w/2,24,8,0,7);c.fill();
+    c.textAlign="center";c.font="bold 26px Arial";c.fillText("SEGA SATURN",w/2,70)}),0,y+.008,-.17);
+  /* START ovale */
+  y=top(-.03,.085);K.slab(K.rrect(.08,.042,.021),.018,M("#34353b",{roughness:.3}),[-.03,y-.004,.085],0,.008,par);txtF(K,par,.07,.018,"START","#b9bcc4",-.03,top(-.03,.035),.035,{weight:"normal"});
+  /* X Y Z (petits) et A B C (grands) */
+  [["X",.15,-.01,.036],["Y",.26,-.055,.036],["Z",.37,-.075,.036],["A",.155,.13,.045],["B",.275,.085,.045],["C",.395,.065,.045]].forEach(([l,x,z,r])=>{const yy=top(x,z);pbtn(K,par,x,yy,z,r,Bt,"#0c0c0e",.03);txtF(K,par,r*.9,r*.9,l,"#8a8d95",x,yy+.028,z,{italic:true})})};
+
+/* ---------- manette Virtual Boy : deux ailes, deux croix, longues poignées ---------- */
+const padVB=(K,par)=>{const {M}=K,B=M("#1d1e21",{roughness:.45}),
+  W=(sd,u,w)=>[sd*(.3+.97*u+.25*w),-.25*u+.97*w],
+  top=padBody(K,par,"vb",()=>{const P=[SDP.box([0,.3,-.08],[.14,.035,.09],.03)];
+    [-1,1].forEach(sd=>{const a=W(sd,.12,0),b=W(sd,-.1,.01);P.push(SDP.cy([a[0],.32,a[1]],.165,.042,.03),SDP.cy([b[0],.32,b[1]],.145,.042,.03),
+      SDP.cap([sd*.36,.29,-.02],[sd*.41,.19,.2],.088,.092),SDP.cap([sd*.41,.19,.2],[sd*.425,.085,.45],.092,.085))});return P},B,.05);
+  /* bloc d'alimentation sous le centre */
+  rb(K,par,.3,.27,.3,"#202125",[0,.145,.1]);
+  flatT(K,par,.24,.06,label(K,240,60,"VIRTUAL BOY",{col:"#8d9097",italic:true,size:32}),0,.282,.14);flatT(K,par,.12,.03,label(K,128,32,"Nintendo",{col:"#8d9097",size:22}),0,.282,.21);
+  /* interrupteur à l'arrière */
+  let y=top(0,-.12);rb(K,par,.1,.012,.035,"#111214",[0,y,-.12]);rb(K,par,.035,.02,.03,"#55575d",[-.02,y+.01,-.12]);
+  /* deux croix */
+  [-1,1].forEach(sd=>{const [x,z]=W(sd,.13,-.01),yy=top(x,z);dcross(K,par,x,yy,z,"#16171a",.78,{well:"#0e0e10"})});
+  /* SELECT / START gris, B / A rouges */
+  [["SELECT",-.08,-.035],["START",-.16,.035]].forEach(([l,u,w])=>{const [x,z]=W(-1,u,w),yy=top(x,z);pbtn(K,par,x,yy,z,.03,M("#6e7076",{roughness:.45}),"#0e0e10",.022);txtF(K,par,.07,.018,l,"#a8abb2",x,top(x,z-.055),z-.055,{},-.25)});
+  [["B",-.14,.03],["A",-.03,.0]].forEach(([l,u,w])=>{const [x,z]=W(1,u,w),yy=top(x,z);pbtn(K,par,x,yy,z,.033,M("#c8102e",{roughness:.25}),"#0e0e10",.024);txtF(K,par,.03,.03,l,"#a8abb2",x,top(x,z-.06),z-.06)})};
+
+/* ---------- manette Jaguar : grosse cloche, croix, C B A orange, pavé de 12 touches ---------- */
+const JAG_HALF=[[0,-.47],[.2,-.47],[.33,-.44],[.43,-.38],[.5,-.29],[.54,-.17],[.55,-.03],[.545,.12],[.535,.27],[.515,.4],[.47,.47],[.37,.5],[0,.5]];
+const padJag=(K,par)=>{const {M}=K,B=M("#2c2d31",{roughness:.6}),O=M("#e2541f",{roughness:.35}),
+  top=padBody(K,par,"jag",()=>[SDP.pad(JAG_HALF,{yc:.11,r:.08,y0:-.02,y1:.3,hh:(x,z)=>.075+.035*(1-sstep(-.25,.05,z)),droop:()=>0}),SDP.box([0,.2,-.36],[.22,.05,.1],.05)],B,.05);
+  /* bosse arrière striée avec le logo */
+  [-.4,-.33,-.27].forEach((z,i)=>rb(K,par,.36-i*.04,.008,.012,"#1e1f22",[0,top(0,z)+.001,z]));
+  txtF(K,par,.2,.045,"ATARI","#45474d",0,top(0,-.43),-.43,{size:40});
+  /* croix ronde dans sa bague */
+  let y=top(-.28,-.2);K.cyl(.14,.014,"#232428",[-.28,y-.004,-.2],[0,0,0],48,undefined,par);K.add(new THREE.TorusGeometry(.13,.008,8,48),"#3a3b40",[-.28,y+.006,-.2],[Math.PI/2,0,0],par);
+  for(let i=0;i<8;i++){const a=i*Math.PI/4;K.cyl(.006,.004,"#46484e",[-.28+Math.cos(a)*.155,top(-.28+Math.cos(a)*.155,-.2+Math.sin(a)*.155),-.2+Math.sin(a)*.155],[0,0,0],8,undefined,par)}
+  lathe(K,par,[[0,.012],[.08,.014],[.1,.01],[.105,0]],"#141517",[-.28,y,-.2],40);dcross(K,par,-.28,y+.006,-.2,"#18191c",.82,{well:false});
+  /* PAUSE / OPTION */
+  [["PAUSE",-.08,-.06],["OPTION",.05,-.06]].forEach(([l,x,z])=>{rrS(K,par,.09,.04,.02,.02,"#18191b",x,top(x,z)-.004,z,-.35,.008);txtF(K,par,.08,.02,l,"#c9ccd3",x,top(x,z-.05),z-.05,{},-.35)});
+  /* C B A orange, carrés arrondis */
+  [["C",.17,-.08],["B",.3,-.15],["A",.42,-.22]].forEach(([l,x,z])=>{const yy=top(x,z);rrS(K,par,.1,.085,.03,.03,O,x,yy-.006,z,-.35,.012);txtF(K,par,.04,.04,l,"#e8e9ee",x-.03,top(x-.03,z-.08),z-.08)});
+  /* fente de l'overlay et pavé numérique */
+  y=top(0,.03);rb(K,par,.84,.006,.012,"#141517",[0,y+.002,.03]);
+  y=top(0,.27);rrS(K,par,.84,.42,.04,.01,"#313237",0,y-.006,.27,0,.004);rrS(K,par,.44,.42,.03,.01,"#36373c",0,y-.002,.27,0,.004);
+  "123456789*0#".split("").forEach((l,i)=>{const x=(i%3-1)*.125,z=.115+Math.floor(i/3)*.1;rrS(K,par,.085,.036,.018,.016,"#151618",x,top(x,z)+.002,z,0,.007);txtF(K,par,.024,.024,l,"#5d6067",x,top(x,z-.032)+.004,z-.032,{weight:"normal"})})};
+
+/* ---------- manette 3DO : haricot mat, croix grise en disque, A B C en escalier ---------- */
+const TDO_HALF=[[0,-.27],[.18,-.27],[.32,-.25],[.42,-.2],[.49,-.12],[.53,-.02],[.54,.09],[.52,.2],[.46,.29],[.37,.33],[.28,.31],[.2,.25],[.12,.2],[0,.19]];
+const pad3DO=(K,par)=>{const {M}=K,B=M("#25262a",{roughness:.7}),Gy=M("#55575d",{roughness:.45}),
+  top=padBody(K,par,"3do",()=>[SDP.pad(TDO_HALF,{yc:.12,r:.09,y0:-.02,y1:.27,hh:(x,z)=>.08+.03*Math.max(0,1-((x/.5)**2+((z+.02)/.3)**2)),droop:()=>0})],B);
+  [-1,1].forEach(sd=>rb(K,par,.2,.06,.07,"#38393e",[sd*.37,.13,-.215],[0,-sd*.46,0]));
+  /* croix : disque gris avec croix en relief */
+  let y=top(-.3,-.02);K.cyl(.13,.012,"#141517",[-.3,y-.004,-.02],[0,0,0],44,undefined,par);
+  lathe(K,par,[[0,.014],[.09,.016],[.115,.012],[.12,0]],Gy,[-.3,y-.002,-.02],44);dcross(K,par,-.3,y+.004,-.02,M("#4b4d53",{roughness:.45}),.78,{well:false});
+  /* X (stop) et P (lecture) */
+  [["X",-.05,-.11],["P",.075,-.075]].forEach(([l,x,z])=>{const yy=top(x,z);pbtn(K,par,x,yy,z,.03,Gy,"#141517",.024);txtF(K,par,.03,.03,l,"#8a8d95",x,top(x,z+.055),z+.055,{weight:"normal"})});
+  /* A B C hauts, en escalier */
+  [["A",.16,.1],["B",.275,.03],["C",.39,-.01]].forEach(([l,x,z])=>{const yy=top(x,z);pbtn(K,par,x,yy,z,.05,Gy,"#141517",.042);txtF(K,par,.04,.04,l,"#e8e9ee",x+.005,top(x,z-.085),z-.085)});
+  /* badge 3DO */
+  y=top(-.06,.03);rrS(K,par,.05,.11,.01,.006,"#e8e9ee",-.06,y-.002,.03);txtF(K,par,.1,.04,"3DO","#1d1e21",-.06,y+.006,.03,{size:40},Math.PI/2)};
+
+/* ---------- manette PC Engine : pavé blanc biseauté, bosse du câble, I et II ---------- */
+const padPCE=(K,par)=>{const {M}=K,W=M("#ebe9e4",{roughness:.5}),Bk=M("#1d1e21",{roughness:.35}),
+  top=padBody(K,par,"pce",()=>[SDP.box([0,.045,0],[.5,.045,.21],.04),SDP.box([0,.095,0],[.47,.04,.185],.035),SDP.ell([0,.115,-.15],[.17,.065,.14])],W,.03);
+  let y=top(-.3,.04);K.cyl(.12,.01,"#cfcdc8",[-.3,y-.004,.04],[0,0,0],40,undefined,par);dcross(K,par,-.3,y,.04,Bk,.85,{well:"#bebcb7"});
+  [["SELECT",-.075],["RUN",.075]].forEach(([l,x])=>{rrS(K,par,.085,.03,.015,.016,Bk,x,top(x,.09)-.004,.09,0,.006);txtF(K,par,.08,.02,l,"#55575d",x,top(x,.135),.135,{weight:"normal"})});
+  [["II",.235,.06],["I",.37,.04]].forEach(([l,x,z])=>{const yy=top(x,z);pbtn(K,par,x,yy,z,.052,Bk,"#bebcb7",.03);txtF(K,par,.05,.03,l,"#55575d",x,top(x,z-.085),z-.085,{italic:true})});
+  /* interrupteurs turbo */
+  [.235,.37].forEach(x=>{const yy=top(x,-.11);rb(K,par,.03,.01,.07,"#2a2b2f",[x,yy,-.11]);rb(K,par,.022,.022,.024,Bk,[x,yy+.01,-.125])});
+  y=top(0,-.17);flatT(K,par,.2,.05,label(K,200,50,"PC Engine",{col:"#45474d",italic:true,size:30}),0,y,-.17)};
+
+/* ---------- manette Master System : brique noire, carré de croix, SEGA rayé, 1 et 2 ---------- */
+const padSMS=(K,par)=>{const {M}=K,Bk=M("#19191c",{roughness:.45}),D="#2b2b2f",Rd="#c8102e",y=.145;
+  rb(K,par,.92,.14,.44,Bk,[0,.07,0]);rb(K,par,.9,.006,.42,"#141416",[0,.141,0]);
+  /* carré de la croix, liseré rouge */
+  rrS(K,par,.34,.34,.03,.006,Rd,-.25,y,.02,0,.002);rrS(K,par,.32,.32,.025,.008,"#141416",-.25,y+.001,.02,0,.002);
+  rrS(K,par,.24,.24,.04,.02,M(D,{roughness:.35}),-.25,y+.004,.02,0,.008);K.cyl(.035,.006,"#0c0c0e",[-.25,y+.024,.02],[0,0,0],20,undefined,par);
+  const tri=K.tex(32,32,(c)=>{c.clearRect(0,0,32,32);c.fillStyle="#6a6c73";c.beginPath();c.moveTo(16,8);c.lineTo(24,22);c.lineTo(8,22);c.closePath();c.fill()});
+  [0,-Math.PI/2,Math.PI,Math.PI/2].forEach(a=>flatT(K,par,.025,.025,tri,-.25-Math.sin(a)*.085,y+.024,.02-Math.cos(a)*.085,a));
+  txtF(K,par,.17,.03,"CONTROL PAD","#e8e9ee",-.25,y+.008,-.175,{font:"Georgia, serif",weight:"normal"});
+  /* logo SEGA sur bandes */
+  for(let i=0;i<7;i++)rb(K,par,.16,.004,.012,"#3a3a3f",[-.0,y+.002,-.07+i*.025]);
+  txtF(K,par,.15,.05,"SEGA","#f2f2f5",0,y+.004,.0,{italic:true,size:44});
+  /* boutons 1 et 2 carrés, étiquettes rouges */
+  [["1  START",.17],["2",.33]].forEach(([l,x])=>{rrS(K,par,.14,.14,.025,.006,"#101012",x,y,.05,0,.002);rrS(K,par,.115,.115,.03,.025,M(D,{roughness:.3}),x,y+.002,.05,0,.01);
+    rrS(K,par,.14,.035,.004,.004,Rd,x,y,-.06,0,.001);txtF(K,par,.12,.026,l,"#ffffff",x,y+.004,-.06,{size:34})})};
+
+/* ---------- stick arcade Neo Geo AES : socle en biseau, boule noire, 4 boutons en arc ---------- */
+const stickNeo=(K,par)=>{const {M}=K,Bk=M("#0f0f11",{roughness:.7}),s=new THREE.Shape();
+  s.moveTo(-.43,.0);s.lineTo(.43,.0);s.lineTo(.43,.26);s.lineTo(-.15,.26);s.lineTo(-.43,.04);s.closePath();
+  const geo=K.xgeo(s,1.9,.04,8);K.add(geo,Bk,[0,.04,0],[0,Math.PI/2,0],par);const y=.34;
+  /* joystick à boule */
+  K.cyl(.13,.02,"#0a0a0b",[-.5,y,-.1],[0,0,0],32,undefined,par);K.cyl(.06,.03,"#151517",[-.5,y+.02,-.1],[0,0,0],20,undefined,par);
+  K.cyl(.025,.2,"#0c0c0d",[-.5,y+.12,-.1],[0,0,0],14,undefined,par);K.add(new THREE.SphereGeometry(.1,28,18),M("#0e0e10",{roughness:.15}),[-.5,y+.27,-.1],[0,0,0],par);
+  /* plaque courbe et boutons A B C D */
+  const P=[[0,.1],[.22,.04],[.45,.0],[.68,-.01]];
+  P.forEach(([x,z],i)=>{K.cyl(.115,.006,"#1c1c1f",[x,y-.002,z],[0,0,0],36,undefined,par);if(i){const [px,pz]=P[i-1];rb(K,par,Math.hypot(x-px,z-pz),.006,.17,"#1c1c1f",[(x+px)/2,y-.002,(z+pz)/2],[0,Math.atan2(-(z-pz),x-px),0])}
+    pbtn(K,par,x,y+.004,z,.075,M("#18181b",{roughness:.2}),"#080809",.035);txtF(K,par,.07,.02,"PAD "+"ABCD"[i],"#9a9ca3",x-.02,y+.004,z-.13,{weight:"normal"})});
+  [["SELECT",-.1],["START",.12]].forEach(([l,x])=>{rrS(K,par,.09,.04,.02,.022,M("#3a3b40",{roughness:.3}),x,y-.004,-.33,0,.008);txtF(K,par,.08,.02,l,"#9a9ca3",x,y+.002,-.27,{weight:"normal"})});
+  txtF(K,par,.16,.05,"SNK","#e8e9ee",-.82,y,-.38,{size:40});
+  /* NEO·GEO doré sur le biseau avant */
+  tdecal(K,.6,.18,K.tex(300,90,(c,w,h)=>{c.clearRect(0,0,w,h);c.textAlign="center";c.fillStyle="#c9a24a";c.font="44px Georgia, serif";c.fillText("NEO·GEO",w/2,44);c.font="bold 13px Arial";c.fillText("MAX 330 MEGA · PRO-GEAR SPEC",w/2,64);c.font="11px Arial";c.fillText("ADVANCED ENTERTAINMENT SYSTEM",w/2,80)}),[.05,.225,.318],[-Math.PI/2+.666,0,0],par)};
+
+/* ---------- manette Dreamcast : blanche en U, fenêtre de VMU, stick au-dessus de la croix ---------- */
+const DC_HALF=[[0,-.36],[.2,-.37],[.36,-.33],[.46,-.24],[.52,-.12],[.54,.02],[.53,.16],[.5,.3],[.45,.42],[.37,.48],[.28,.47],[.22,.38],[.18,.27],[.12,.2],[0,.18]];
+const padDC=(K,par)=>{const {M,glow}=K,W=M("#eceef1",{roughness:.4}),Gy="#c4c6cc",
+  top=padBody(K,par,"dc",()=>[SDP.pad(DC_HALF,{yc:.22,r:.09,y0:-.04,y1:.38,hh:(x,z)=>.085+.025*Math.max(0,1-((x/.5)**2+((z+.1)/.35)**2)),droop:(x,z)=>z>.12?1.1*(z-.12)**2:0})],W);
+  /* gâchettes sous l'arrière */
+  [-1,1].forEach(sd=>rb(K,par,.18,.09,.1,M(Gy,{roughness:.45}),[sd*.33,.17,-.33],[0,-sd*.35,0]));
+  /* VMU dans sa fente : coque grise et écran */
+  let y=top(0,-.17);rrS(K,par,.26,.24,.03,.012,"#d6d8dd",0,y-.008,-.17,0,.004);rrS(K,par,.2,.17,.02,.01,Gy,0,y-.002,-.17,0,.004);
+  rrS(K,par,.13,.1,.01,.004,"#2e3a28",0,y+.006,-.19,0,.001);flatT(K,par,.12,.09,K.tex(96,72,(c,w,h)=>{c.fillStyle="#8fa36c";c.fillRect(0,0,w,h);c.fillStyle="#2c3a1e";c.font="bold 22px Arial";c.textAlign="center";c.fillText("VMU",w/2,30);c.fillRect(20,44,56,6);c.fillRect(30,56,36,6)}),0,y+.008,-.19);
+  /* stick analogique en haut à gauche, croix en dessous */
+  y=top(-.31,-.11);pstick(K,par,-.31,y,-.11,"#d9dbe0",.06,{ring:"#c4c6cc",dome:"#c9cbd1",well:"#b9bbc1"});
+  y=top(-.32,.13);dcross(K,par,-.32,y,.13,M("#9ea1a9",{roughness:.4}),.8,{well:"#c9cbd1"});
+  /* A B X Y couleur, START triangulaire */
+  [["A","#d1262a",0,.075],["B","#2f6fd6",.075,0],["X","#f2c200",-.075,0],["Y","#2e9e5b",0,-.075]].forEach(([l,k,dx,dz])=>{const x=.33+dx,z=-.07+dz,yy=top(x,z);pbtn(K,par,x,yy,z,.04,M(k,{roughness:.2}),"#c9cbd1",.028);txtF(K,par,.04,.04,l,"#ffffff",x,yy+.026,z,{size:40})});
+  y=top(0,.08);K.add(new THREE.CylinderGeometry(.04,.04,.022,3),M("#9ea1a9",{roughness:.3}),[0,y+.006,.08],[0,Math.PI/2,0],par);
+  txtF(K,par,.1,.025,"START","#9ea1a9",0,top(0,.14),.14,{weight:"normal"})};
+
+/* ---------- joystick Atari CX40 : socle à deux étages, bague crantée, soufflet, manche ---------- */
+const joyAtari=(K,par)=>{const {M}=K,B=M("#161617",{roughness:.6});
+  rb(K,par,.58,.15,.58,B,[0,.075,0]);rb(K,par,.52,.1,.52,B,[0,.18,0]);const y=.23;
+  K.cyl(.19,.012,"#1d1d1f",[0,y,0],[0,0,0],40,undefined,par);K.add(new THREE.TorusGeometry(.165,.018,8,40),M("#1b1b1d",{roughness:.5}),[0,y+.006,0],[Math.PI/2,0,0],par);
+  for(let i=0;i<28;i++){const a=i/28*Math.PI*2;rb(K,par,.03,.01,.008,"#0b0b0c",[Math.cos(a)*.18,y+.016,Math.sin(a)*.18],[0,-a,0])}
+  lathe(K,par,[[.14,0],[.14,.02],[.115,.034],[.122,.048],[.095,.062],[.102,.076],[.072,.09],[.076,.1],[.05,.115],[0,.12]],M("#111112",{roughness:.85}),[0,y,0],40);
+  K.cyl(.045,.4,"#0d0d0e",[0,y+.3,0],[0,0,0],20,undefined,par);K.add(new THREE.SphereGeometry(.045,20,10,0,Math.PI*2,0,Math.PI/2),"#0d0d0e",[0,y+.5,0],[0,0,0],par);
+  pbtn(K,par,-.185,y,-.185,.055,M("#d6202a",{roughness:.3}),"#0b0b0c",.04)};
+
+/* ---------- manette ColecoVision : joystick à disque argenté, clavier blanc ---------- */
+const padColeco=(K,par)=>{const {M}=K,Bk=M("#18181b",{roughness:.5});
+  rb(K,par,.48,.12,1.3,Bk,[0,0,0]);
+  K.cyl(.13,.03,"#222226",[0,.07,-.4],[0,0,0],32,.15,par);K.cyl(.035,.08,"#111112",[0,.11,-.4],[0,0,0],14,undefined,par);
+  K.cyl(.11,.05,"#141416",[0,.17,-.4],[0,0,0],32,undefined,par);K.cyl(.085,.006,M("#c9ccd3",{metalness:.7,roughness:.25}),[0,.198,-.4],[0,0,0],32,undefined,par);
+  for(let i=0;i<6;i++)rb(K,par,.3,.006,.01,"#0c0c0d",[0,.062,-.17+i*.025]);
+  [-1,1].forEach(sd=>rb(K,par,.03,.07,.2,M("#8a8c93",{roughness:.4}),[sd*.245,0,-.12]));
+  rrS(K,par,.42,.62,.03,.012,"#0e0e10",0,.055,.255,0,.004);
+  "123456789*0#".split("").forEach((l,i)=>{const x=(i%3-1)*.12,z=.06+Math.floor(i/3)*.13,w=l=="*"||l=="#";rrS(K,par,.1,.1,.02,.025,w?"#141416":"#ecedf0",x,.06,z,0,.008);
+    txtF(K,par,.07,.07,l,w?"#ecedf0":"#141416",x,.086,z,{font:"Georgia, serif",weight:"normal"})})};
+
+/* ---------- manette Intellivision : façade dorée, 12 touches bombées, disque ---------- */
+const padIntv=(K,par)=>{const {M}=K,Bk=M("#191613",{roughness:.55}),Au=M("#c9a75c",{roughness:.35,metalness:.5});
+  rb(K,par,.62,.1,1.35,Bk,[0,0,0]);rrS(K,par,.54,1.25,.04,.01,Au,0,.05,0,0,.003);
+  for(let i=0;i<12;i++){const x=(i%3-1)*.15,z=-.52+Math.floor(i/3)*.13;rrS(K,par,.12,.1,.03,.008,"#2b2724",x,.055,z,0,.002);lathe(K,par,[[0,.016],[.035,.014],[.045,.006],[.048,0]],M("#d9bf7c",{roughness:.4,metalness:.3}),[x,.061,z],20)}
+  K.cyl(.22,.008,"#2b2724",[0,.06,.36],[0,0,0],48,undefined,par);lathe(K,par,[[0,.02],[.12,.022],[.18,.016],[.2,0]],Au,[0,.062,.36],48);K.cyl(.05,.006,"#8a6a2a",[0,.085,.36],[0,0,0],24,undefined,par);
+  [-1,1].forEach(sd=>[-.4,-.2].forEach(z=>rb(K,par,.03,.06,.12,"#2b2724",[sd*.315,0,z])))};
+
+/* ---------- manette Odyssey : boîte, molettes crantées sur les côtés et dessus, RESET ---------- */
+const padOdy=(K,par)=>{const {M}=K,Kc=M("#1a1a1d",{roughness:.55}),Wh=M("#efebe1",{roughness:.5});
+  rb(K,par,1.0,.24,.52,Kc,[0,.12,0]);rb(K,par,.96,.07,.48,Wh,[0,.27,0]);
+  const knob=(p,r,h,rot)=>{const g=new THREE.Group();g.position.set(...p);g.rotation.set(...rot);par.add(g);K.cyl(r,h,"#d6d1c4",[0,0,0],[0,0,0],32,undefined,g);
+    for(let i=0;i<24;i++){const a=i/24*Math.PI*2;rb(K,g,.014,h*.9,.014,"#b3ad9e",[Math.cos(a)*r,0,Math.sin(a)*r])}K.cyl(r*.55,.01,"#2a2a2e",[0,h/2+.004,0],[0,0,0],24,undefined,g)};
+  [-1,1].forEach(e=>knob([e*.54,.15,0],.14,.08,[0,0,-e*Math.PI/2]));
+  knob([-.22,.34,0],.1,.07,[0,0,0]);pbtn(K,par,.25,.305,0,.06,M("#c8382b",{roughness:.3}),"#2a2a2e",.03);txtF(K,par,.12,.03,"RESET","#55575d",.25,.305,-.13,{weight:"normal"})};
+
 /* manette Mega Drive 3 boutons (croissant) */
-const mdPad=(K,par)=>{const {T,add,box,cyl,xgeo}=K,s=new T.Shape();
-  s.moveTo(-.5,.18);s.bezierCurveTo(-.2,.26,.2,.26,.5,.18);s.bezierCurveTo(.66,.12,.68,-.18,.5,-.26);s.bezierCurveTo(.3,-.32,.18,-.14,0,-.14);s.bezierCurveTo(-.18,-.14,-.3,-.32,-.5,-.26);s.bezierCurveTo(-.68,-.18,-.66,.12,-.5,.18);
-  const geo=xgeo(s,.16,.06,32);geo.rotateX(-Math.PI/2);add(geo,"#1b1b1e",[0,.08,0],[0,0,0],par);
-  box(.2,.04,.07,"#2c2c30",[-.34,.17,.0],[0,0,0],par);box(.07,.04,.2,"#2c2c30",[-.34,.17,.0],[0,0,0],par);cyl(.12,.02,"#26262a",[-.34,.16,0],[0,0,0],24,undefined,par);
-  [[.18,.07],[.32,.0],[.46,-.07]].forEach(([x,z])=>cyl(.055,.04,"#2c2c30",[x,.17,z],[0,0,0],20,undefined,par));
-  box(.1,.025,.04,"#3a3a40",[.02,.165,.06],[0,0,0],par)};
 /* Mega Drive (modèle 1) : disque « 16-BIT », fente, boutons */
 const mdBody=(K,par)=>{const {T,box,cyl,slab,rrect,tex,decal}=K,Kc="#18181b";
   slab(rrect(2.3,2.0,.22),.34,Kc,[0,.17,0],0,.06,par);
@@ -1036,10 +1457,7 @@ NEW.odyssey=c=>{const g=new THREE.Group(),K=kit(g),{box,cyl,grp,decal}=K,Kc="#18
   box(2.9,.3,1.7,Kc,[0,.15,0]);box(2.8,.16,1.25,Wh,[0,.36,-.2]);box(2.8,.12,.42,Kc,[0,.33,.62],[-.25,0,0]);
   box(.9,.03,.06,"#050505",[-.7,.4,.62],[-.25,0,0]);
   tdecal(K,.9,.18,label(K,256,52,"ODYSSEY",{col:"#f1ede4",italic:true}),[.65,.4,.64],[-Math.PI/2-.25+Math.PI/2-1.32,0,0]);
-  [-1,1].forEach(sd=>{const k=grp([sd*.85,0,1.45],[0,-sd*.18,0]);
-    box(1.0,.26,.52,Kc,[0,.13,0],[0,0,0],k);box(.94,.08,.46,Wh,[0,.3,0],[0,0,0],k);
-    [-1,1].forEach(e=>{cyl(.15,.08,"#d6d1c4",[e*.54,.15,0],[0,0,Math.PI/2],28,undefined,k);cyl(.1,.09,"#2a2a2e",[e*.58,.15,0],[0,0,Math.PI/2],28,undefined,k)});
-    cyl(.1,.08,"#2a2a2e",[-.22,.37,0],[0,0,0],28,undefined,k);cyl(.06,.06,"#c8382b",[.25,.36,0],[0,0,0],20,undefined,k)});
+  [-1,1].forEach(sd=>padOdy(K,grp([sd*.85,0,1.45],[0,-sd*.18,0])));
   return g};
 /* ---------- Intellivision ---------- */
 NEW.intv=c=>{const g=new THREE.Group(),K=kit(g),{box,cyl,grp,tex,decal}=K,Kc="#151311",Au="#c9a75c";
@@ -1048,8 +1466,7 @@ NEW.intv=c=>{const g=new THREE.Group(),K=kit(g),{box,cyl,grp,tex,decal}=K,Kc="#1
   decal(1.0,1.6,tex(128,200,(x,w,h)=>{x.fillStyle="#6d4022";x.fillRect(0,0,w,h);for(let i=0;i<40;i++){x.strokeStyle=i%3?"rgba(40,20,8,.45)":"rgba(160,100,55,.35)";x.lineWidth=1+Math.random()*2;x.beginPath();const y=i*5+Math.random()*3;x.moveTo(0,y);x.bezierCurveTo(40,y+6,80,y-6,w,y+2);x.stroke()}}),[1.0,.325,0],[-Math.PI/2,0,0]);
   box(.24,.05,.14,Au,[.8,.36,.6]);box(.24,.05,.14,Au,[1.2,.36,.6]);
   box(1.95,.04,1.55,"#0d0c0b",[-.55,.33,0]);
-  [-1.0,-.1].forEach(x=>{const k=grp([x,.36,0]);box(.62,.1,1.35,Kc,[0,0,0],[0,0,0],k);box(.56,.02,1.28,Au,[0,.055,0],[0,0,0],k);
-    grid(K,k,3,4,.13,.11,.16,.14,"#2b2724",-.16,.08,-.55,.03);cyl(.2,.03,"#b48d3e",[0,.08,.36],[0,0,0],32,undefined,k);cyl(.12,.035,"#8a6a2a",[0,.085,.36],[0,0,0],32,undefined,k)});
+  [-1.0,-.1].forEach(x=>padIntv(K,grp([x,.36,0])));
   return g};
 /* ---------- ColecoVision ---------- */
 NEW.coleco=c=>{const g=new THREE.Group(),K=kit(g),{box,cyl,grp}=K,Kc="#17171a";
@@ -1057,9 +1474,7 @@ NEW.coleco=c=>{const g=new THREE.Group(),K=kit(g),{box,cyl,grp}=K,Kc="#17171a";
   for(let i=0;i<9;i++)box(1.55,.03,.05,"#2e2f34",[-.62,.37,-.78+i*.13]);
   box(.95,.12,.32,"#222226",[-.62,.4,.62]);box(.7,.03,.05,"#030303",[-.62,.47,.62]);
   box(1.2,.03,1.7,"#0c0c0e",[.82,.36,0]);
-  [.52,1.12].forEach(x=>{const k=grp([x,.42,.08]);box(.48,.12,1.3,Kc,[0,0,0],[0,0,0],k);box(.42,.02,.62,"#2a2b30",[0,.065,.25],[0,0,0],k);
-    grid(K,k,3,4,.1,.1,.12,.13,"#c9ccd3",-.12,.085,.06,.03);cyl(.05,.14,"#1f1f22",[0,.1,-.38],[0,0,0],16,undefined,k);cyl(.1,.06,"#2a2a2e",[0,.19,-.38],[0,0,0],24,undefined,k);
-    box(.05,.08,.18,"#d23b2b",[-.26,0,-.2],[0,0,0],k);box(.05,.08,.18,"#d23b2b",[.26,0,-.2],[0,0,0],k)});
+  [.52,1.12].forEach(x=>padColeco(K,grp([x,.42,.08])));
   box(.3,.05,.12,"#3a3b40",[-1.3,.37,.8]);
   return g};
 /* ---------- Atari ST ---------- */
@@ -1106,9 +1521,7 @@ NEW.a2600=c=>{const g=new THREE.Group(),K=kit(g),{box,cyl,grp}=K,Kc="#151517";
   box(2.9,.08,1.15,Kc,[0,.33,-.33]);
   for(let i=0;i<9;i++){box(1.0,.035,.05,"#26272b",[-.95,.39,-.8+i*.115]);box(1.0,.035,.05,"#26272b",[.95,.39,-.8+i*.115])}
   box(.75,.14,.55,"#1d1d20",[0,.42,-.4]);box(.55,.03,.08,"#020202",[0,.5,-.4]);
-  const j=grp([1.75,0,1.5],[0,-.35,0]);box(.62,.2,.62,Kc,[0,.1,0],[0,0,0],j);box(.5,.02,.5,"#222226",[0,.205,0],[0,0,0],j);
-  cyl(.12,.14,"#1d1d20",[0,.27,.04],[0,0,0],20,.16,j);cyl(.05,.42,"#151517",[0,.5,.04],[0,0,0],12,undefined,j);
-  cyl(.07,.06,"#d6202a",[-.2,.24,-.2],[0,0,0],20,undefined,j);
+  const j=grp([1.75,0,1.5],[0,-.35,0]);joyAtari(K,j);
   return g};
 /* ---------- Commodore 64 (boîte à pain) ---------- */
 NEW.c64=c=>{const g=new THREE.Group(),K=kit(g),{T,box,ext,grp}=K,C="#a8957a",KB="#4a3a2e";
@@ -1142,9 +1555,7 @@ NEW.nes=c=>{const g=new THREE.Group(),K=kit(g),{box,cyl,grp}=K,L="#cfcfca",D="#3
   for(let i=0;i<10;i++)box(2.3,.025,.05,"#b9b9b5",[0,.82,-.85+i*.15]);
   box(.24,.08,.05,"#c4c4bf",[-1.0,.15,1.04]);box(.24,.08,.05,"#c4c4bf",[-.65,.15,1.04]);box(.04,.04,.02,"#e0302a",[-1.2,.17,1.04]);
   [.55,.9].forEach(x=>box(.2,.16,.04,"#1e1e1e",[x,.15,1.04]));
-  const p=grp([1.55,0,1.95],[0,-.3,0]);box(1.05,.12,.45,L,[0,.06,0],[0,0,0],p);box(.98,.02,.38,"#141414",[0,.125,0],[0,0,0],p);
-  box(.2,.03,.07,"#2a2a2a",[-.33,.14,0],[0,0,0],p);box(.07,.03,.2,"#2a2a2a",[-.33,.14,0],[0,0,0],p);
-  [.22,.38].forEach(x=>cyl(.06,.04,"#d1262a",[x,.145,.03],[0,0,0],20,undefined,p));[-.06,.06].forEach(x=>box(.08,.02,.035,"#8a8a8a",[x,.14,.06],[0,0,0],p));
+  const p=grp([1.55,0,1.95],[0,-.3,0]);padNES(K,p);
   return g};
 /* ---------- PC Engine ---------- */
 NEW.pce=c=>{const g=new THREE.Group(),K=kit(g),{box,cyl,grp,slab,rrect}=K,W="#f2f1ee";
@@ -1152,9 +1563,7 @@ NEW.pce=c=>{const g=new THREE.Group(),K=kit(g),{box,cyl,grp,slab,rrect}=K,W="#f2
   for(let i=0;i<6;i++)box(.9,.02,.04,"#c9c9cc",[.0,.37,-.55+i*.09]);
   box(1.1,.06,.06,"#1a1a1d",[0,.26,.74]);box(.85,.04,.5,"#d9822b",[0,.27,.86]);box(.75,.045,.3,"#bfc3cc",[0,.275,.88]);
   box(.3,.06,.08,"#3a3b40",[.42,.39,.55]);
-  const p=grp([1.45,0,.95],[0,-.3,0]);box(1.05,.13,.42,"#2a2b30",[0,.065,0],[0,0,0],p);box(.98,.02,.36,"#d9d9dc",[0,.135,0],[0,0,0],p);
-  box(.2,.03,.07,"#1d1d20",[-.33,.15,0],[0,0,0],p);box(.07,.03,.2,"#1d1d20",[-.33,.15,0],[0,0,0],p);
-  [.24,.4].forEach(x=>cyl(.06,.04,"#1d1d20",[x,.15,.02],[0,0,0],20,undefined,p));
+  const p=grp([1.45,0,.95],[0,-.3,0]);padPCE(K,p);
   return g};
 /* ---------- Mega Drive ---------- */
 NEW.md=c=>{const g=new THREE.Group(),K=kit(g),{grp}=K;
@@ -1168,11 +1577,7 @@ NEW.snes=c=>{const g=new THREE.Group(),K=kit(g),{T,box,cyl,slab,rrect,grp,xgeo,a
   box(1.0,.14,.42,D,[0,.56,-.25]);box(.8,.04,.08,"#1b1b1f",[0,.64,-.25]);
   box(.24,.08,.16,"#6f7080",[-.75,.55,.15]);box(.24,.08,.16,"#6f7080",[.75,.55,.15]);box(.22,.06,.12,"#a9aab3",[0,.53,.18]);
   tdecal(K,1.1,.13,label(K,256,30,"SUPER NINTENDO",{col:"#4b4c58",size:22}),[0,.523,.45],[-Math.PI/2,0,0]);
-  const p=grp([.95,0,1.85],[0,-.3,0]),s=new T.Shape();s.moveTo(0,.26);s.absarc(-.38,0,.26,Math.PI/2,Math.PI*1.5,false);s.absarc(.38,0,.26,-Math.PI/2,Math.PI/2,false);
-  const geo=xgeo(s,.15,.05,32);geo.rotateX(-Math.PI/2);add(geo,L,[0,.075,0],[0,0,0],p);
-  box(.2,.03,.07,"#2a2a30",[-.38,.16,0],[0,0,0],p);box(.07,.03,.2,"#2a2a30",[-.38,.16,0],[0,0,0],p);
-  [["#2e9e5b",-.1,0],["#2f6fd6",0,-.1],["#d1262a",.1,0],["#f2c200",0,.1]].forEach(([k,dx,dz])=>cyl(.05,.04,k,[.38+dx,.16,dz],[0,0,0],20,undefined,p));
-  [-.07,.07].forEach(x=>box(.09,.02,.035,"#6f7080",[x,.155,.05],[0,0,-.0],p));
+  const p=grp([.95,0,1.85],[0,-.3,0]);padSNES(K,p);
   return g};
 /* ---------- manettes : aides ---------- */
 const padShape=(T,sc=1)=>{const s=new T.Shape(),P=(x,y)=>[x*sc,y*sc];s.moveTo(...P(-.3,.3));s.lineTo(...P(.3,.3));s.quadraticCurveTo(...P(.5,.3),...P(.53,.12));s.bezierCurveTo(...P(.57,-.1),...P(.58,-.4),...P(.46,-.5));s.quadraticCurveTo(...P(.36,-.58),...P(.28,-.46));
@@ -1180,20 +1585,13 @@ const padShape=(T,sc=1)=>{const s=new T.Shape(),P=(x,y)=>[x*sc,y*sc];s.moveTo(..
 const flatOn=(K,par,sh,d,col,y,bev=.04)=>{const geo=K.xgeo(sh,d,bev,32);geo.rotateX(-Math.PI/2);return K.add(geo,col,[0,y,0],[0,0,0],par)};
 const topBtn=(K,par,x,z,r,col,sym,scol,y=.2)=>{K.cyl(r,.04,col,[x,y,z],[0,0,0],20,undefined,par);if(sym)tdecal(K,r*1.5,r*1.5,symT(K,sym,scol),[x,y+.022,z],[-Math.PI/2,0,0],par)};
 /* manette PlayStation (v = 2, 3 ou 4) */
-const padPS=(K,par,v,col)=>{const {T,M,box,cyl,glow}=K,Kc=M(col||"#16171b",{roughness:.35});
-  flatOn(K,par,padShape(T),.17,Kc,.085,.06);
-  [[0,-.07],[0,.07],[-.07,0],[.07,0]].forEach(([dx,dz])=>box(dx?.07:.055,.03,dx?.055:.07,"#2c2e35",[-.36+dx,.18,-.1+dz],[0,0,0],par));
-  [["tri","#3ec28f",0,-.075],["cir","#ff5a5f",.075,0],["x","#6a9bff",0,.075],["sq","#ff7ac0",-.075,0]].forEach(([t,k,dx,dz])=>topBtn(K,par,.36+dx,-.1+dz,.035,"#24262c",t,k,.18));
-  [-.16,.16].forEach(x=>{cyl(.065,.05,"#0f1013",[x,.2,.1],[0,0,0],24,undefined,par);cyl(.055,.02,"#2a2c33",[x,.235,.1],[0,0,0],24,undefined,par)});
-  if(v===4){box(.4,.03,.22,"#1c1d22",[0,.18,-.12],[0,0,0],par);box(.36,.012,.02,glow("#3d8bff",1.6),[0,.17,-.3],[0,0,0],par)}
-  else{box(.07,.02,.035,"#3a3c44",[-.08,.175,-.1],[0,0,0],par);box(.07,.02,.035,"#3a3c44",[.08,.175,-.1],[0,0,0],par);cyl(.03,.02,"#3a3c44",[0,.175,.0],[0,0,0],16,undefined,par)}};
 /* ---------- 3DO (Panasonic FZ-1) ---------- */
 NEW["3do"]=c=>{const g=new THREE.Group(),K=kit(g),{box,slab,rrect,grp}=K,Kc="#17171a";
   slab(rrect(3.0,2.2,.25),.44,Kc,[0,.22,0]);slab(rrect(2.6,1.7,.3),.06,"#1f1f23",[0,.45,-.1]);
   box(1.7,.12,.12,"#26262b",[0,.22,1.1]);box(1.5,.02,.03,"#060606",[0,.22,1.165]);
   box(.14,.07,.05,"#3a3a3e",[1.15,.22,1.11]);box(.05,.03,.03,"#33cc66",[1.32,.22,1.12]);
   tdecal(K,.6,.22,label(K,192,70,"3DO",{col:"#d9b24a",italic:true,size:56}),[-.95,.481,.55],[-Math.PI/2,0,0]);
-  mdPad(K,grp([1.3,0,1.85],[0,-.35,0]));
+  pad3DO(K,grp([1.3,0,1.85],[0,-.35,0]));
   return g};
 /* ---------- Jaguar ---------- */
 NEW.jaguar=c=>{const g=new THREE.Group(),K=kit(g),{T,box,cyl,sph,slab,rrect,grp}=K,Kc="#141416";
@@ -1201,12 +1599,7 @@ NEW.jaguar=c=>{const g=new THREE.Group(),K=kit(g),{T,box,cyl,sph,slab,rrect,grp}
   box(1.0,.32,.62,Kc,[0,.5,-.55]);box(.75,.04,.1,"#030303",[0,.67,-.55]);
   tdecal(K,.95,.2,label(K,256,54,"JAGUAR",{col:"#e0172b",italic:true,size:44}),[-.2,.43,.62],[-1.1,0,0]);
   cyl(.03,.02,"#e0172b",[.75,.42,.55],[-1.0,0,0],12);
-  const p=grp([1.55,0,1.7],[0,-.35,0]);
-  const s=new T.Shape();s.moveTo(-.45,.3);s.lineTo(.45,.3);s.bezierCurveTo(.65,.3,.68,0,.6,-.25);s.bezierCurveTo(.52,-.5,.3,-.55,.18,-.45);s.lineTo(-.18,-.45);s.bezierCurveTo(-.3,-.55,-.52,-.5,-.6,-.25);s.bezierCurveTo(-.68,0,-.65,.3,-.45,.3);
-  flatOn(K,p,s,.18,Kc,.09,.06);
-  K.box(.2,.03,.07,"#2a2a2e",[-.4,.19,-.05],[0,0,0],p);K.box(.07,.03,.2,"#2a2a2e",[-.4,.19,-.05],[0,0,0],p);
-  [[.25,.05],[.4,-.02],[.55,-.09]].forEach(([x,z])=>K.cyl(.05,.04,"#2a2a2e",[x,.19,z],[0,0,0],20,undefined,p));
-  grid(K,p,3,4,.08,.06,.1,.08,"#3a3a40",-.1,.18,.04,.03);
+  const p=grp([1.55,0,1.7],[0,-.35,0]);padJag(K,p);
   return g};
 /* ---------- Virtual Boy ---------- */
 NEW.vb=c=>{const g=new THREE.Group(),K=kit(g),{T,box,cyl,slab,rrect,grp,xgeo,add}=K,R="#c8102e",Kc="#17171a";
@@ -1218,11 +1611,7 @@ NEW.vb=c=>{const g=new THREE.Group(),K=kit(g),{T,box,cyl,slab,rrect,grp,xgeo,add
   box(1.1,.5,.32,Kc,[0,.0,-.62],[0,0,0],h);box(1.0,.38,.12,"#2a2a2e",[0,.0,-.8],[0,0,0],h);
   [-1,1].forEach(sd=>{cyl(.09,1.0,Kc,[0,.5,sd*.3],[sd*.35,0,0],16);box(.55,.07,.34,Kc,[0,.035,sd*.48])});
   box(.5,.12,.4,Kc,[0,.85,0]);
-  const p=grp([.0,0,1.6]);
-  const ps=new T.Shape();ps.moveTo(-.55,.2);ps.lineTo(.55,.2);ps.bezierCurveTo(.75,.2,.78,-.25,.62,-.4);ps.bezierCurveTo(.5,-.5,.35,-.4,.3,-.2);ps.lineTo(-.3,-.2);ps.bezierCurveTo(-.35,-.4,-.5,-.5,-.62,-.4);ps.bezierCurveTo(-.78,-.25,-.75,.2,-.55,.2);
-  flatOn(K,p,ps,.16,"#3a3a40",.08,.05);
-  [-.48,.48].forEach(x=>{box(.18,.03,.06,"#1d1d20",[x,.17,-.02],[0,0,0],p);box(.06,.03,.18,"#1d1d20",[x,.17,-.02],[0,0,0],p)});
-  [-.12,.12].forEach(x=>cyl(.05,.04,R,[x,.17,0],[0,0,0],16,undefined,p));
+  const p=grp([0,0,1.55]);p.scale.setScalar(1.3);padVB(K,p);
   return g};
 /* ---------- Dreamcast ---------- */
 NEW.dc=c=>{const g=new THREE.Group(),K=kit(g),{T,box,cyl,slab,rrect,grp,tex}=K,W="#ecedf0";
@@ -1231,12 +1620,7 @@ NEW.dc=c=>{const g=new THREE.Group(),K=kit(g),{T,box,cyl,slab,rrect,grp,tex}=K,W
   tdecal(K,.5,.5,tex(128,128,(x)=>{x.clearRect(0,0,128,128);x.strokeStyle="#ff6a13";x.lineWidth=12;x.lineCap="round";x.beginPath();for(let a=0;a<4.6*Math.PI;a+=.05){const r=6+a*3.6;const px=64+Math.cos(a)*r,py=64+Math.sin(a)*r;a?x.lineTo(px,py):x.moveTo(px,py)}x.stroke()}),[.62,.562,.62],[-Math.PI/2,0,0]);
   box(.18,.05,.1,"#c9cad0",[-.6,.52,.75]);box(.18,.05,.1,"#c9cad0",[-.25,.52,.75]);
   for(let i=0;i<4;i++)box(.3,.12,.04,"#55565c",[-.75+i*.5,.18,1.13]);
-  const p=grp([1.45,0,1.75],[0,-.4,0]);
-  const s=new T.Shape();s.moveTo(-.4,.32);s.lineTo(.4,.32);s.bezierCurveTo(.6,.32,.66,.0,.6,-.3);s.bezierCurveTo(.55,-.55,.3,-.6,.22,-.35);s.lineTo(-.22,-.35);s.bezierCurveTo(-.3,-.6,-.55,-.55,-.6,-.3);s.bezierCurveTo(-.66,0,-.6,.32,-.4,.32);
-  flatOn(K,p,s,.2,W,.1,.07);
-  box(.34,.03,.44,"#bfc0c6",[0,.205,.0],[0,0,0],p);box(.2,.01,.14,"#4a5a3a",[0,.222,-.08],[0,0,0],p);
-  cyl(.07,.06,"#d9dade",[-.36,.22,-.12],[0,0,0],20,undefined,p);box(.16,.03,.05,"#9a9ba2",[-.36,.2,.12],[0,0,0],p);box(.05,.03,.16,"#9a9ba2",[-.36,.2,.12],[0,0,0],p);
-  [["#d1262a",0,.08],["#2f6fd6",.08,0],["#f2c200",-.08,0],["#2e9e5b",0,-.08]].forEach(([k,dx,dz])=>cyl(.04,.04,k,[.36+dx,.205,-.02+dz],[0,0,0],16,undefined,p));
+  const p=grp([1.45,0,1.75],[0,-.4,0]);padDC(K,p);
   return g};
 /* ---------- PlayStation 2 ---------- */
 NEW.ps2=c=>{const g=new THREE.Group(),K=kit(g),{box,cyl,grp}=K,Kc="#18191f";
@@ -1256,14 +1640,7 @@ NEW.gc=c=>{const g=new THREE.Group(),K=kit(g),{T,box,cyl,grp}=K,P="#5747b5",Pd="
   [-.45,0,.45].forEach(x=>box(.16,.05,.1,"#7a6cd6",[x,1.21,.66]));
   for(let i=0;i<4;i++)box(.24,.14,.05,"#141018",[-.54+i*.36,.3,.83]);
   [-1,1].forEach(sd=>box(.14,.3,.14,Pd,[sd*.62,1.3,-.86]));box(1.38,.14,.14,Pd,[0,1.47,-.86]);
-  const p=grp([1.2,0,1.25],[0,-.45,0]);
-  const s=new T.Shape();s.moveTo(-.38,.24);s.lineTo(.38,.24);s.bezierCurveTo(.58,.24,.62,0,.56,-.28);s.bezierCurveTo(.5,-.52,.3,-.5,.24,-.3);s.lineTo(-.24,-.3);s.bezierCurveTo(-.3,-.5,-.5,-.52,-.56,-.28);s.bezierCurveTo(-.62,0,-.58,.24,-.38,.24);
-  flatOn(K,p,s,.2,P,.1,.07);
-  cyl(.08,.06,"#9a9aa2",[-.36,.22,-.05],[0,0,0],20,undefined,p);
-  box(.12,.03,.04,"#9a9aa2",[-.18,.21,.17],[0,0,0],p);box(.04,.03,.12,"#9a9aa2",[-.18,.21,.17],[0,0,0],p);
-  cyl(.085,.05,"#2fb35a",[.34,.22,-.04],[0,0,0],24,undefined,p);cyl(.045,.04,"#d1262a",[.2,.215,.07],[0,0,0],16,undefined,p);
-  box(.06,.04,.14,"#c9c9d0",[.48,.215,-.06],[0,0,0],p);box(.14,.04,.06,"#c9c9d0",[.34,.215,-.18],[0,0,0],p);
-  cyl(.06,.05,"#f2c200",[.2,.22,.2],[0,0,0],20,undefined,p);
+  const p=grp([1.2,0,1.25],[0,-.45,0]);padGC(K,p);
   return g};
 /* ---------- Xbox 360 ---------- */
 NEW.x360=c=>{const g=new THREE.Group(),K=kit(g),{T,M,box,cyl,grp,add,xgeo,glow}=K,W="#eeeff2";
@@ -1273,11 +1650,7 @@ NEW.x360=c=>{const g=new THREE.Group(),K=kit(g),{T,M,box,cyl,grp,add,xgeo,glow}=
   box(1.1,.04,.03,"#9a9ca4",[-.05,.48,1.17]);
   const r=new T.Mesh(new T.TorusGeometry(.17,.03,12,40),glow("#4cff6a",1.8));r.position.set(.55,.42,1.19);g.add(r);cyl(.13,.04,M("#d9dce2",{metalness:.6,roughness:.25}),[.55,.42,1.18],[Math.PI/2,0,0],32);
   box(.04,.62,2.3,"#d9dbe0",[0,.42,0]).visible=false;
-  const p=grp([1.25,0,1.85],[0,-.35,0]);flatOn(K,p,padShape(T,1.05),.2,W,.1,.07);
-  cyl(.06,.05,"#2a2b30",[-.36,.22,-.12],[0,0,0],20,undefined,p);cyl(.06,.05,"#2a2b30",[.17,.22,.1],[0,0,0],20,undefined,p);
-  box(.13,.03,.045,"#55575e",[-.17,.21,.1],[0,0,0],p);box(.045,.03,.13,"#55575e",[-.17,.21,.1],[0,0,0],p);
-  cyl(.055,.03,"#cfd2d8",[0,.215,-.15],[0,0,0],20,undefined,p);
-  [["#2fb35a",0,.07],["#d1262a",.07,0],["#2f6fd6",-.07,0],["#f2c200",0,-.07]].forEach(([k,dx,dz])=>cyl(.035,.04,k,[.38+dx,.215,-.12+dz],[0,0,0],16,undefined,p));
+  const p=grp([1.25,0,1.85],[0,-.35,0]);pad360(K,p);
   return g};
 /* ---------- PlayStation 3 ---------- */
 NEW.ps3=c=>{const g=new THREE.Group(),K=kit(g),{T,M,box,add,xgeo,grp}=K,Kc=M("#0f1014",{roughness:.12,metalness:.35});
@@ -1303,9 +1676,7 @@ NEW.sms=c=>{const g=new THREE.Group(),K=kit(g),{box,cyl,grp}=K,Kc="#18181b";
   tdecal(K,1.1,.15,label(K,320,44,"MASTER SYSTEM",{col:"#ffffff",italic:true,size:30}),[.55,.475,.55],[-Math.PI/2-.1,0,0]);
   box(1.15,.12,.42,"#26262a",[-.25,.47,-.35]);box(.9,.03,.07,"#030303",[-.25,.535,-.35]);
   box(.24,.07,.16,"#9a9ca2",[1.0,.47,-.35]);box(.5,.06,.06,"#2a2a2e",[-.9,.15,.94]);
-  [[-.6,1.75,.2],[.75,1.7,-.25]].forEach(([x,z,r])=>{const p=grp([x,0,z],[0,r,0]);box(.92,.14,.44,Kc,[0,.07,0],[0,0,0],p);
-    box(.2,.03,.07,"#2c2c30",[-.25,.155,0],[0,0,0],p);box(.07,.03,.2,"#2c2c30",[-.25,.155,0],[0,0,0],p);
-    [.17,.33].forEach(bx=>cyl(.055,.04,"#3a3a3e",[bx,.155,.02],[0,0,0],20,undefined,p))});
+  [[-.6,1.75,.2],[.75,1.7,-.25]].forEach(([x,z,r])=>padSMS(K,grp([x,0,z],[0,r,0])));
   return g};
 /* ---------- Saturn ---------- */
 NEW.saturn=c=>{const g=new THREE.Group(),K=kit(g),{T,box,cyl,slab,rrect,grp}=K,Gc="#3b3e47";
@@ -1314,11 +1685,7 @@ NEW.saturn=c=>{const g=new THREE.Group(),K=kit(g),{T,box,cyl,slab,rrect,grp}=K,G
   [[.95,.35],[.95,-.05]].forEach(([x,z])=>{const b=cyl(.13,.06,"#8a8e98",[x,.52,z],[0,0,0],28);b.scale.set(1.3,1,.8)});
   box(.12,.04,.04,"#2f6fd6",[.95,.52,.62]);
   tdecal(K,1.0,.14,label(K,320,44,"SEGA SATURN",{col:"#c9ccd4",size:28}),[-.25,.505,.82],[-Math.PI/2,0,0]);
-  const p=grp([1.3,0,1.8],[0,-.35,0]),s=new T.Shape();
-  s.moveTo(-.5,.2);s.bezierCurveTo(-.2,.26,.2,.26,.5,.2);s.bezierCurveTo(.68,.14,.7,-.18,.52,-.27);s.bezierCurveTo(.32,-.33,.2,-.16,0,-.16);s.bezierCurveTo(-.2,-.16,-.32,-.33,-.52,-.27);s.bezierCurveTo(-.7,-.18,-.68,.14,-.5,.2);
-  flatOn(K,p,s,.16,"#4a4d56",.08,.06);
-  cyl(.12,.02,"#3a3d45",[-.34,.16,0],[0,0,0],24,undefined,p);box(.2,.04,.07,"#2a2c33",[-.34,.17,0],[0,0,0],p);box(.07,.04,.2,"#2a2c33",[-.34,.17,0],[0,0,0],p);
-  [[.2,.09],[.33,.04],[.46,-.01],[.17,-.05],[.3,-.1],[.43,-.15]].forEach(([x,z],i)=>cyl(i<3?.035:.045,.04,i<3?"#8a8e98":"#2a2c33",[x,.17,z],[0,0,0],16,undefined,p));
+  const p=grp([1.3,0,1.8],[0,-.35,0]);padSaturn(K,p);
   return g};
 /* ====================== PORTABLES RÉALISTES (v3) ====================== */
 /* écrans : images de jeu génériques dessinées au canvas */
@@ -1558,13 +1925,6 @@ NEW.switch2=c=>{const g=new THREE.Group(),K=kit(g),{T,M,box,cyl,rrect}=K,F=.09,K
 const cable=(K,pts,r=.025,col="#1b1b1e",par)=>K.add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p))),64,r,8,false),col,[0,0,0],[0,0,0],par);
 const at=(o,x,y,z)=>{o.updateMatrix();const v=new THREE.Vector3(x,y,z).applyMatrix4(o.matrix);return [v.x,v.y,v.z]};
 /* manette Xbox (s = échelle, duke = première Xbox) */
-const padX=(K,par,col="#1b1c20",duke=false)=>{const {T,M,box,cyl,glow}=K,s=duke?1.25:1.05;
-  flatOn(K,par,padShape(T,s),.2,col,.1,.07);
-  [[-.36,-.11],[.17,.12]].forEach(([x,z])=>{cyl(.075*s,.03,"#121315",[x*s,.205,z*s],[0,0,0],24,undefined,par);cyl(.03,.08,"#121315",[x*s,.24,z*s],[0,0,0],12,undefined,par);cyl(.065*s,.03,"#2a2b30",[x*s,.285,z*s],[0,0,0],24,undefined,par)});
-  box(.14*s,.03,.045*s,"#2a2b30",[-.17*s,.215,.12*s],[0,0,0],par);box(.045*s,.03,.14*s,"#2a2b30",[-.17*s,.215,.12*s],[0,0,0],par);
-  [["#2fb35a",0,.075],["#e0352b",.075,0],["#2f6fd6",-.075,0],["#f2b600",0,-.075]].forEach(([k,dx,dz])=>{cyl(.036*s,.04,k,[(.38+dx)*s,.215,(-.11+dz)*s],[0,0,0],16,undefined,par)});
-  if(duke){cyl(.12,.04,M("#2a7a2a",{emissive:"#1f6a1f",emissiveIntensity:.6,roughness:.2}),[0,.215,-.05],[0,0,0],28,undefined,par);[-1,1].forEach(sd=>cyl(.03,.04,sd<0?"#111":"#eee",[.2*sd,.215,.2],[0,0,0],12,undefined,par))}
-  else cyl(.045,.04,glow("#f2f2f2",1.2),[0,.215,-.22],[0,0,0],20,undefined,par)};
 /* ---------- borne d'arcade ---------- */
 NEW.arcade=c=>{const g=new THREE.Group(),K=kit(g),{T,M,box,cyl,sph,ext,grp,tex,glow}=K,Kc="#141418";
   const pr=[[-.85,0],[.85,0],[.85,1.72],[1.0,1.78],[1.0,1.9],[.55,2.0],[.3,2.9],[.62,3.0],[.62,3.42],[-.85,3.48]];
@@ -1636,8 +1996,8 @@ NEW.ps1=c=>{const g=new THREE.Group(),K=kit(g),{box,cyl,slab,rrect,grp}=K,G="#c5
   txt(K,.62,.1,"PlayStation",{col:"#6d6e74",weight:"normal"},[-.8,.556,.72],undefined,[-Math.PI/2,0,0]);
   for(let i=0;i<9;i++)box(.9,.012,.035,"#a9a9ae",[-.1,.556,-.68-i*.0],[0,0,0]).position.set(.35,.556,-.82+i*.0);
   [-.55,.55].forEach(x=>{box(.36,.13,.04,"#2a2a2e",[x,.22,.95]);box(.4,.06,.04,"#55565c",[x,.4,.95])});
-  const p=grp([1.15,0,1.75],[0,-.4,0]);padPS(K,p,1,"#b9b9be");
-  cable(K,[at(p,0,.1,-.3),[1.1,.03,1.2],[.2,.03,1.3],[-.55,.15,1.0]],.022,"#9a9aa0");
+  const p=grp([1.15,0,1.75],[0,-.4,0]);padPS(K,p,1,"#8a8b91");
+  cable(K,[at(p,0,.27,-.23),[1.1,.03,1.2],[.2,.03,1.3],[-.55,.15,1.0]],.022,"#9a9aa0");
   return g};
 /* ---------- Xbox (première) ---------- */
 NEW.xbox=c=>{const g=new THREE.Group(),K=kit(g),{M,box,cyl,slab,rrect,grp,glow}=K,Kc="#161718";
@@ -1648,21 +2008,16 @@ NEW.xbox=c=>{const g=new THREE.Group(),K=kit(g),{M,box,cyl,slab,rrect,grp,glow}=
   box(1.7,.1,.05,"#202123",[-.3,.62,1.31]);box(1.6,.012,.02,glow("#5aff4a",1.2),[-.3,.55,1.33]);
   for(let i=0;i<4;i++)box(.3,.12,.04,"#0a0a0b",[-1.1+i*.55,.22,1.31]);
   const r=new THREE.Mesh(new THREE.TorusGeometry(.07,.015,8,24),glow("#5aff4a",1.5));r.position.set(1.25,.62,1.32);g.add(r);cyl(.055,.03,"#2a2b2d",[1.25,.62,1.31],[Math.PI/2,0,0],20);
-  const p=grp([1.6,0,2.1],[0,-.35,0]);padX(K,p,"#141516",true);
-  cable(K,[at(p,0,.1,-.4),[1.3,.03,1.6],[-1.0,.03,1.6],[-1.1,.2,1.34]],.024);
+  const p=grp([1.6,0,2.1],[0,-.35,0]);padDuke(K,p);
+  cable(K,[at(p,0,.3,-.36),[1.3,.03,1.6],[-1.0,.03,1.6],[-1.1,.2,1.34]],.024);
   return g};
 /* ---------- Wii ---------- */
 NEW.wii=c=>{const g=new THREE.Group(),K=kit(g),{T,M,box,cyl,sph,grp,glow,slab,rrect}=K,W="#f3f4f7";
   slab(rrect(.95,1.35,.2),.1,"#e3e5ea",[0,.05,0]);box(.45,1.62,2.15,W,[0,.95,0]);
   box(.035,1.18,.012,glow("#5ac8ff",1.4),[0,1.02,1.077]);box(.12,.05,.012,"#d9dbe0",[0,.26,1.077]);cyl(.02,.01,"#3cff6a",[.1,.26,1.08],[Math.PI/2,0,0],12);
   txt(K,.9,.42,"Wii",{col:"#b8bcc5"},[.228,1.25,.2],undefined,[0,Math.PI/2,0]);txt(K,.9,.42,"Wii",{col:"#b8bcc5"},[-.228,1.25,.2],undefined,[0,-Math.PI/2,0]);
-  const r=grp([.85,0,1.55],[0,-.25,0]);box(.36,.2,1.5,W,[0,.1,0],[0,0,0],r);
-  cyl(.035,.03,"#d93a3a",[-.09,.21,-.6],[0,0,0],12,undefined,r);box(.18,.03,.06,"#c9ccd3",[0,.21,-.38],[0,0,0],r);box(.06,.03,.18,"#c9ccd3",[0,.21,-.38],[0,0,0],r);
-  cyl(.075,.035,"#e9ebef",[0,.215,-.12],[0,0,0],24,undefined,r);txt(K,.08,.08,"A",{col:"#9aa0aa"},[0,.236,-.12],r,[-Math.PI/2,0,0]);
-  [-.1,0,.1].forEach((x,i)=>cyl(.028,.03,i===1?"#cfe6ff":"#d5d8de",[x,.21,.14],[0,0,0],14,undefined,r));[.42,.56].forEach(z=>cyl(.04,.03,"#d5d8de",[0,.21,z],[0,0,0],16,undefined,r));
-  for(let i=0;i<4;i++)box(.025,.012,.025,glow("#3d8bff",1.6),[-.08+i*.053,.205,.7],[0,0,0],r);
-  const n=grp([1.55,0,1.15],[0,.3,0]);sph(.2,W,[0,.15,0],[1,.75,1.6],n);cyl(.07,.06,"#d9dbe0",[0,.29,-.12],[0,0,0],16,undefined,n);
-  cable(K,[at(n,0,.12,-.3),[1.45,.03,.55],[1.0,.03,.6],at(r,0,.08,.75)],.018,"#e9ebef");
+  const r=grp([.85,0,1.55],[0,-.25,0]);wiiRemote(K,r);const n=grp([1.55,0,1.15],[0,.3,0]);wiiNunchuk(K,n);
+  cable(K,[at(n,0,.15,.4),[1.6,.03,1.75],[1.1,.03,2.45],at(r,0,.12,.76)],.018,"#e9ebef");
   return g};
 /* ---------- Smartphones ---------- */
 const mobTex=K=>K.tex(256,544,(x,w,h)=>{let gr=x.createLinearGradient(0,0,0,h);gr.addColorStop(0,"#4a2a9a");gr.addColorStop(1,"#1a5adf");x.fillStyle=gr;x.fillRect(0,0,w,h);
@@ -1712,29 +2067,29 @@ const artTex=(K,title,c1,c2)=>K.tex(256,180,(x,w,h)=>{let gr=x.createLinearGradi
 /* cartouche plantée : boîte + étiquette sur la face avant */
 const cartIn=(K,w,h,d,col,p,title,c1,c2,lw=.8,lh=.62)=>{K.box(w,h,d,col,p);tdecal(K,w*lw,h*lh,artTex(K,title,c1,c2),[p[0],p[1]+h*.08,p[2]+d/2+.004]);for(let i=0;i<4;i++)K.box(w*.9,.012,.012,"#0a0a0b",[p[0],p[1]-h*.4+i*.03,p[2]+d/2+.002])};
 const wire=(K,a,b,floor=.03,col="#1b1b1e",r=.022)=>{const m=[(a[0]+b[0])/2,floor,(a[2]+b[2])/2];cable(K,[a,[a[0],floor,a[2]-.0],[m[0]+.15,floor,m[2]+.25],[b[0],floor,b[2]+.25],b],r,col)};
-enh("a2600",(g,K)=>{cartIn(K,.6,.48,.16,"#18181a",[0,.72,-.4],"QUEST","#ff8a3a","#7a1a6a");cable(K,[atP([1.75,0,1.5],[0,-.35,0],0,.1,-.31),[1.75,.03,.7],[1.65,.03,-.4],[1.2,.18,-.9]])});
+enh("a2600",(g,K)=>{cartIn(K,.6,.48,.16,"#18181a",[0,.72,-.4],"QUEST","#ff8a3a","#7a1a6a");cable(K,[atP([1.75,0,1.5],[0,-.35,0],0,.1,-.27),[1.75,.03,.7],[1.65,.03,-.4],[1.2,.18,-.9]])});
 enh("coleco",(g,K)=>{cartIn(K,.6,.5,.12,"#1a1a1d",[-.62,.7,.62],"GALAXY","#2a6aff","#0a1a4a");txt(K,.9,.12,"ColecoVision",{col:"#e9e9ee",italic:true},[-.62,.37,.0],undefined,[-Math.PI/2,0,0])});
 enh("sms",(g,K)=>{cartIn(K,.8,.52,.13,"#1a1a1c",[-.25,.8,-.35],"SPEED","#e8f0ff","#ffffff",.82,.6);
-  [[[-.6,0,1.75],[0,.2,0],[-.95,.15,.93]],[[.75,0,1.7],[0,-.25,0],[-.6,.15,.93]]].forEach(([p,r,b])=>wire(K,atP(p,r,0,.07,-.22),b))});
+  [[[-.6,0,1.75],[0,.2,0],[-.95,.15,.93]],[[.75,0,1.7],[0,-.25,0],[-.6,.15,.93]]].forEach(([p,r,b])=>wire(K,atP(p,r,0,.08,-.23),b))});
 enh("md",(g,K)=>{cartIn(K,.85,.5,.14,"#18181a",[-.05,.68,-.12],"TURBO","#2a8aff","#ffd23a");
-  [[[-.55,0,1.75],[0,.25,0],[-.55,.12,1.0]],[[.85,0,1.65],[0,-.35,0],[-.15,.12,1.0]]].forEach(([p,r,b])=>wire(K,atP(p,r,0,.08,-.22),b))});
-enh("snes",(g,K)=>{cartIn(K,.9,.58,.16,"#8b8d97",[0,.92,-.25],"DRAGON","#3a2a8a","#ff5a3a",.82,.58);wire(K,atP([.95,0,1.85],[0,-.3,0],0,.075,-.26),[-.35,.12,1.03],.03,"#8b8d97")});
-enh("n64",(g,K)=>{cartIn(K,.95,.62,.16,"#8e9097",[0,.8,-.36],"RALLY 64","#e8402a","#ffd23a",.86,.56);wire(K,atP([0,-.1,1.95],[0,.18,0],0,0,-.22),[-.78,-.05,1.0],-.19,"#4a4c52");
+  [[[-.55,0,1.75],[0,.25,0],[-.55,.12,1.0]],[[.85,0,1.65],[0,-.35,0],[-.15,.12,1.0]]].forEach(([p,r,b])=>wire(K,atP(p,r,0,.12,-.29),b))});
+enh("snes",(g,K)=>{cartIn(K,.9,.58,.16,"#8b8d97",[0,.92,-.25],"DRAGON","#3a2a8a","#ff5a3a",.82,.58);wire(K,atP([.95,0,1.85],[0,-.3,0],0,.08,-.17),[-.35,.12,1.03],.03,"#8b8d97")});
+enh("n64",(g,K)=>{cartIn(K,.95,.62,.16,"#8e9097",[0,.8,-.36],"RALLY 64","#e8402a","#ffd23a",.86,.56);wire(K,atP([0,-.2,1.95],[0,.18,0],0,.3,-.27),[-.78,-.05,1.0],-.19,"#4a4c52");
   txt(K,.8,.11,"NINTENDO 64",{col:"#c9ccd3",italic:true},[.92,.217,.72],undefined,[-Math.PI/2,0,0])});
-enh("jaguar",(g,K)=>{cartIn(K,.85,.5,.12,"#18181a",[0,.9,-.55],"NOVA","#3a8a3a","#0a1a0a");wire(K,atP([1.55,0,1.7],[0,-.35,0],0,.09,-.3),[.5,.12,1.0])});
-enh("neogeo",(g,K)=>{wire(K,atP([0,-.06,2.05],[0,.12,0],0,0,-.48),[-.9,-.05,1.0],-.19)});
-enh("pce",(g,K)=>{wire(K,atP([1.45,0,.95],[0,-.3,0],0,.065,-.21),[.6,.1,-.6])});
+enh("jaguar",(g,K)=>{cartIn(K,.85,.5,.12,"#18181a",[0,.9,-.55],"NOVA","#3a8a3a","#0a1a0a");wire(K,atP([1.55,0,1.7],[0,-.35,0],0,.2,-.47),[.5,.12,1.0])});
+enh("neogeo",(g,K)=>{wire(K,atP([0,-.06,2.05],[0,.12,0],0,.15,-.47),[-.9,-.05,1.0],-.19)});
+enh("pce",(g,K)=>{wire(K,atP([1.45,0,.95],[0,-.3,0],0,.11,-.28),[.6,.1,-.6])});
 enh("odyssey",(g,K)=>{[-1,1].forEach(sd=>wire(K,atP([sd*.85,0,1.45],[0,-sd*.18,0],0,.13,-.26),[sd*.95,.15,.86]))});
-enh("megacd",(g,K)=>{const a=atP([1.45,0,1.7],[0,-.35,0],0,.08,-.22);cable(K,[a,[a[0],.03,a[2]-.1],[1.1,.03,1.3],[.9,.4,1.25],[.3,.74,.92]])});
-enh("3do",(g,K)=>{wire(K,atP([1.3,0,1.85],[0,-.35,0],0,.08,-.22),[.9,.15,1.1])});
-enh("saturn",(g,K)=>{wire(K,atP([1.3,0,1.8],[0,-.35,0],0,.08,-.22),[.7,.15,1.03],.03,"#3a3d45")});
-enh("dc",(g,K)=>{const a=atP([1.45,0,1.75],[0,-.4,0],0,.1,.36);cable(K,[a,[a[0]+.05,.03,a[2]+.15],[1.0,.03,2.3],[.4,.03,1.6],[.25,.15,1.15]],.022,"#d9dade");
+enh("megacd",(g,K)=>{const a=atP([1.45,0,1.7],[0,-.35,0],0,.12,-.29);cable(K,[a,[a[0],.03,a[2]-.1],[1.1,.03,1.3],[.9,.4,1.25],[.3,.74,.92]])});
+enh("3do",(g,K)=>{wire(K,atP([1.3,0,1.85],[0,-.35,0],0,.12,-.27),[.9,.15,1.1])});
+enh("saturn",(g,K)=>{wire(K,atP([1.3,0,1.8],[0,-.35,0],0,.12,-.25),[.7,.15,1.03],.03,"#3a3d45")});
+enh("dc",(g,K)=>{const a=atP([1.45,0,1.75],[0,-.4,0],0,.16,.22);cable(K,[a,[a[0]+.05,.03,a[2]+.15],[1.0,.03,2.3],[.4,.03,1.6],[.25,.15,1.15]],.022,"#d9dade");
   txt(K,.75,.12,"Dreamcast",{col:"#ff6a13",weight:"normal"},[-.5,.506,.85],undefined,[-Math.PI/2,0,0])});
-enh("ps2",(g,K)=>{wire(K,atP([1.0,0,1.6],[0,-.4,0],0,.085,-.3),[.22,.37,.94])});
-enh("gc",(g,K)=>{wire(K,atP([1.2,0,1.25],[0,-.45,0],0,.1,-.24),[.18,.3,.84],.03,"#3d3190");
+enh("ps2",(g,K)=>{wire(K,atP([1.0,0,1.6],[0,-.4,0],0,.27,-.23),[.22,.37,.94])});
+enh("gc",(g,K)=>{wire(K,atP([1.2,0,1.25],[0,-.45,0],0,.25,-.31),[.18,.3,.84],.03,"#3d3190");
   tdecal(K,.3,.3,K.tex(128,128,(x)=>{x.clearRect(0,0,128,128);x.strokeStyle="#c9c2ff";x.lineWidth=9;x.lineJoin="round";x.beginPath();x.moveTo(64,14);x.lineTo(110,40);x.lineTo(110,90);x.lineTo(64,116);x.lineTo(18,90);x.lineTo(18,40);x.closePath();x.moveTo(64,64);x.lineTo(64,116);x.moveTo(64,64);x.lineTo(18,40);x.moveTo(64,64);x.lineTo(110,40);x.stroke()}),[0,1.228,-.1],[-Math.PI/2,0,0])});
-enh("nes",(g,K)=>{wire(K,atP([1.55,0,1.95],[0,-.3,0],0,.06,-.22),[.55,.15,1.05],.03,"#2a2a2a")});
-enh("vb",(g,K)=>{wire(K,atP([0,0,1.6],[0,0,0],0,.08,-.2),[0,.06,.65])});
+enh("nes",(g,K)=>{wire(K,atP([1.55,0,1.95],[0,-.3,0],0,.06,-.18),[.55,.15,1.05],.03,"#2a2a2a")});
+enh("vb",(g,K)=>{wire(K,atP([0,0,1.55],[0,0,0],0,.39,-.23),[0,.06,.65])});
 enh("ps4",(g,K)=>{txt(K,.4,.12,"PS4",{col:"#8a8f9a",italic:true},[-.92,.637,1.0],undefined,[-Math.PI/2,0,0])});
 enh("amiga",(g,K)=>{cable(K,[[2.0,-.12,-.1],[2.0,-.18,-.4],[1.7,-.18,-.5],[1.52,-.1,-.4]],.02,"#d8d2bd")});
 enh("atarist",(g,K)=>{cable(K,[[2.05,-.12,-.1],[2.05,-.18,-.4],[1.8,-.18,-.5],[1.67,-.1,-.4]],.02,"#bdbab0")});
