@@ -1343,7 +1343,7 @@ const INFO={
  conf:["Confidentialité",()=>`<p><b>Pas de publicité, pas de traceur, pas de cookie publicitaire.</b> Le site n'utilise que le stockage de ton navigateur pour retenir ta progression et tes réglages (thème, animations).</p>
 <h4>Si tu crées un compte</h4><p>Ton e-mail, ton pseudo, tes notes et tes commentaires sont enregistrés chez Supabase, l'hébergeur de la base de données. Ton e-mail sert seulement à te connecter : il n'est jamais affiché, vendu ni partagé. Ton pseudo, tes notes et tes commentaires sont publics.</p>
 <h4>Supprimer tes données</h4><p>Tu peux effacer tes commentaires à tout moment. Pour supprimer ton compte, demande-le-nous avec le ${CF("autre")}.</p>
-<h4>Si tu nous écris</h4><p>Ton message et, si tu la donnes, ton adresse e-mail sont enregistrés chez Supabase. Ils servent seulement à te répondre et ne sont jamais publiés.</p>
+<h4>Si tu nous écris</h4><p>Ton message et, si tu la donnes, ton adresse e-mail ${W3K?"nous sont transmis par e-mail via le service Web3Forms":"sont enregistrés chez Supabase"}. Ils servent seulement à te répondre et ne sont jamais publiés.</p>
 <h4>Moins de 15 ans ?</h4><p>Demande l'accord de tes parents avant de créer un compte.</p>`],
  legal:["Mentions",()=>`<p>100 Quests est un site personnel et non commercial, hébergé par GitHub Pages (GitHub, Inc., San Francisco, États-Unis). Les comptes, notes et commentaires sont hébergés par Supabase.</p>
 <p>Les noms de jeux et de consoles, les jaquettes et les logos appartiennent à leurs éditeurs et fabricants. Les notes de la presse et des joueurs viennent de Metacritic. Les descriptions sont rédigées par l'équipe de 100 Quests. Un ayant droit qui souhaite le retrait d'une image peut nous écrire avec le ${CF("autre")}.</p>`]
@@ -1354,11 +1354,16 @@ $("i-x").onclick=()=>{$("info").hidden=true};
 $("info").addEventListener("click",e=>{if(e.target===$("info"))$("info").hidden=true});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("info").hidden){e.stopPropagation();$("info").hidden=true}},true);
 
-/* ---------- formulaire de contact (Supabase, table contact_messages) ---------- */
+/* ---------- formulaire de contact (Web3Forms vers la boîte e-mail, sinon Supabase) ---------- */
+const W3K="aa37e061-9a1f-4824-9ef5-0ef31e71232b",CTON=/github\.io$|^localhost$|^127\./.test(location.hostname)&&(/^[0-9a-f-]{30,}$/i.test(W3K)||SBON);
+const SUJ={question:"Une question",erreur:"Une erreur sur un jeu",suggestion:"Un jeu à ajouter ou une idée",autre:"Autre chose"};
+async function sendW3(o){const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
+  body:JSON.stringify({access_key:W3K,subject:"100 Quests : "+(SUJ[o.sujet]||o.sujet),from_name:o.nom||"Visiteur de 100 Quests",...(o.email?{email:o.email}:{}),Sujet:SUJ[o.sujet]||o.sujet,Message:o.message,Page:location.origin+location.pathname+(o.page||""),botcheck:""})});
+  const j=await r.json().catch(()=>({}));return r.ok&&j.success!==false?{}:{error:j.message||r.status}}
 function cres(h,ok){const m=$("c-res");m.textContent=h||"";m.classList.toggle("ok",!!ok)}
 function openContact(su){
   $("info").hidden=true;if(su)$("c-su").value=su;cres("");
-  const off=!SBON;$("c-off").hidden=!off;$("c-go").disabled=off;
+  const off=!CTON;$("c-off").hidden=!off;$("c-go").disabled=off;
   if(me&&myP&&myP.p&&!$("c-nm").value)$("c-nm").value=myP.p;
   $("contact").hidden=false;setTimeout(()=>(off?$("c-x"):$("c-msg")).focus(),30)}
 function closeContact(){$("contact").hidden=true}
@@ -1374,10 +1379,12 @@ $("c-form").onsubmit=async e=>{e.preventDefault();
   if(em&&!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(em)){cres("Cette adresse e-mail ne semble pas valide.");$("c-em").focus();return}
   let last=0;try{last=+localStorage.getItem("lgl-ct")||0}catch(_){}
   if(Date.now()-last<60000){cres("Attends une minute avant d'envoyer un autre message.");return}
-  if(!sb&&SBON){try{await loadSb();sb=window.supabase.createClient(SBC.url,SBC.key)}catch(_){}}
-  if(!sb){cres("L'envoi est impossible pour le moment. Réessaie un peu plus tard.");return}
+  const o={sujet:$("c-su").value,nom:nm||null,email:em||null,message:msg,page:(location.hash||"").slice(0,200)||null};
+  const w3=/^[0-9a-f-]{30,}$/i.test(W3K);
+  if(!w3&&!sb&&SBON){try{await loadSb();sb=window.supabase.createClient(SBC.url,SBC.key)}catch(_){}}
+  if(!w3&&!sb){cres("L'envoi est impossible pour le moment. Réessaie un peu plus tard.");return}
   const go=$("c-go");go.disabled=true;cres("Envoi en cours…",1);
-  let r;try{r=await sb.from("contact_messages").insert({sujet:$("c-su").value,nom:nm||null,email:em||null,message:msg,page:(location.hash||"").slice(0,200)||null})}catch(err){r={error:err}}
+  let r;try{r=w3?await sendW3(o):await sb.from("contact_messages").insert(o)}catch(err){r={error:err}}
   go.disabled=false;
   if(r.error){cres("L'envoi a échoué. Réessaie dans un instant.");return}
   try{localStorage.setItem("lgl-ct",String(Date.now()))}catch(_){}
