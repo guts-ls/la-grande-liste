@@ -1,6 +1,6 @@
 # 100 Quests
 
-1367 jeux vidéo marquants sur 52 consoles, des premières bornes d'arcade à la Switch 2 : notes de la presse et des joueurs, courte présentation, et une liste à cocher pour suivre ce que tu as fini.
+1366 jeux vidéo marquants sur 52 consoles, des premières bornes d'arcade à la Switch 2 : notes de la presse et des joueurs, courte présentation, et une liste à cocher pour suivre ce que tu as fini.
 
 Site : https://guts-ls.github.io/la-grande-liste/
 
