@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "100 Quests", "url": "https://guts-ls.github.io/la-grande-liste/", "inLanguage": "fr", "description": "1366 jeux vidéo marquants sur 52 consoles, des premières bornes d'arcade à la Switch 2 : notes de la presse et des joueurs, courte présentation, et une liste à cocher pour suivre ce que tu as fini."}</script>
 <style>[hidden]{display:none!important}</style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,600..900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<link rel="stylesheet" href="vendor/fonts.css">
 <style>
 /* Layout : thème sombre unique, façon menu de console. Bienvenue = titre, objectif et mur de jaquettes qui défile. Accueil = scène plein écran (console en 3D éclairée de sa couleur au centre, grand nom à gauche, liste inclinée à droite, barre de commandes avec défilement auto en bas), puis toutes les consoles par époque et la sauvegarde. Page console = scène 3D + fiche, puis grille de jaquettes. Page jeu = jaquette, notes, description, fiche. */
 :root{
@@ -348,6 +348,16 @@ footer{color:var(--faint);font-size:12px;padding-top:40px}
   .gbody{grid-template-columns:minmax(0,1fr);gap:24px}
 }
 .toast.on{transform:translate(-50%,0)}
+
+/* Légal : case à cocher, mon compte, textes */
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted);line-height:1.4}
+.chk input{margin-top:2px;flex:none;width:16px;height:16px;accent-color:var(--star)}
+.chk .lnk,.anote .lnk{font-size:inherit;display:inline;color:var(--ink)}
+.a-rgpd{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--line);padding-top:12px}
+.a-rgpd .lnk.dz{color:var(--danger)}
+.ibody ul{margin:4px 0 0;padding-left:20px;color:var(--muted);font-size:14px}
+.ibody li{margin:2px 0}
+.ibody .maj{margin-top:12px;font-size:12px;color:var(--faint)}
 
 /* Formulaire de contact */
 #contact .mbox{width:min(480px,100%)}
@@ -685,9 +695,11 @@ html[data-lgl=light] .setp{box-shadow:0 18px 50px rgba(20,24,40,.16)}
       <label class="fl" id="a-pl">Pseudo (visible par tous)<input id="a-ps" maxlength="24" autocomplete="nickname"></label>
       <label class="fl" id="a-el">E-mail<input id="a-em" type="email" autocomplete="email"></label>
       <label class="fl" id="a-pwl">Mot de passe<input id="a-pw" type="password" autocomplete="current-password"></label>
+      <label class="chk" id="a-cgl"><input type="checkbox" id="a-cg"><span>J'ai lu et j'accepte les <button type="button" class="lnk" data-info="cgu">conditions d'utilisation</button> et la <button type="button" class="lnk" data-info="conf">politique de confidentialité</button>. Si j'ai moins de 15 ans, mes parents sont d'accord.</span></label>
       <button class="btn" type="submit" id="a-go">Se connecter</button>
       <button class="lnk" type="button" id="a-forgot">Mot de passe oublié ?</button>
       <button class="btn ghost sm" type="button" id="a-out">Se déconnecter</button>
+      <div class="a-rgpd" id="a-rgpd"><button class="lnk" type="button" id="a-dl">Télécharger mes données</button><button class="lnk dz" type="button" id="a-del">Supprimer mon compte</button></div>
       <p class="amsg" id="a-msg" aria-live="polite"></p>
     </form>
     <p class="anote">Ton pseudo s'affiche à côté de tes notes et commentaires. Ton e-mail reste privé.</p>
@@ -720,7 +732,8 @@ html[data-lgl=light] .setp{box-shadow:0 18px 50px rgba(20,24,40,.16)}
       <button type="button" data-info="aide">Besoin d'aide ?</button>
       <button type="button" id="f-contact" data-contact="question">Nous contacter</button>
       <button type="button" data-info="conf">Confidentialité</button>
-      <button type="button" data-info="legal">Mentions</button>
+      <button type="button" data-info="legal">Mentions légales</button>
+      <button type="button" data-info="cgu">Conditions d'utilisation</button>
     </nav>
     <a class="don" id="f-don" target="_blank" rel="noopener" hidden>♥ Soutenir le site <small>(facultatif)</small></a>
   </div>
@@ -730,7 +743,7 @@ html[data-lgl=light] .setp{box-shadow:0 18px 50px rgba(20,24,40,.16)}
   <h3 id="c-title">Nous contacter</h3>
   <p class="c-off" id="c-off" hidden>Sur cette version du site, les messages ne peuvent pas être envoyés. Utilise le formulaire du <a href="https://guts-ls.github.io/la-grande-liste/" target="_blank" rel="noopener">site public</a>.</p>
   <form id="c-form" novalidate>
-    <label class="fl">Sujet<select id="c-su"><option value="question">Une question</option><option value="erreur">Une erreur sur un jeu</option><option value="suggestion">Un jeu à ajouter ou une idée</option><option value="autre">Autre chose</option></select></label>
+    <label class="fl">Sujet<select id="c-su"><option value="question">Une question</option><option value="erreur">Une erreur sur un jeu</option><option value="suggestion">Un jeu à ajouter ou une idée</option><option value="signalement">Signaler un contenu</option><option value="donnees">Mes données personnelles</option><option value="autre">Autre chose</option></select></label>
     <label class="fl">Ton message<textarea id="c-msg" maxlength="2000" rows="5" placeholder="Écris ton message ici…"></textarea><span class="cnt" id="c-n">0 / 2000</span></label>
     <label class="fl">Ton pseudo (facultatif)<input id="c-nm" maxlength="60" autocomplete="nickname"></label>
     <label class="fl">Ton e-mail, si tu veux une réponse (facultatif)<input id="c-em" type="email" maxlength="120" autocomplete="email"></label>
@@ -738,7 +751,7 @@ html[data-lgl=light] .setp{box-shadow:0 18px 50px rgba(20,24,40,.16)}
     <button class="btn" type="submit" id="c-go">Envoyer le message</button>
     <p class="amsg" id="c-res" aria-live="polite"></p>
   </form>
-  <p class="anote">Ton message n'est lu que par l'équipe de 100 Quests. Il n'est jamais publié.</p>
+  <p class="anote">Ton message n'est lu que par l'équipe de 100 Quests et n'est jamais publié. Il sert seulement à te répondre et il est effacé au plus tard un an après. <button type="button" class="lnk" data-info="conf">En savoir plus</button></p>
 </div></div>
 <div class="modal" id="info" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="i-title"><button class="mx" type="button" id="i-x" aria-label="Fermer">×</button><h3 id="i-title"></h3><div class="ibody" id="i-body"></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2509,7 +2522,7 @@ function setMode(m){amode=m;const v={pl:m==="up"||m==="me",el:m==="in"||m==="up"
   $("a-title").textContent=AM[m][0];$("a-go").textContent=AM[m][1];$("a-tabs").hidden=!(m==="in"||m==="up");
   document.querySelectorAll("#a-tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));
   for(const k in v){$("a-"+k).hidden=!v[k];$("a-"+k).querySelector("input").disabled=!v[k]}
-  $("a-pw").autocomplete=m==="in"?"current-password":"new-password";$("a-forgot").hidden=m!=="in";$("a-out").hidden=m!=="me";amsg("");
+  $("a-pw").autocomplete=m==="in"?"current-password":"new-password";$("a-forgot").hidden=m!=="in";$("a-out").hidden=m!=="me";$("a-cgl").hidden=m!=="up";$("a-rgpd").hidden=m!=="me";amsg("");
   if(m==="me")$("a-ps").value=myP.p}
 function openAuth(m){if(!sb)return;setMode(m);$("auth").hidden=false;setTimeout(()=>{const f=[...document.querySelectorAll("#a-form input")].find(i=>!i.disabled);if(f)f.focus()},30)}
 function closeAuth(){$("auth").hidden=true;$("a-pw").value=""}
@@ -2523,6 +2536,7 @@ $("a-out").onclick=async()=>{const ok=await sbFlushNow();if(!ok&&!confirm("Tes d
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("auth").hidden){e.stopPropagation();closeAuth()}},true);
 const back=()=>location.origin+location.pathname;
 $("a-form").onsubmit=async e=>{e.preventDefault();const m=amode,em=$("a-em").value.trim(),pw=$("a-pw").value,ps=$("a-ps").value.trim().replace(/\s+/g," ");
+  if(m==="up"&&!$("a-cg").checked)return amsg("Coche la case pour accepter les conditions.");
   if((m==="up"||m==="me")&&(ps.length<2||ps.length>24))return amsg("Le pseudo doit faire de 2 à 24 caractères.");
   if((m==="in"||m==="up"||m==="forgot")&&!/^\S+@\S+\.\S+$/.test(em))return amsg("Écris ton adresse e-mail.");
   if((m==="in"||m==="up"||m==="reset")&&pw.length<6)return amsg("Mot de passe : 6 caractères minimum.");
@@ -2551,7 +2565,7 @@ function renderComm(id,avg,list,mine,err){
   $("g-comm").innerHTML=`<div class="cm-h"><h3>Avis des joueurs du site</h3>${avg&&avg.n?`<div class="cm-avg"><b>${String(avg.avg).replace(".",",")}</b><span>/ 10<br>${avg.n} note${avg.n>1?"s":""}</span></div>`:`<span class="muted" style="font-size:13px">Pas encore de note</span>`}</div>
 <div class="cm-rate"><span>${me?"Ta note :":"Note ce jeu :"}</span><div class="stars" role="group" aria-label="Note sur 10">${Array.from({length:10},(_,i)=>`<button type="button" data-r="${i+1}" aria-pressed="${mine===i+1}" class="${mine>=i+1?"on":""}">${i+1}</button>`).join("")}</div>${mine?`<button type="button" class="lnk" id="cm-unrate">Retirer ma note</button>`:""}</div>
 ${me?`<form class="cm-form" id="cm-form"><textarea id="cm-t" maxlength="800" rows="3" placeholder="Ton avis sur ${esc(BYID[id].t)}… Reste sympa et évite de dévoiler la fin."></textarea><div class="row"><span class="muted" id="cm-n">0 / 800</span><button class="btn sm" type="submit">Publier</button></div></form>`:`<button class="btn ghost sm cm-login" type="button" id="cm-login">Se connecter pour noter et commenter</button>`}
-<div class="cm-list">${err?`<p class="muted" style="margin:0">Impossible de charger les avis pour le moment.</p>`:list.length?list.map(x=>`<div class="cm"><div class="cm-top"><span class="av">${esc(pn(x)[0].toUpperCase())}</span><b>${esc(pn(x))}</b><time>${dateFr(x.created_at)}</time>${me&&x.user_id===me.id?`<button type="button" class="lnk" data-del="${x.id}">Supprimer</button>`:""}</div><p>${esc(x.body)}</p></div>`).join(""):`<p class="muted" style="margin:0">Aucun commentaire pour l'instant. Sois le premier !</p>`}</div>`}
+<div class="cm-list">${err?`<p class="muted" style="margin:0">Impossible de charger les avis pour le moment.</p>`:list.length?list.map(x=>`<div class="cm"><div class="cm-top"><span class="av">${esc(pn(x)[0].toUpperCase())}</span><b>${esc(pn(x))}</b><time>${dateFr(x.created_at)}</time>${me&&x.user_id===me.id?`<button type="button" class="lnk" data-del="${x.id}">Supprimer</button>`:`<button type="button" class="lnk" data-report="${x.id}" data-who="${esc(pn(x))}">Signaler</button>`}</div><p>${esc(x.body)}</p></div>`).join(""):`<p class="muted" style="margin:0">Aucun commentaire pour l'instant. Sois le premier !</p>`}</div>`}
 $("g-comm").addEventListener("click",async e=>{const id=commFor;if(!id||!sb)return;
   if(e.target.closest("#cm-login")){openAuth("in");return}
   const r=e.target.closest("[data-r]");if(r){if(!me){openAuth("in");return}const q=await sb.from("ratings").upsert({user_id:me.id,game_id:id,score:+r.dataset.r,updated_at:new Date().toISOString()});q.error?toast("Note non enregistrée : réessaie."):commLoad(id,true);return}
@@ -2638,7 +2652,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("info").hidden){
 
 /* ---------- formulaire de contact (Web3Forms vers la boîte e-mail, sinon Supabase) ---------- */
 const W3K="aa37e061-9a1f-4824-9ef5-0ef31e71232b",CTON=/github\.io$|^localhost$|^127\./.test(location.hostname)&&(/^[0-9a-f-]{30,}$/i.test(W3K)||SBON);
-const SUJ={question:"Une question",erreur:"Une erreur sur un jeu",suggestion:"Un jeu à ajouter ou une idée",autre:"Autre chose"};
+const SUJ={question:"Une question",erreur:"Une erreur sur un jeu",suggestion:"Un jeu à ajouter ou une idée",signalement:"Signaler un contenu",donnees:"Mes données personnelles",autre:"Autre chose"};
 async function sendW3(o){const r=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
   body:JSON.stringify({access_key:W3K,subject:"100 Quests : "+(SUJ[o.sujet]||o.sujet),from_name:o.nom||"Visiteur de 100 Quests",...(o.email?{email:o.email}:{}),Sujet:SUJ[o.sujet]||o.sujet,Message:o.message,Page:location.origin+location.pathname+(o.page||""),botcheck:""})});
   const j=await r.json().catch(()=>({}));return r.ok&&j.success!==false?{}:{error:j.message||r.status}}
@@ -2672,6 +2686,47 @@ $("c-form").onsubmit=async e=>{e.preventDefault();
   try{localStorage.setItem("lgl-ct",String(Date.now()))}catch(_){}
   $("c-msg").value="";$("c-n").textContent="0 / 2000";
   cres(em?"Message envoyé, merci ! On te répondra par e-mail.":"Message envoyé, merci !",1)};
+
+/* ---------- textes légaux (droit français) ---------- */
+const MAJ=`<p class="maj">Dernière mise à jour : 6 novembre 2026.</p>`,CGUB=`<button type="button" class="lnk" data-info="cgu">conditions d'utilisation</button>`;
+INFO.conf=["Confidentialité",()=>`<p><b>Pas de publicité, pas de mesure d'audience, pas de cookie.</b> Sans compte, nous ne recueillons aucune donnée sur toi.</p>
+<h4>Qui est responsable de tes données ?</h4><p>L'éditeur de 100 Quests (voir les mentions légales), joignable avec le ${CF("donnees")}.</p>
+<h4>Ce qui reste dans ton navigateur</h4><p>Ta progression (jeux faits, coups de cœur), tes réglages (thème, animations) et, si tu es connecté, ta session sont gardés dans le stockage de ton navigateur. Ils ne nous sont pas envoyés. Ce stockage sert uniquement au fonctionnement du site : la loi ne demande pas de consentement pour cela. Tu peux l'effacer à tout moment dans les réglages de ton navigateur.</p>
+<h4>Si tu crées un compte</h4><p>Nous enregistrons ton e-mail, ton pseudo, ton mot de passe (chiffré, illisible même pour nous), tes notes, tes commentaires et ta progression si tu l'enregistres sur ton compte. Cela sert à te connecter et à afficher tes avis : c'est nécessaire pour te fournir le service que tu demandes. Ton e-mail n'est jamais affiché, vendu ni partagé. Ton pseudo, tes notes et tes commentaires sont publics. Tout est gardé tant que ton compte existe et effacé quand tu le supprimes.</p>
+<h4>Si tu nous écris</h4><p>Ton message, ton pseudo et ton e-mail (s'ils sont donnés) servent seulement à te répondre. Ils sont effacés au plus tard un an après.</p>
+<h4>Qui d'autre les traite ?</h4><ul><li><b>GitHub</b> (hébergement du site) : garde l'adresse IP des visiteurs dans ses journaux techniques, pour la sécurité.</li><li><b>Supabase</b> (comptes, notes, commentaires et progression).</li><li><b>Web3Forms</b> et <b>Google</b> (Gmail) : acheminent et reçoivent les messages du formulaire de contact.</li><li><b>Ko-fi</b>, seulement si tu cliques sur « Soutenir le site » : le don se fait sur leur site, selon leurs propres règles.</li></ul><p>Certains de ces services sont situés aux États-Unis. Ces transferts sont encadrés par les garanties prévues par le RGPD (cadre de protection des données UE–États-Unis ou clauses contractuelles types de la Commission européenne).</p>
+<h4>Tes droits</h4><p>Tu peux accéder à tes données, les corriger, les effacer, les récupérer, t'opposer à leur traitement ou en demander la limitation. Le plus simple : <b>Mon compte</b> (en haut à droite) permet de changer ton pseudo, de télécharger tes données et de supprimer ton compte. Pour le reste, écris-nous avec le ${CF("donnees")} : nous répondons sous un mois. Si tu penses que tes droits ne sont pas respectés, tu peux te plaindre auprès de la CNIL (cnil.fr).</p>
+<h4>Moins de 15 ans ?</h4><p>Demande l'accord de tes parents avant de créer un compte.</p>${MAJ}`];
+INFO.legal=["Mentions légales",()=>`<h4>Éditeur</h4><p>100 Quests est un site personnel édité à titre non professionnel par un particulier, qui a choisi de rester anonyme comme le permet l'article 6 de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l'économie numérique (LCEN). Ses coordonnées ont été communiquées à l'hébergeur. Contact : ${CF("question")}.</p>
+<h4>Hébergement</h4><p>Site : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (github.com).<br>Comptes, notes et commentaires : Supabase, Inc. (supabase.com).<br>Une copie du site est aussi publiée sur claude.ai par Anthropic, PBC, San Francisco, États-Unis.</p>
+<h4>Propriété intellectuelle</h4><p>Les textes de présentation, le logo, les illustrations 3D et la mise en page sont créés pour 100 Quests. Les noms de jeux et de consoles, les marques, les logos et les jaquettes appartiennent à leurs éditeurs et fabricants ; ils sont cités pour identifier les jeux. 100 Quests n'est lié à aucun d'eux (Nintendo, Sony, Microsoft, Sega ni aucun autre). Les notes de la presse et des joueurs viennent de Metacritic. Un ayant droit qui souhaite le retrait d'une image ou d'un contenu peut nous écrire avec le ${CF("signalement")} : il sera retiré rapidement.</p>
+<h4>Dons</h4><p>Le bouton « Soutenir le site » mène à Ko-fi. Les dons sont facultatifs, sans contrepartie, et ne donnent accès à rien de plus.</p>
+<h4>Commentaires</h4><p>Les commentaires sont publiés sous la responsabilité de leurs auteurs. Tout contenu illicite peut être signalé avec le bouton « Signaler » ou le ${CF("signalement")} ; il est examiné et retiré s'il enfreint la loi ou les ${CGUB}.</p>${MAJ}`];
+INFO.cgu=["Conditions d'utilisation",()=>`<p>En utilisant 100 Quests, tu acceptes les règles ci-dessous. Elles sont soumises au droit français.</p>
+<h4>Le service</h4><p>100 Quests est gratuit et sans publicité. Il présente des jeux vidéo et permet de suivre ceux que tu as finis. Les informations (dates, notes, descriptions) sont données de bonne foi, sans garantie d'exactitude. Le site peut évoluer, être interrompu ou fermé à tout moment.</p>
+<h4>Ton compte</h4><p>Le compte est facultatif, personnel et gratuit. Donne une adresse e-mail valide et garde ton mot de passe pour toi. Tu peux supprimer ton compte quand tu veux depuis <b>Mon compte</b>.</p>
+<h4>Notes et commentaires</h4><p>Reste respectueux. Sont interdits :</p><ul><li>les insultes, menaces, harcèlement et propos haineux ou discriminatoires ;</li><li>les contenus violents, pornographiques ou illégaux, et tout ce qui est inadapté aux plus jeunes ;</li><li>la publicité, le spam et les liens vers des copies piratées ;</li><li>les informations personnelles sur d'autres personnes ;</li><li>se faire passer pour quelqu'un d'autre.</li></ul><p>Évite aussi de dévoiler la fin des jeux. Tu restes propriétaire de ce que tu écris et tu nous autorises à l'afficher gratuitement sur le site tant qu'il est en ligne. Tu peux effacer tes commentaires à tout moment.</p>
+<h4>Signalement et modération</h4><p>Chaque commentaire a un bouton « Signaler ». Les signalements sont examinés rapidement. Un contenu qui ne respecte pas ces règles peut être retiré, et un compte qui les enfreint gravement ou plusieurs fois peut être supprimé. Si ton contenu est retiré, tu peux nous demander pourquoi avec le ${CF("question")}.</p>
+<h4>Liens</h4><p>Les liens vers d'autres sites (Metacritic, YouTube, Ko-fi…) sont donnés pour ton information. Ces sites ont leurs propres règles.</p>${MAJ}`];
+document.querySelectorAll("[data-info]").forEach(b=>b.onclick=()=>openInfo(b.dataset.info));
+$("i-body").addEventListener("click",e=>{const b=e.target.closest("[data-info]");if(b){e.stopPropagation();openInfo(b.dataset.info)}});
+/* signaler un commentaire */
+document.addEventListener("click",e=>{const b=e.target.closest("[data-report]");if(!b)return;e.preventDefault();
+  const p=b.closest(".cm"),q=p&&p.querySelector("p"),ex=q?q.textContent.trim().slice(0,240):"",g=gcur&&BYID[gcur.id]?BYID[gcur.id].t:"";
+  openContact("signalement");$("c-msg").value=`Je signale le commentaire n° ${b.dataset.report} de « ${b.dataset.who} » sur ${g} :\n« ${ex} »\n\nPourquoi : `;$("c-n").textContent=$("c-msg").value.length+" / 2000";
+  setTimeout(()=>{const m=$("c-msg");m.focus();m.setSelectionRange(m.value.length,m.value.length)},40)});
+/* mon compte : télécharger ses données, supprimer son compte */
+$("a-dl").onclick=async()=>{if(!sb||!me)return;amsg("Préparation…",1);
+  try{const [p,r,c]=await Promise.all([sb.from("profiles").select("*").eq("id",me.id),sb.from("ratings").select("*").eq("user_id",me.id),sb.from("comments").select("*").eq("user_id",me.id)]);
+    const loc={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^lgl/.test(k))loc[k]=localStorage.getItem(k)}}catch(_){}
+    const o={site:"100 Quests",exporte_le:new Date().toISOString(),compte:{email:me.email,cree_le:me.created_at},profil:p.data,notes:r.data,commentaires:c.data,donnees_de_ce_navigateur:loc};
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,2)],{type:"application/json"}));a.download="100quests-mes-donnees.json";document.body.appendChild(a);a.click();a.remove();amsg("Fichier téléchargé.",1)}
+  catch(x){amsg("Téléchargement impossible : réessaie plus tard.")}};
+$("a-del").onclick=async()=>{if(!sb||!me)return;
+  if(!confirm("Supprimer ton compte ? Ton pseudo, tes notes, tes commentaires et ta progression enregistrée sur le compte seront effacés pour de bon."))return;
+  amsg("Suppression…",1);let r;try{r=await sb.rpc("delete_my_account")}catch(x){r={error:x}}
+  if(r&&r.error){amsg("La suppression n'a pas marché. Demande-la avec le formulaire de contact (sujet « Mes données personnelles »).");return}
+  try{await sb.auth.signOut()}catch(_){}myP={id:null,p:""};closeAuth();toast("Ton compte a été supprimé.")};
 
 /* ---------- démarrage ---------- */
 setStatus("local");
